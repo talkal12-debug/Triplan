@@ -20,7 +20,7 @@ import { portugal } from "./pois/portugal";
 import { italy } from "./pois/italy";
 import { japan } from "./pois/japan";
 
-const UA = "Triplan-data-script/0.1 (talkal12@gmail.com)";
+const UA = "Triplan-data-script/0.1 (https://triplan-rho.vercel.app)";
 const MAX_MATCH_KM = 2.5;
 
 const nominatimResult = z.object({

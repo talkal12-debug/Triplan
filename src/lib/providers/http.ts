@@ -6,7 +6,7 @@ import type { ZodType } from "zod";
  * Zod validation of the response and an in-memory TTL cache (per server process).
  * Every provider call must go through here so failures are uniform and logged.
  */
-export const USER_AGENT = "Triplan/0.1 (https://triplan.app; talkal12@gmail.com)";
+export const USER_AGENT = "Triplan/0.1 (https://triplan-rho.vercel.app)";
 
 const cache = new Map<string, { expires: number; value: unknown }>();
 

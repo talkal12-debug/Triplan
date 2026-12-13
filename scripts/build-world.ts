@@ -26,7 +26,7 @@ import { worldCities, type WorldCitySpec } from "./world/cities";
 import { elementsInBox, regionFor, regionIndex } from "./world/pbf";
 import { fillCityNames } from "./world/names";
 
-const UA = "Triplan-world-build/0.1 (talkal12@gmail.com)";
+const UA = "Triplan-world-build/0.1 (https://triplan-rho.vercel.app)";
 const OUT = join(process.cwd(), "data", "world");
 // A private instance (OVERPASS_URL, see docs/overpass.md) goes first and is the only one tried when OVERPASS_ONLY=1.
 const PUBLIC_OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.osm.jp/api/interpreter"];

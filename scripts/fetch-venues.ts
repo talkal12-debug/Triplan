@@ -31,7 +31,7 @@ async function overpass(query: string): Promise<Element[]> {
   for (const base of INSTANCES) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch(`${base}?data=${encodeURIComponent(query)}`, { headers: { "User-Agent": "Triplan/1.0 (data build; talkal12@gmail.com)" }, signal: AbortSignal.timeout(150_000) });
+        const res = await fetch(`${base}?data=${encodeURIComponent(query)}`, { headers: { "User-Agent": "Triplan/1.0 (data build; https://triplan-rho.vercel.app)" }, signal: AbortSignal.timeout(150_000) });
         if (res.status === 429 || res.status === 504) {
           await sleep(15_000);
           continue;

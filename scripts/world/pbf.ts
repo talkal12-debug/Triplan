@@ -69,7 +69,7 @@ export async function ensurePbf(path: string, log: (s: string) => void = console
   if (existsSync(file) && Date.now() - statSync(file).mtimeMs < MAX_AGE_DAYS * 86400_000 && statSync(file).size > 1_000_000) return file;
   const url = `https://download.geofabrik.de/${path}-latest.osm.pbf`;
   log(`  downloading ${url}`);
-  const res = await fetch(url, { headers: { "User-Agent": "Triplan-world-build/0.1 (talkal12@gmail.com)" } });
+  const res = await fetch(url, { headers: { "User-Agent": "Triplan-world-build/0.1 (https://triplan-rho.vercel.app)" } });
   if (!res.ok || !res.body) throw new Error(`download failed: HTTP ${res.status}`);
   const total = Number(res.headers.get("content-length") ?? 0);
   let done = 0;

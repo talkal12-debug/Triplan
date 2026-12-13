@@ -13,7 +13,7 @@ import { fillCityNames } from "./names.ts";
 import { worldCities } from "./cities.ts";
 import { slugify } from "../../src/lib/providers/pois/osm-core.ts";
 
-const UA = "Triplan-world-build/0.1 (talkal12@gmail.com)";
+const UA = "Triplan-world-build/0.1 (https://triplan-rho.vercel.app)";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function enTitleFor(city: CitySeed): Promise<string | null> {

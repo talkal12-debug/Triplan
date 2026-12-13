@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { countriesFileSchema } from "../src/lib/data/schemas";
 
-const UA = "Triplan-data-script/0.1 (talkal12@gmail.com)";
+const UA = "Triplan-data-script/0.1 (https://triplan-rho.vercel.app)";
 const SOURCE = "https://raw.githubusercontent.com/mledoze/countries/master/countries.json";
 
 const sourceCountrySchema = z.object({
