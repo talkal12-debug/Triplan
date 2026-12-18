@@ -84,6 +84,26 @@ describe("affiliate links", () => {
     expect(agoda?.url).toContain("&cid=777");
     expect(agoda?.affiliate).toBe(true);
   });
+
+  it("wraps deep links in a network redirect from AFFILIATE_WRAP_<PROVIDER>", () => {
+    const ids = affiliateIdsFromEnv({
+      AFFILIATE_WRAP_BOOKING: "https://www.anrdoezrs.net/click-111-222?url={url}",
+      AFFILIATE_WRAP_KIWI: "https://tp.media/r?marker=9&p=3555&u={url}",
+      AFFILIATE_WRAP_AGODA: "not a url {url}",
+      AFFILIATE_WRAP_HOTELSCOM: "https://example.com/no-slot",
+    } as unknown as NodeJS.ProcessEnv);
+    expect(Object.keys(ids.wrap ?? {}).sort()).toEqual(["booking", "kiwi"]);
+    const hotels = hotelLinks(q, ids);
+    const booking = hotels.find((l) => l.provider === "booking")!;
+    expect(booking.affiliate).toBe(true);
+    expect(booking.url.startsWith("https://www.anrdoezrs.net/click-111-222?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3D")).toBe(true);
+    expect(decodeURIComponent(booking.url.split("?url=")[1])).toContain("checkin=2026-10-16");
+    expect(hotels.find((l) => l.provider === "agoda")!.affiliate).toBe(false);
+    expect(hotels.find((l) => l.provider === "hotelscom")!.affiliate).toBe(false);
+    const kiwi = flightLinks({ originCity: "Tel Aviv", destinationCity: "Rome", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 1, children: 0 }, ids)[0];
+    expect(kiwi.url).toMatch(/^https:\/\/tp\.media\/r\?marker=9&p=3555&u=https%3A%2F%2Fwww\.kiwi\.com%2F/);
+    expect(kiwi.affiliate).toBe(true);
+  });
 });
 
 describe("OpenStreetMap mapping", () => {
