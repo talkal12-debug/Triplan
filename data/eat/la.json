@@ -1,0 +1,137 @@
+{
+ "generatedAt": "2026-12-21T19:28:33.046Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "luang-prabang": {
+   "page": "Luang Prabang",
+   "venues": [
+    {
+     "name": "Bamboo Garden Restaurant",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "budget",
+     "lat": 19.88665,
+     "lng": 102.13869,
+     "note": "Cheap Lao food. Popular spot for the expats and GVI volunteers.",
+     "price": "40-60,000 kip",
+     "hours": "08:00-23:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "Khao Soi Street Stall",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "budget",
+     "lat": 19.88922,
+     "lng": 102.13359,
+     "note": "Luang Prabang Khao Soi street food. Opens around 17:00. Southwest end of night market.",
+     "price": "35,000 kip",
+     "hours": null,
+     "website": null,
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "Nang Tao",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "budget",
+     "lat": 19.89537,
+     "lng": 102.14066,
+     "note": "Excellent stop for Lao cuisine. Their larb was a favourite in the area. Most of the staff do not speak English, but there is one fellow there that does (and you can point at the menu).",
+     "price": "35000 kip",
+     "hours": "07:00-21:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "Joma Bakery Cafe",
+     "kind": "cafe",
+     "section": "eat",
+     "band": "mid",
+     "lat": 19.8886,
+     "lng": 102.1327,
+     "note": "Free Wi-Fi, air-con on both floors and free full-menu delivery service from 07:00-19:30. Great music and friendly staff.",
+     "price": null,
+     "hours": "07:00-21:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "Nisha Restaurant",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 19.88597,
+     "lng": 102.13402,
+     "note": "Popular Indian/Tamil food. Great vegetarian/vegan options but serves (halal) meat as well.",
+     "price": "20-50,000 kip",
+     "hours": "09:00-22:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "Saffron Caffè",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 19.89515,
+     "lng": 102.13839,
+     "note": "Excellent coffee. It comes from the surrounding mountains. The banana shake macchiato is recommended.",
+     "price": null,
+     "hours": null,
+     "website": "https://saffroncoffee.com",
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "L'Elephant",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "splurge",
+     "lat": 19.89526,
+     "lng": 102.1395,
+     "note": "A lovely restaurant with a mix of Lao and French foods. The food is extremely good, but has its price.",
+     "price": null,
+     "hours": null,
+     "website": "http://www.elephant-restau.com/Engindex.html",
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "La Silapa Italian & Lao Restaurant",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "splurge",
+     "lat": 19.88844,
+     "lng": 102.13859,
+     "note": "Italian or local food. Particularly good are the Parmesan aubergine, pork lasagna, fresh pasta with mushroom and truffles, and the tiramisú.",
+     "price": null,
+     "hours": "17:00-23:30",
+     "website": "https://www.facebook.com/lasilapa/",
+     "wikidata": null,
+     "page": "Luang Prabang"
+    },
+    {
+     "name": "Tamarind",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "splurge",
+     "lat": 19.89467,
+     "lng": 102.14163,
+     "note": "Specialises in introducing Western tourists to Lao food, so the dishes are offered with explanations and the menu is full of information. Traditional Lao food in sampler format.",
+     "price": null,
+     "hours": null,
+     "website": "https://www.tamarindlaos.com",
+     "wikidata": null,
+     "page": "Luang Prabang"
+    }
+   ]
+  }
+ }
+}

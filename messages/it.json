@@ -461,11 +461,20 @@
         "live_music": "Musica dal vivo",
         "wine": "Enoteca",
         "family": "Per famiglie"
-      }
+      },
+      "guideNote": "Consigli da Wikivoyage, la guida di viaggio libera (descrizioni in inglese, CC BY-SA).",
+      "guideLink": "Pagina della guida",
+      "bands": {
+        "budget": "Economico",
+        "mid": "Prezzo medio",
+        "splurge": "Di lusso"
+      },
+      "lodgeMeals": "Nel parco i pasti sono serviti al lodge. Nella maggior parte dei lodge sono inclusi nel prezzo.",
+      "lodgeEvening": "Serata al lodge: cena sul posto. Dopo il tramonto nel parco si guida solo con una guida: chiedete al lodge di un safari notturno guidato."
     },
     "evening": {
       "title": "La sera",
-      "dinner": "Cena vicino all'hotel",
+      "dinner": "Cena",
       "styles": {
         "quiet": "Tranquilla",
         "culture": "Cultura",

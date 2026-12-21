@@ -1,0 +1,25 @@
+{
+ "generatedAt": "2026-12-21T19:28:31.868Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "almaty": {
+   "page": "Almaty",
+   "venues": [
+    {
+     "name": "MiMi",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": 43.24984,
+     "lng": 76.95802,
+     "note": "Little canteen where local people go for lunch. A selection of meals unfortunately all with meat; vegetarians will have salad, samsa and mashed potatoes available. Cheap for the city.",
+     "price": "3000 tenge",
+     "hours": "Mon-Fri 08:00-20:00; Sat 08:00-17:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Almaty"
+    }
+   ]
+  }
+ }
+}

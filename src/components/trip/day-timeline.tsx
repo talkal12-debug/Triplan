@@ -224,6 +224,11 @@ export function DayTimeline({ plan, dayIndex, selectedId, onSelect, actions, bus
         </DndContext>
       )}
 
+      {plan.cities.find((c) => c.slug === day.citySlug)?.kind === "park" && day.kind !== "departure" && (
+        <p className="rounded-md border border-dashed bg-card/60 p-4 text-sm text-muted-foreground" data-testid="evening-lodge">
+          {t("nearby.lodgeEvening")}
+        </p>
+      )}
       {plan.extras?.evenings?.[String(day.index)] && day.kind !== "departure" && (
         <EveningPanel evening={plan.extras.evenings[String(day.index)]} date={day.date} cityLabel={city(day.citySlug)} />
       )}

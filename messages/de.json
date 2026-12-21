@@ -461,11 +461,20 @@
         "live_music": "Livemusik",
         "wine": "Weinbar",
         "family": "Familienfreundlich"
-      }
+      },
+      "guideNote": "Empfehlungen aus Wikivoyage, dem freien Reiseführer (Beschreibungen auf Englisch, CC BY-SA).",
+      "guideLink": "Reiseführer-Seite",
+      "bands": {
+        "budget": "Günstig",
+        "mid": "Mittelklasse",
+        "splurge": "Gehoben"
+      },
+      "lodgeMeals": "Im Park gibt es die Mahlzeiten in der Lodge. Meist sind sie im Preis enthalten.",
+      "lodgeEvening": "Abend in der Lodge: Abendessen vor Ort. Nach Sonnenuntergang darf man im Park nur mit Guide fahren – fragt in der Lodge nach einer geführten Nachtpirsch."
     },
     "evening": {
       "title": "Am Abend",
-      "dinner": "Abendessen nahe dem Hotel",
+      "dinner": "Abendessen",
       "styles": {
         "quiet": "Ruhig",
         "culture": "Kultur",

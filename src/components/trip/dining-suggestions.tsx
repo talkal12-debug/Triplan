@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import type { Venue } from "@/lib/nearby/schema";
 import { placeSearchUrl } from "@/lib/trip/google-maps";
 import { VenueList } from "./venue-list";
+import { VenueSource } from "./venue-source";
 
 /**
  * Restaurants around a meal slot (milestone 11). The list comes from
@@ -31,7 +32,7 @@ export function DiningSuggestions({ venues, at, label }: { venues: Venue[] | und
           {t("searchMaps")}
         </a>
       )}
-      {list.length > 0 && <p className="text-[11px] text-muted-foreground">{t("osmNote")}</p>}
+      <VenueSource venues={list} />
     </div>
   );
 }

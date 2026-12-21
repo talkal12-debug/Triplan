@@ -7,6 +7,7 @@ import type { Evening } from "@/lib/nearby/schema";
 import { placeSearchUrl } from "@/lib/trip/google-maps";
 import { AffiliateLinks } from "./affiliate-links";
 import { VenueList } from "./venue-list";
+import { VenueSource } from "./venue-source";
 
 /**
  * The evening of a day (milestone 11): dinner near the hotel, venues for the
@@ -58,6 +59,7 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
             <ExternalLink className="size-3" aria-hidden />
             {t("searchMapsVenues")}
           </a>
+          <VenueSource venues={[...evening.dinner, ...evening.venues]} />
         </div>
       )}
 

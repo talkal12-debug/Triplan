@@ -461,11 +461,20 @@
         "live_music": "Musique live",
         "wine": "Bar à vin",
         "family": "Pour les familles"
-      }
+      },
+      "guideNote": "Sélection de Wikivoyage, le guide de voyage libre (descriptions en anglais, CC BY-SA).",
+      "guideLink": "Page du guide",
+      "bands": {
+        "budget": "Petit budget",
+        "mid": "Prix moyens",
+        "splurge": "Haut de gamme"
+      },
+      "lodgeMeals": "Dans le parc, les repas sont servis au lodge. La plupart des lodges les incluent dans le prix.",
+      "lodgeEvening": "Soirée au lodge : dîner sur place. Rouler dans le parc après la tombée de la nuit exige un guide ; demandez au lodge s'il propose un safari de nuit guidé."
     },
     "evening": {
       "title": "Le soir",
-      "dinner": "Dîner près de l'hôtel",
+      "dinner": "Dîner",
       "styles": {
         "quiet": "Tranquille",
         "culture": "Culture",

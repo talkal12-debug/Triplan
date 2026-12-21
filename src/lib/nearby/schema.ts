@@ -26,6 +26,13 @@ export const venueSchema = z.object({
   wikidata: z.string().nullable(),
   /** Hints only: outdoor seating, wheelchair, vegetarian option, live music. */
   hints: z.array(z.enum(["outdoor", "wheelchair", "vegetarian", "live_music", "wine", "family"])),
+  /** Absent = OpenStreetMap. "wikivoyage" = a pick from the city's Wikivoyage article. */
+  source: z.enum(["osm", "wikivoyage"]).optional(),
+  /** Wikivoyage only: the listing's description (English), price note, price band and article. */
+  note: z.string().nullable().optional(),
+  price: z.string().nullable().optional(),
+  band: z.enum(["budget", "mid", "splurge"]).nullable().optional(),
+  page: z.string().nullable().optional(),
 });
 export type Venue = z.infer<typeof venueSchema>;
 

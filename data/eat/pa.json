@@ -1,0 +1,25 @@
+{
+ "generatedAt": "2026-12-21T19:30:13.525Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "panama-city": {
+   "page": "Panama City",
+   "venues": [
+    {
+     "name": "Capital Bistró Panamá",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 8.95372,
+     "lng": -79.53603,
+     "note": "Amazing views of the city's skyline. Chillout music and large sofas on the upper terrace.",
+     "price": "$18-28",
+     "hours": "Kitchen opens 18:30",
+     "website": null,
+     "wikidata": null,
+     "page": "Panama City"
+    }
+   ]
+  }
+ }
+}

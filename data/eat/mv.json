@@ -1,0 +1,67 @@
+{
+ "generatedAt": "2026-12-21T19:28:58.055Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "male": {
+   "page": "Malé",
+   "venues": [
+    {
+     "name": "Jade Bistro",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": 4.17797,
+     "lng": 73.51555,
+     "note": "Air-conditioned, pleasant coffee shop with Wi-Fi. They serve croissants, pastries and basic meals.",
+     "price": "Cappuccino US$2.50, Rf 20-30",
+     "hours": null,
+     "website": null,
+     "wikidata": null,
+     "page": "Malé"
+    },
+    {
+     "name": "FoodBank",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": 4.17698,
+     "lng": 73.51506,
+     "note": "Some of the best seafood and local cuisine in town. European and Indian food also available.",
+     "price": "US$6-40",
+     "hours": "09:00-00:30",
+     "website": null,
+     "wikidata": null,
+     "page": "Malé"
+    },
+    {
+     "name": "Breakwater",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": 4.17383,
+     "lng": 73.51823,
+     "note": "Open air café serving delicious local and Asian (especially Thai) cuisine with an eye for spice.",
+     "price": "US$4-8, Rf 60-120",
+     "hours": "08:00–00:00 daily",
+     "website": "https://facebook.com/breakwater.maldives/",
+     "wikidata": null,
+     "page": "Malé"
+    },
+    {
+     "name": "Seagull Café",
+     "kind": "cafe",
+     "section": "eat",
+     "band": null,
+     "lat": 4.17792,
+     "lng": 73.50991,
+     "note": "A two-floor outdoor café with a large and decent menu. The real draw, however, is the gelataria, which serves the best ice cream on the island.",
+     "price": "Rf 50-120",
+     "hours": "Sat–Thu 09:00–00:00; Fri 16:00–00:00",
+     "website": "https://www.facebook.com/SeagullCafeHouse",
+     "wikidata": null,
+     "page": "Malé"
+    }
+   ]
+  }
+ }
+}

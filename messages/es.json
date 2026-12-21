@@ -461,11 +461,20 @@
         "live_music": "Música en vivo",
         "wine": "Bar de vinos",
         "family": "Para familias"
-      }
+      },
+      "guideNote": "Recomendaciones de Wikivoyage, la guía de viajes libre (descripciones en inglés, CC BY-SA).",
+      "guideLink": "Página de la guía",
+      "bands": {
+        "budget": "Económico",
+        "mid": "Gama media",
+        "splurge": "De lujo"
+      },
+      "lodgeMeals": "En el parque, las comidas se sirven en el lodge. La mayoría las incluye en la tarifa.",
+      "lodgeEvening": "Noche en el lodge: cena allí mismo. Conducir por el parque de noche requiere guía; pregunten en el lodge por un safari nocturno guiado."
     },
     "evening": {
       "title": "Por la noche",
-      "dinner": "Cena cerca del hotel",
+      "dinner": "Cena",
       "styles": {
         "quiet": "Tranquila",
         "culture": "Cultura",

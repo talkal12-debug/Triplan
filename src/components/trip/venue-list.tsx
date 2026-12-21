@@ -34,8 +34,14 @@ export function VenueList({ venues, className, compact = false }: { venues: Venu
           <span className="text-xs text-muted-foreground">
             {t(`kinds.${v.kind}`)}
             {v.cuisine && ` · ${v.cuisine}`}
+            {v.band && ` · ${t(`bands.${v.band}`)}`}
             {` · ${distance(v.distanceM / 1000)}`}
           </span>
+          {v.note && (
+            <span className="basis-full text-xs text-muted-foreground" dir="ltr" lang="en">
+              {v.note}
+            </span>
+          )}
           {!compact && v.openingHours && (
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground" dir="ltr" title={t("hours")}>
               <Clock className="size-3" aria-hidden />

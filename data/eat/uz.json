@@ -1,0 +1,109 @@
+{
+ "generatedAt": "2026-12-21T19:34:18.023Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "tashkent": {
+   "page": "Tashkent",
+   "venues": [
+    {
+     "name": "Ariston Park",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.3145,
+     "lng": 69.2977,
+     "note": "Acceptable place by the park.",
+     "price": null,
+     "hours": "Daily 10:00-23:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Tashkent"
+    },
+    {
+     "name": "Caravan",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.2852,
+     "lng": 69.2577,
+     "note": "Good reviews for their trad Uzbek food.",
+     "price": null,
+     "hours": "Daily 11:00-14:00",
+     "website": "https://caravangroup.uz/",
+     "wikidata": null,
+     "page": "Tashkent"
+    },
+    {
+     "name": "Jumanji",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.2957,
+     "lng": 69.2552,
+     "note": "Big portions of high quality central Asian, Chinese and European food.",
+     "price": null,
+     "hours": "Mon-Sat 12:00-23:00, Sun 17:00-23:00",
+     "website": "https://jumanji.uz/",
+     "wikidata": null,
+     "page": "Tashkent"
+    },
+    {
+     "name": "Khangan",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.2935,
+     "lng": 69.2462,
+     "note": "Quality Korean food.",
+     "price": null,
+     "hours": "24 hours",
+     "website": null,
+     "wikidata": null,
+     "page": "Tashkent"
+    },
+    {
+     "name": "Bella Napoli",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.2796,
+     "lng": 69.2476,
+     "note": "Cosy chain pizzeria serving the usual Italian staples.",
+     "price": null,
+     "hours": "Daily 11:00-23:00",
+     "website": "https://www.abnmbgroup.com/",
+     "wikidata": null,
+     "page": "Tashkent"
+    },
+    {
+     "name": "Pro.Khinkali",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.322,
+     "lng": 69.2831,
+     "note": "Good Georgian restaurant.",
+     "price": null,
+     "hours": "Daily 09:00-00:00",
+     "website": "https://www.instagram.com/prokhinkali.tashkent/",
+     "wikidata": null,
+     "page": "Tashkent"
+    },
+    {
+     "name": "Shashleek",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 41.3119,
+     "lng": 69.2942,
+     "note": "Family-friendly chain restaurant by the eco-park.",
+     "price": null,
+     "hours": "Daily 12:00-03:00",
+     "website": "https://www.instagram.com/shashleek.uz/",
+     "wikidata": null,
+     "page": "Tashkent"
+    }
+   ]
+  }
+ }
+}

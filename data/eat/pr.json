@@ -1,0 +1,53 @@
+{
+ "generatedAt": "2026-12-21T19:30:48.815Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "san-juan": {
+   "page": "San Juan",
+   "venues": [
+    {
+     "name": "Club Brava",
+     "kind": "nightclub",
+     "section": "drink",
+     "band": null,
+     "lat": 18.44321,
+     "lng": -66.01738,
+     "note": "Large and popular nightclub.",
+     "price": null,
+     "hours": "Thu-Sat from 10PM-4AM",
+     "website": "http://m.mainstreethub.com/clubbrava",
+     "wikidata": null,
+     "page": "San Juan"
+    },
+    {
+     "name": "Barrachina",
+     "kind": "bar",
+     "section": "drink",
+     "band": null,
+     "lat": 18.46452,
+     "lng": -66.11723,
+     "note": "Home of the original Piña Colada, a stone marker on the outside wall marks the location.",
+     "price": null,
+     "hours": "Sun-Tue Thu 10AM-10PM, Wed 10AM-6PM, Fri Sat 10AM-11PM",
+     "website": "http://barrachina.com",
+     "wikidata": null,
+     "page": "San Juan"
+    },
+    {
+     "name": "La Taberna Lúpulo",
+     "kind": "bar",
+     "section": "drink",
+     "band": null,
+     "lat": 18.46745,
+     "lng": -66.1173,
+     "note": "Probably the best place in San Juan to grab a beer that's not Medalla or Coors Light.",
+     "price": null,
+     "hours": "Mon-Fri 6PM-2AM, Sat Sun 1PM-2AM",
+     "website": "https://www.latabernalupulo.com/",
+     "wikidata": null,
+     "page": "San Juan"
+    }
+   ]
+  }
+ }
+}

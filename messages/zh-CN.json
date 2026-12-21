@@ -461,11 +461,20 @@
         "live_music": "现场音乐",
         "wine": "葡萄酒吧",
         "family": "适合家庭"
-      }
+      },
+      "guideNote": "来自免费旅行指南 Wikivoyage 的推荐（英文描述，CC BY-SA）。",
+      "guideLink": "指南页面",
+      "bands": {
+        "budget": "经济",
+        "mid": "中档",
+        "splurge": "高档"
+      },
+      "lodgeMeals": "在保护区内，餐食由营地酒店提供，大多数已包含在房费中。",
+      "lodgeEvening": "晚上在营地酒店：就地用晚餐。日落后在保护区内行车需要向导，可以向酒店询问是否有向导带领的夜间游猎。"
     },
     "evening": {
       "title": "夜晚",
-      "dinner": "酒店附近的晚餐",
+      "dinner": "晚餐",
       "styles": {
         "quiet": "轻松",
         "culture": "文化",

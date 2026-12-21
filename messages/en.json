@@ -461,11 +461,20 @@
         "live_music": "Live music",
         "wine": "Wine bar",
         "family": "Family friendly"
-      }
+      },
+      "guideNote": "Picks from Wikivoyage, the free travel guide (descriptions in English, CC BY-SA).",
+      "guideLink": "Guide page",
+      "bands": {
+        "budget": "Budget",
+        "mid": "Mid-range",
+        "splurge": "Splurge"
+      },
+      "lodgeMeals": "In the park, meals are served at the lodge. Most lodges include them in the rate.",
+      "lodgeEvening": "Evening at the lodge: dinner on site. Driving in the park after dark needs a guide, so ask the lodge about a guided night drive."
     },
     "evening": {
       "title": "Evening",
-      "dinner": "Dinner near the hotel",
+      "dinner": "Dinner",
       "styles": {
         "quiet": "Relaxed",
         "culture": "Culture",

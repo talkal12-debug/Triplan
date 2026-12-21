@@ -1,0 +1,137 @@
+{
+ "generatedAt": "2026-12-21T19:24:09.224Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "nadi": {
+   "page": "Nadi",
+   "venues": [
+    {
+     "name": "Tu's Place",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -17.7763,
+     "lng": 177.4327,
+     "note": "The best restaurant in all of Nadi for authentic and traditional Fijian food. Beyond that, there are dishes inspired by European and Asian (particularly Thai) cuisine.",
+     "price": null,
+     "hours": "Daily 7AM-10:30PM",
+     "website": "http://www.tusplace.webs.com",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "Daikoku Restaurant",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -17.7811,
+     "lng": 177.4301,
+     "note": "A popular teppanyaki steak house. The service and quality of the food is better if you book in advance as it is busy and the number of trained staff is limited.",
+     "price": null,
+     "hours": "Mon-Sat noon-2PM, 6PM-9:30PM",
+     "website": "http://www.daikokufiji.com/fiji/2015/07/21/nadi/",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "Mumbai Dhaba",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -17.8007,
+     "lng": 177.4155,
+     "note": "Best value for money Indian in Nadi. The building on the outside looks rundown but the ambience on the inside is great.",
+     "price": null,
+     "hours": null,
+     "website": "https://www.facebook.com/www.MumbaiDhaba.com.fj/",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "ZigZag Cafe",
+     "kind": "cafe",
+     "section": "eat",
+     "band": null,
+     "lat": -17.8007,
+     "lng": 177.4145,
+     "note": "Friendly staff and top-class service. The large-sized soft serves are a real treat in the warm climate.",
+     "price": null,
+     "hours": null,
+     "website": "https://www.facebook.com/ZigZagCafe.Fiji/",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "Taste Fiji Kitchen",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -17.77109,
+     "lng": 177.43647,
+     "note": "Serves breakfast, brunch, lunch, pastries and desserts. Dishes from all over the world. The sweet treats are in particular delicious.",
+     "price": null,
+     "hours": null,
+     "website": "https://tastefiji.com/",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "Ed's Bar",
+     "kind": "nightclub",
+     "section": "drink",
+     "band": null,
+     "lat": -17.7754,
+     "lng": 177.4333,
+     "note": "The bar has a dance area, outdoor beer gardens, pool tables and occasionally a live band pops by. The crowd is a mix of locals and tourists so you won't feel out of place whoever you are.",
+     "price": null,
+     "hours": "Daily 5PM til late",
+     "website": "http://edsbarfijiislands.com/",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "Ice Bar",
+     "kind": "nightclub",
+     "section": "drink",
+     "band": null,
+     "lat": -17.7796,
+     "lng": 177.431,
+     "note": "A modern and stylish bar and nightclub with a sleek dance floor. The real partying starts from 10PM and continues very late into the night.",
+     "price": null,
+     "hours": "Daily 2PM-5AM",
+     "website": "https://www.facebook.com/icebar.fj/",
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "Aliba Best Quality Kava Bar",
+     "kind": "bar",
+     "section": "drink",
+     "band": null,
+     "lat": -17.762,
+     "lng": 177.452,
+     "note": "Serves beer and kava and has a couple of billiard tables as well.",
+     "price": null,
+     "hours": null,
+     "website": null,
+     "wikidata": null,
+     "page": "Nadi"
+    },
+    {
+     "name": "The Hive",
+     "kind": "bar",
+     "section": "drink",
+     "band": null,
+     "lat": -17.7755,
+     "lng": 177.4331,
+     "note": null,
+     "price": null,
+     "hours": "4-10PM daily",
+     "website": null,
+     "wikidata": null,
+     "page": "Nadi"
+    }
+   ]
+  }
+ }
+}

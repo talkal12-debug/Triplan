@@ -461,11 +461,20 @@
         "live_music": "ライブ音楽",
         "wine": "ワインバー",
         "family": "家族向け"
-      }
+      },
+      "guideNote": "無料の旅行ガイド Wikivoyage のおすすめ（説明は英語、CC BY-SA）。",
+      "guideLink": "ガイドのページ",
+      "bands": {
+        "budget": "手頃",
+        "mid": "中価格帯",
+        "splurge": "高級"
+      },
+      "lodgeMeals": "公園内では食事はロッジで出されます。多くのロッジでは宿泊料金に含まれています。",
+      "lodgeEvening": "夜はロッジで：夕食はロッジで。日没後の公園内の移動にはガイドが必要なので、ガイド付きナイトドライブがあるかロッジに聞いてみましょう。"
     },
     "evening": {
       "title": "夜",
-      "dinner": "ホテル近くの夕食",
+      "dinner": "夕食",
       "styles": {
         "quiet": "のんびり",
         "culture": "カルチャー",

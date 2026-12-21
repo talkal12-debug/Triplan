@@ -194,6 +194,8 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
           {a.kind === "meal" && !compact && (() => {
             // Where the meal happens: the stop before it, else the one after.
             const day = plan.itinerary.days[dayIndex];
+            // In a safari park meals are at the lodge.
+            if (plan.cities.find((c) => c.slug === day.citySlug)?.kind === "park") return <p className="mt-2 text-xs text-muted-foreground">{t("nearby.lodgeMeals")}</p>;
             const i = day.activities.findIndex((x) => x.id === a.id);
             const around = [...day.activities.slice(0, i).reverse(), ...day.activities.slice(i + 1)].map((x) => (x.placeId ? plan.places[x.placeId] : undefined)).find(Boolean);
             return <DiningSuggestions venues={plan.extras?.dining?.[a.id]} at={around ? { lat: around.lat, lng: around.lng } : null} label={around ? placeLabel(around, locale) : ""} />;

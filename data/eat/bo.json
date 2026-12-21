@@ -1,0 +1,39 @@
+{
+ "generatedAt": "2026-12-21T19:20:34.639Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "la-paz": {
+   "page": "La Paz",
+   "venues": [
+    {
+     "name": "Popular Cocina Boliviana",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -16.49602,
+     "lng": -68.13835,
+     "note": "Lunch place serving contemporary Bolivian food: opened in late 2017 and quickly became, well, popular.",
+     "price": "Bs. 60",
+     "hours": "Mon–S 12:30-14:30",
+     "website": null,
+     "wikidata": null,
+     "page": "La Paz"
+    },
+    {
+     "name": "Café Vida",
+     "kind": "cafe",
+     "section": "eat",
+     "band": null,
+     "lat": -16.4971,
+     "lng": -68.13775,
+     "note": "Organic vegan restaurant serving healthy, fresh meals: some Andean cuisine and some from further afield.",
+     "price": "Bs. 32 for the lunch combo",
+     "hours": null,
+     "website": null,
+     "wikidata": null,
+     "page": "La Paz"
+    }
+   ]
+  }
+ }
+}

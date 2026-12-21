@@ -1,0 +1,72 @@
+{
+ "generatedAt": "2026-12-21T19:32:26.647Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "arusha": {
+   "page": "Arusha",
+   "venues": [
+    {
+     "name": "Africafe Coffee House",
+     "kind": "cafe",
+     "section": "eat",
+     "band": null,
+     "lat": -3.37156,
+     "lng": 36.69483,
+     "note": "Stylish European cafe, that is famous with foreigners. Good coffee specialties, delicious pastries like carrot or chocolate-banana cake as well as muffins, breakfast, burgers, salads or…",
+     "price": "Cakes from Tsh 5,000",
+     "hours": "8AM-8PM",
+     "website": null,
+     "wikidata": null,
+     "page": "Arusha"
+    },
+    {
+     "name": "Via Via Cultural Cafe",
+     "kind": "cafe",
+     "section": "eat",
+     "band": null,
+     "lat": -3.36951,
+     "lng": 36.6965,
+     "note": "Nice and quiet setting, popular with ICTR employees. Concert and Party every Thursday night. You can also book cultural tours there.",
+     "price": "From Tsh 6,000",
+     "hours": "9:30AM-?",
+     "website": null,
+     "wikidata": null,
+     "page": "Arusha"
+    },
+    {
+     "name": "Kiti Moto",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -3.3684,
+     "lng": 36.68074,
+     "note": "This restaurant is dedicated to serving only pork, which is not common in East Africa. The main carbohydrate is ugali (maize meal, not wet).",
+     "price": "Local (not tourist) prices here: Tsh 10,000 to 20,000 for two people",
+     "hours": "Lunch and dinner until about 9 or 10PM, 7 days a week",
+     "website": null,
+     "wikidata": null,
+     "page": "Arusha"
+    }
+   ]
+  },
+  "zanzibar": {
+   "page": "Zanzibar",
+   "venues": [
+    {
+     "name": "Forodhani Gardens",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": -6.16074,
+     "lng": 39.18873,
+     "note": "Forodhani Gardens is a nightly affair by the water. It is not to be missed place to eat in Zanzibar. It starts at around 5PM and gets busy after the sun sets.",
+     "price": null,
+     "hours": "opens in the late afternoon",
+     "website": null,
+     "wikidata": null,
+     "page": "Zanzibar"
+    }
+   ]
+  }
+ }
+}

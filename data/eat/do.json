@@ -1,0 +1,100 @@
+{
+ "generatedAt": "2026-12-21T19:23:12.543Z",
+ "source": "Wikivoyage (CC BY-SA 4.0), https://en.wikivoyage.org",
+ "cities": {
+  "punta-cana": {
+   "page": "Punta Cana",
+   "venues": [
+    {
+     "name": "Capitan Cook",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": 18.69213,
+     "lng": -68.42282,
+     "note": "If seafood is your favourite, try what locals have declared the best lobster in town.",
+     "price": null,
+     "hours": null,
+     "website": null,
+     "wikidata": null,
+     "page": "Punta Cana"
+    },
+    {
+     "name": "Las Leñas II",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": null,
+     "lat": 18.68493,
+     "lng": -68.45209,
+     "note": "Spanish-style coffee shop and bakery with Wi-Fi. Comfortable seating, urban clientèle, and great food along with the rustic decoration give this place a welcoming character.",
+     "price": null,
+     "hours": null,
+     "website": null,
+     "wikidata": null,
+     "page": "Punta Cana"
+    }
+   ]
+  },
+  "santo-domingo": {
+   "page": "Santo Domingo",
+   "venues": [
+    {
+     "name": "TGI Fridays",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 18.46948,
+     "lng": -69.93901,
+     "note": null,
+     "price": null,
+     "hours": "Mon-Thu 12:00-00:00; Fri-Sun 12:00-01:00",
+     "website": "http://www.fridaysdr.com.do/",
+     "wikidata": null,
+     "page": "Santo Domingo"
+    },
+    {
+     "name": "Tony Roma's",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 18.45829,
+     "lng": -69.93567,
+     "note": null,
+     "price": null,
+     "hours": "Sun-Thu 11:00-00:00; Fri Sat 11:00-01:00",
+     "website": "https://locations.tonyromas.com/dominican-republic/santo-domingo/ave.-sarasota-29,-bella-vista",
+     "wikidata": null,
+     "page": "Santo Domingo"
+    },
+    {
+     "name": "Outback Steak House",
+     "kind": "restaurant",
+     "section": "eat",
+     "band": "mid",
+     "lat": 18.46949,
+     "lng": -69.93901,
+     "note": null,
+     "price": null,
+     "hours": "Sun-Thu 12:00-23:00; Fri Sat 12:00-00:00",
+     "website": null,
+     "wikidata": null,
+     "page": "Santo Domingo"
+    },
+    {
+     "name": "Hard Rock Cafe",
+     "kind": "cafe",
+     "section": "eat",
+     "band": "mid",
+     "lat": 18.47273,
+     "lng": -69.94326,
+     "note": null,
+     "price": null,
+     "hours": "Sun-Thu 12:00-00:00; Fri Sat 12:00-01:00",
+     "website": "http://www.hardrock.com/cafes/santo-domingo/",
+     "wikidata": null,
+     "page": "Santo Domingo"
+    }
+   ]
+  }
+ }
+}
