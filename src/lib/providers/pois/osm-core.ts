@@ -277,8 +277,31 @@ export function dropDuplicatePlaces<T extends Pick<PlaceSeed, "id" | "city" | "n
   return places.filter((p) => ids.has(p.id));
 }
 
+/** A market word in the name, in the languages of the catalogue. */
+const MARKET_NAME =
+  /market|mercad|mercat|march[eé]|markt|souk|suq|bazaa?r|soko|pasar|pazar|piac|tr[žz]nic|targ|tori|torg|halle|feria|\bchợ|рын|ринок|سوق|بازار|שוק|市场|市場|夜市|시장|ตลาด|बाज़ार|बाजार|pasa[rd]/i;
+
+/**
+ * Every named OpenStreetMap marketplace qualifies, so a city with few famous sites fills up with
+ * neighbourhood produce stalls, street-light points and shops mapped as markets (Nairobi had 52 of 80,
+ * among them "Security light" and "Adopt a light"). A market with a Wikidata article stays; of the
+ * others, at most `max` per city whose name says it is a market.
+ */
+export function limitPlainMarkets<T extends Pick<PlaceSeed, "city" | "category" | "wikidata" | "names" | "nameLocal">>(places: T[], max = 3): T[] {
+  const kept = new Map<string, number>();
+  return places.filter((p) => {
+    if (p.category !== "market" || p.wikidata) return true;
+    const name = `${p.names.en ?? ""} ${p.nameLocal ?? ""}`;
+    if (!MARKET_NAME.test(name)) return false;
+    const n = kept.get(p.city) ?? 0;
+    if (n >= max) return false;
+    kept.set(p.city, n + 1);
+    return true;
+  });
+}
+
 export function selectPlaces(places: PlaceSeed[], limit = 80): PlaceSeed[] {
-  places = dropDuplicatePlaces(places);
+  places = limitPlainMarkets(dropDuplicatePlaces(places));
   const ranked = [...places].sort((a, b) => b.iconicity - a.iconicity || (b.openingHours ? 1 : 0) - (a.openingHours ? 1 : 0));
   const seen = new Set<string>();
   // Places of worship: in Italy nearly every village church has an article, and they crowd out villas,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { selectPlaces, clampBox, overpassQueriesFor, parseableHours, slugify, dropDuplicatePlaces } from "@/lib/providers/pois/osm-core";
+import { readdirSync, readFileSync } from "node:fs";
+import { selectPlaces, clampBox, overpassQueriesFor, parseableHours, slugify, dropDuplicatePlaces, limitPlainMarkets } from "@/lib/providers/pois/osm-core";
 import type { PlaceSeed } from "@/lib/data/schemas";
 import { worldCities } from "../../scripts/world/cities";
 
@@ -151,7 +152,7 @@ describe("duplicate places", () => {
   });
 
   it("leaves the catalogue with no twins", async () => {
-    const { readdirSync, readFileSync } = await import("node:fs");
+
     let twins = 0;
     for (const f of readdirSync("data/world").filter((x) => x.endsWith(".json"))) {
       const places = dropDuplicatePlaces(JSON.parse(readFileSync(`data/world/${f}`, "utf8")).places as Parameters<typeof dropDuplicatePlaces>[0]);
@@ -164,5 +165,30 @@ describe("duplicate places", () => {
       }
     }
     expect(twins).toBe(0);
+  });
+});
+
+describe("limitPlainMarkets", () => {
+  const m = (id: string, en: string, wikidata: string | null = null) => ({ city: "nairobi", category: "market" as const, names: { en }, nameLocal: en, wikidata, id });
+  it("keeps markets with an article, and at most three others whose name says market", () => {
+    const out = limitPlainMarkets([
+      m("a", "City Market", "Q1"),
+      m("b", "Security light"),
+      m("c", "Adopt a light"),
+      m("d", "Gikomba Market"),
+      m("e", "Kariokor Market"),
+      m("f", "Westlands Curio Market"),
+      m("g", "Wapewape market"),
+      { city: "nairobi", category: "museum" as const, names: { en: "Nairobi National Museum" }, nameLocal: "", wikidata: null, id: "h" },
+    ]);
+    expect(out.map((p) => p.id)).toEqual(["a", "d", "e", "f", "h"]);
+  });
+  it("leaves no catalogue city with more than three plain markets", () => {
+    for (const f of readdirSync("data/world").filter((x) => x.endsWith(".json"))) {
+      const places = limitPlainMarkets(JSON.parse(readFileSync(`data/world/${f}`, "utf8")).places as Parameters<typeof limitPlainMarkets>[0]);
+      const per = new Map<string, number>();
+      for (const p of places) if (p.category === "market" && !p.wikidata) per.set(p.city, (per.get(p.city) ?? 0) + 1);
+      for (const [city, n] of per) expect(n, `${f} ${city}`).toBeLessThanOrEqual(3);
+    }
   });
 });
