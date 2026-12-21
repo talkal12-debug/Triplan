@@ -13,7 +13,7 @@ import type { Locale } from "@/lib/i18n/locales";
 import { nearestAirport } from "@/lib/data/airports";
 import { originAirport } from "@/lib/server/origin-airport";
 import { borrowBeaches } from "@/lib/planner/beaches";
-import { getWorldPlaces, hasWorldCountry } from "@/lib/data/world";
+import { getWorldCity, getWorldPlaces, hasWorldCountry } from "@/lib/data/world";
 import { sleepZones as sleepZonesFor, type SleepZone } from "@/lib/planner/sleep-zones";
 import { LINKS_VERSION } from "@/lib/links-version";
 import { buildNearby } from "./nearby-plan";
@@ -38,7 +38,11 @@ export async function loadPlanContext(prefs: TripPreferences): Promise<PlanConte
   for (const dest of prefs.destinations) {
     const code = dest.countryCode.toUpperCase();
     let destCities: CitySeed[];
-    const custom: CitySeed[] = (dest.customCities ?? []).filter((c) => dest.cities.includes(c.slug)).map((c) => ({ slug: c.slug, countryCode: code, names: c.names, center: c.center, bbox: c.bbox }));
+    // A catalogue park keeps its kind and park facts (the wizard sends only names and coordinates).
+    const custom: CitySeed[] = (dest.customCities ?? []).filter((c) => dest.cities.includes(c.slug)).map((c) => {
+      const known = getWorldCity(code, c.slug);
+      return { slug: c.slug, countryCode: code, names: c.names, center: c.center, bbox: c.bbox, ...(known?.kind === "park" ? { kind: known.kind, park: known.park, image: known.image } : {}) };
+    });
     if (isDemoCountry(code)) {
       const all = getSeedCities(code);
       const seeded = dest.cities.length ? all.filter((c) => dest.cities.includes(c.slug)) : custom.length ? [] : all;

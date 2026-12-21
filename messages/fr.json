@@ -206,7 +206,8 @@
       "top_interest": "Votre premier centre d'intérêt : {interest}",
       "beach_time": "Vacances plage : la plage jusqu'au milieu de l'après-midi",
       "relax_hotel": "Vacances plage : repos à l'hôtel et à la piscine",
-      "excursion_day": "Journée de sortie pendant les vacances"
+      "excursion_day": "Journée de sortie pendant les vacances",
+      "game_drive": "{part, select, morning {Départ aux premières lueurs, quand les animaux sont les plus actifs} other {En fin d'après-midi, quand la chaleur retombe et que les animaux redeviennent actifs}}"
     },
     "weekdays": {
       "sunday": "dimanche",
@@ -232,7 +233,9 @@
       "few_places_left": "Plus d'attractions pour cette destination : {days} jours libres",
       "must_visit_unplaced": "« {name} » de votre liste n'a pas trouvé sa place (fermé à vos dates ou trop loin). Essayez « Reconstruire » ou ajoutez-le à la main.",
       "must_visit_unresolved": "Impossible de localiser « {name} ». Vérifiez l'orthographe ou choisissez une suggestion.",
-      "long_day_trip": "{city} : une longue excursion, environ {minutes} min par trajet. Gardée parce que vous l'avez choisie."
+      "long_day_trip": "{city} : une longue excursion, environ {minutes} min par trajet. Gardée parce que vous l'avez choisie.",
+      "park_transfer": "{city} : l'accès est long, environ {hours} h de route depuis la ville la plus proche, ou un court vol intérieur d'environ {flight} min. Le jour d'arrivée, le programme commence après le déjeuner.",
+      "park_transfer_road": "{city} : environ {hours} h de route depuis la ville la plus proche. Le jour d'arrivée, le programme commence après le déjeuner."
     },
     "rainPlan": "Plan pluie",
     "tripStats": "Total {distance} à pied, {places} attractions, {verified} % avec horaires vérifiés",
@@ -759,7 +762,8 @@
       "cityRequired": "Choisissez au moins une ville dans ce pays",
       "coveredCities": "Villes en {country}",
       "coveredCitiesHint": "Ces villes arrivent avec des attractions préparées à l'avance (OpenStreetMap, Wikipédia), le plan se construit donc vite. Une autre ville ? Cherchez ci-dessous.",
-      "moreCities": "D'autres villes en {country}"
+      "moreCities": "D'autres villes en {country}",
+      "parkBadge": "Safari"
     },
     "dates": {
       "title": "Quand ?",

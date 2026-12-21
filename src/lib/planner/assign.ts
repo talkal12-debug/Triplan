@@ -41,6 +41,8 @@ export function dayCapacity(slot: DaySlot, kind: DayKind, budget: DayBudget): nu
   let cap = budget.activeMinutes;
   if (kind !== "full") cap *= budget.halfDayShare;
   if (slot.isTransfer) cap *= 0.75;
+  // Out of a safari park: the morning is spent on the road, only the afternoon is left.
+  if (slot.lateStart) cap *= 0.6;
   cap -= slot.dayTripMinutes; // travel eats the day
   return Math.max(0, Math.round(cap));
 }
@@ -110,8 +112,10 @@ export function plannedWalkKm(candidates: ScoredPlace[], start: { lat: number; l
 export function assignClusters(
   slots: DaySlot[],
   clustersByCity: Map<string, Cluster[]>,
-  budget: DayBudget,
+  tripBudget: DayBudget,
   prefs: TripPreferences,
+  /** Per-city budget (a safari park runs from dawn); the trip budget when absent. */
+  budgetFor: (citySlug: string) => DayBudget = () => tripBudget,
 ): { days: DayPlan[]; pool: Map<string, ScoredPlace[]> } {
   const total = slots.length;
   const remaining = new Map<string, Cluster[]>();
@@ -130,7 +134,7 @@ export function assignClusters(
     const available = members.reduce((m, p) => m + p.place.visitMinutes + INTRA_CLUSTER_MIN, 0);
     const totalCapacity = slots
       .filter((s) => s.citySlug === city)
-      .reduce((s, slot) => s + dayCapacity(slot, dayKind(slot.dayIndex, total), budget), 0);
+      .reduce((s, slot) => s + dayCapacity(slot, dayKind(slot.dayIndex, total), budgetFor(slot.citySlug)), 0);
     const scale = totalCapacity > 0 && available < totalCapacity ? Math.min(1, (available / totalCapacity) * 1.25) : 1;
     // A day must at least be able to hold the longest single visit.
     const floor = Math.max(60, ...members.map((p) => p.place.visitMinutes + INTRA_CLUSTER_MIN));
@@ -138,6 +142,7 @@ export function assignClusters(
   }
 
   for (const slot of slots) {
+    const budget = budgetFor(slot.citySlug);
     const kind = dayKind(slot.dayIndex, total);
     const raw = dayCapacity(slot, kind, budget);
     const { scale, floor } = scaleByCity.get(slot.citySlug) ?? { scale: 1, floor: 60 };

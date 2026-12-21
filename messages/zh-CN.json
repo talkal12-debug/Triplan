@@ -206,7 +206,8 @@
       "top_interest": "您的首选兴趣：{interest}",
       "beach_time": "海滩度假：海滩到下午三点",
       "relax_hotel": "海滩度假：在酒店和泳池休息",
-      "excursion_day": "假期中的出游日"
+      "excursion_day": "假期中的出游日",
+      "game_drive": "{part, select, morning {天一亮就出发，这时动物最活跃} other {傍晚时分，暑气消退，动物重新活跃起来}}"
     },
     "weekdays": {
       "sunday": "周日",
@@ -232,7 +233,9 @@
       "few_places_left": "此目的地的景点已用完：{days} 个空闲日",
       "must_visit_unplaced": "清单中的“{name}”未能安排（您的日期不开放或太远）。请尝试“重新生成”或手动添加。",
       "must_visit_unresolved": "无法定位“{name}”。请检查拼写或选择一个建议。",
-      "long_day_trip": "{city}：较长的一日游，单程约 {minutes} 分钟。因为您选择了它，所以保留。"
+      "long_day_trip": "{city}：较长的一日游，单程约 {minutes} 分钟。因为您选择了它，所以保留。",
+      "park_transfer": "{city}：路途较远，从最近的城市驾车约 {hours} 小时，或乘坐约 {flight} 分钟的国内航班。抵达当天的行程从午饭后开始。",
+      "park_transfer_road": "{city}：从最近的城市驾车约 {hours} 小时。抵达当天的行程从午饭后开始。"
     },
     "rainPlan": "雨天方案",
     "tripStats": "共步行 {distance}，{places} 个景点，{verified}% 的开放时间已核实",
@@ -759,7 +762,8 @@
       "cityRequired": "请在该国家至少选择一个城市",
       "coveredCities": "{country}的城市",
       "coveredCitiesHint": "这些城市的景点已预先准备好（OpenStreetMap、维基百科），因此行程生成很快。其他城市？请在下方搜索。",
-      "moreCities": "{country}的更多城市"
+      "moreCities": "{country}的更多城市",
+      "parkBadge": "游猎"
     },
     "dates": {
       "title": "什么时候？",

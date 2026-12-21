@@ -1,4 +1,4 @@
-import { computeBudgets, type DayBudget } from "./budgets";
+import { budgetForCity, computeBudgets, isPark, type DayBudget } from "./budgets";
 import { haversineKm } from "./geo";
 import type { Itinerary, ItineraryDay, PlannerCity, PlannerPlace } from "./itinerary";
 import { opensOnDate } from "./opening";
@@ -44,6 +44,14 @@ function baseFor(it: Itinerary, day: ItineraryDay, ctx: EditContext) {
   return { center: isDayTrip && city ? city.center : stay.center, isDayTrip };
 }
 
+/** A hotel change into or out of a safari park starts the day after lunch (same rule as planStays). */
+function lateStartOf(it: Itinerary, day: ItineraryDay, ctx: EditContext): boolean {
+  if (!day.activities.some((a) => a.kind === "hotel_checkout")) return false;
+  const kindOf = (slug: string | undefined) => ctx.cities.find((c) => c.slug === slug);
+  const previous = it.stays.find((s) => s.toDay === day.index - 1);
+  return isPark(kindOf(day.citySlug)) || isPark(kindOf(previous?.citySlug));
+}
+
 /** Re-time one day from an explicit ordered list of place ids (user order is kept). */
 function rescheduleDay(
   it: Itinerary,
@@ -53,7 +61,8 @@ function rescheduleDay(
   opts: { capacityScale?: number; walkScale?: number; keepAll?: boolean } = {},
 ): ItineraryDay {
   const places = placeMap(ctx);
-  const base = budgetOf(ctx);
+  const city = ctx.cities.find((c) => c.slug === day.citySlug);
+  const base = budgetForCity(budgetOf(ctx), city);
   // "Too light" asks for more than the default day, so the walking budget stretches with the capacity.
   const budget = opts.walkScale ? { ...base, walkKmMax: base.walkKmMax * opts.walkScale } : base;
   const { center, isDayTrip } = baseFor(it, day, ctx);
@@ -72,6 +81,7 @@ function rescheduleDay(
     citySlug: day.citySlug,
     isDayTrip,
     isTransfer: day.activities.some((a) => a.kind === "hotel_checkout"),
+    lateStart: lateStartOf(it, day, ctx),
     dayTripMinutes: tripMinutes,
     longDayTrip: day.dayTrip?.long ?? false,
     kind,
@@ -84,7 +94,7 @@ function rescheduleDay(
     plannedWalkKm: 0,
   };
   const beaches = ctx.prefs.tripStyle === "relax" ? beachesNear([...ctx.places.values()], center) : undefined;
-  const result = scheduleDay(plan, { prefs: ctx.prefs, budget, base: center, pool: [], fixedOrder: true, locked: pinned, travel: ctx.travel, beaches });
+  const result = scheduleDay(plan, { prefs: ctx.prefs, budget, base: center, pool: [], fixedOrder: true, locked: pinned, travel: ctx.travel, beaches, park: isPark(city) });
   // Keep lock flags.
   result.day.activities = result.day.activities.map((a) => ({ ...a, locked: a.placeId ? locked.has(a.placeId) : false }));
   if (result.leftovers.length) {

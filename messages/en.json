@@ -206,7 +206,8 @@
       "top_interest": "Your top interest: {interest}",
       "beach_time": "Beach holiday: the beach until mid-afternoon",
       "relax_hotel": "Beach holiday: rest at the hotel and pool",
-      "excursion_day": "An outing day within the holiday"
+      "excursion_day": "An outing day within the holiday",
+      "game_drive": "{part, select, morning {Out at first light, when the animals are most active} other {Late afternoon, when the heat eases and the animals are active again}}"
     },
     "weekdays": {
       "sunday": "Sunday",
@@ -232,7 +233,9 @@
       "few_places_left": "Ran out of attractions for this destination: {days} free days",
       "must_visit_unplaced": "\"{name}\" from your must-see list did not fit (closed on your dates or too far). Try \"Rebuild\" or add it by hand.",
       "must_visit_unresolved": "We could not locate \"{name}\". Check the spelling or pick a suggestion.",
-      "long_day_trip": "{city}: a long day trip, about {minutes} min each way. Kept because you chose it."
+      "long_day_trip": "{city}: a long day trip, about {minutes} min each way. Kept because you chose it.",
+      "park_transfer": "{city}: a long way in, about {hours} hours by road from the nearest city, or a short scheduled flight of about {flight} min. The arrival day starts after lunch.",
+      "park_transfer_road": "{city}: about {hours} hours by road from the nearest city. The arrival day starts after lunch."
     },
     "rainPlan": "Rain plan",
     "tripStats": "Total {distance} walking, {places} attractions, {verified}% with verified opening hours",
@@ -759,7 +762,8 @@
       "cityRequired": "Pick at least one city in this country",
       "coveredCities": "Cities in {country}",
       "coveredCitiesHint": "These cities come with attractions prepared in advance (OpenStreetMap, Wikipedia), so the plan builds fast. Another city? Search below.",
-      "moreCities": "More cities in {country}"
+      "moreCities": "More cities in {country}",
+      "parkBadge": "Safari"
     },
     "dates": {
       "title": "When?",

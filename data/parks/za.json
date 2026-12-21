@@ -1,0 +1,336 @@
+{
+ "generatedAt": "2026-12-21",
+ "attribution": "Written for TripZazu; park borders from OpenStreetMap (ODbL), photos from Wikipedia (CC BY-SA)",
+ "cities": [
+  {
+   "slug": "kruger",
+   "countryCode": "ZA",
+   "names": {
+    "en": "Kruger National Park",
+    "he": "הפארק הלאומי קרוגר"
+   },
+   "center": {
+    "lat": -24.996,
+    "lng": 31.592
+   },
+   "bbox": [
+    -25.5299413,
+    30.88753,
+    -22.32839,
+    32.0337161
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Kruger_Zebra.JPG/330px-Kruger_Zebra.JPG",
+    "page": "https://en.wikipedia.org/wiki/Kruger_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 3,
+    "roadHours": 5,
+    "flightMinutes": 60
+   }
+  }
+ ],
+ "places": [
+  {
+   "id": "za-kruger-sabie-river",
+   "externalId": null,
+   "countryCode": "ZA",
+   "city": "kruger",
+   "nameLocal": "Morning game drive: the Sabie River road",
+   "names": {
+    "en": "Morning game drive: the Sabie River road",
+    "he": "נסיעת תצפית בבוקר: דרך נהר סאבי"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -24.996,
+   "lng": 31.592,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The road between Skukuza and Lower Sabie along the Sabie River, one of the richest stretches of the park: leopards, elephants, hippos and sometimes wild dogs. The gates open at sunrise.",
+     "url": null
+    },
+    "he": {
+     "text": "הדרך בין סקוקוזה ללואר סאבי לאורך נהר סאבי, מהקטעים העשירים ביותר בחיות בפארק: נמרים, פילים, היפופוטמים ולפעמים כלבי בר. השערים נפתחים עם הזריחה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "za-kruger-satara",
+   "externalId": null,
+   "countryCode": "ZA",
+   "city": "kruger",
+   "nameLocal": "Morning game drive: the Satara plains",
+   "names": {
+    "en": "Morning game drive: the Satara plains",
+    "he": "נסיעת תצפית בבוקר: מישורי סאטרה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -24.996,
+   "lng": 31.592,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Open grassland in the centre of the park with large herds, and the lions, cheetahs and hyenas that follow them.",
+     "url": null
+    },
+    "he": {
+     "text": "מישורי עשב פתוחים במרכז הפארק עם עדרים גדולים, ואריות, ברדלסים וצבועים שעוקבים אחריהם.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "za-kruger-bush-walk",
+   "externalId": null,
+   "countryCode": "ZA",
+   "city": "kruger",
+   "nameLocal": "Guided morning bush walk",
+   "names": {
+    "en": "Guided morning bush walk",
+    "he": "הליכה מודרכת בשטח"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -24.996,
+   "lng": 31.592,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.85,
+   "minAge": 12,
+   "wheelchair": "no",
+   "strollerOk": false,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": true,
+   "indoor": false,
+   "kidFriendly": false,
+   "summary": {
+    "en": {
+     "text": "A few hours on foot with two armed rangers in the early morning: tracks, plants and small creatures you never see from a car. Book ahead; usually from age 12.",
+     "url": null
+    },
+    "he": {
+     "text": "כמה שעות ברגל עם שני פקחים חמושים, בשעות הבוקר המוקדמות: עקבות, צמחים וחיות קטנות שלא רואים מהרכב. צריך להזמין מראש, בדרך כלל מגיל 12.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "za-kruger-sunset-dam",
+   "externalId": null,
+   "countryCode": "ZA",
+   "city": "kruger",
+   "nameLocal": "Afternoon game drive: Lower Sabie and Sunset Dam",
+   "names": {
+    "en": "Afternoon game drive: Lower Sabie and Sunset Dam",
+    "he": "נסיעת תצפית אחר הצהריים: לואר סאבי וסכר השקיעה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -24.996,
+   "lng": 31.592,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A small dam by Lower Sabie camp with crocodiles, hippos and animals coming to drink before sunset. Be back in camp before the gates close.",
+     "url": null
+    },
+    "he": {
+     "text": "סכר קטן ליד מחנה לואר סאבי, עם תנינים, היפופוטמים וחיות שבאות לשתות לפני השקיעה. צריך לחזור למחנה לפני שהשערים נסגרים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "za-kruger-olifants",
+   "externalId": null,
+   "countryCode": "ZA",
+   "city": "kruger",
+   "nameLocal": "Afternoon game drive: the Olifants River lookout",
+   "names": {
+    "en": "Afternoon game drive: the Olifants River lookout",
+    "he": "נסיעת תצפית אחר הצהריים: תצפית נהר אוליפנטס"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -24.996,
+   "lng": 31.592,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Olifants camp sits on a cliff above the river, one of the finest views in the park, with elephants and crocodiles in the water below.",
+     "url": null
+    },
+    "he": {
+     "text": "מחנה אוליפנטס יושב על צוק מעל הנהר, עם אחד הנופים היפים בפארק, ופילים ותנינים במים שמתחת.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "za-kruger-sunset-drive",
+   "externalId": null,
+   "countryCode": "ZA",
+   "city": "kruger",
+   "nameLocal": "Guided sunset drive",
+   "names": {
+    "en": "Guided sunset drive",
+    "he": "נסיעת שקיעה מודרכת"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -24.996,
+   "lng": 31.592,
+   "elevationM": null,
+   "openingHours": "Mo-Su 16:00-19:00",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.85,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": true,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "An open vehicle with a park guide that leaves before sunset and returns after dark with a spotlight: a chance to see the night animals. Book at the camp.",
+     "url": null
+    },
+    "he": {
+     "text": "רכב פתוח עם מדריך של הפארק שיוצא לפני השקיעה וחוזר אחרי החשכה, עם פנס חיפוש: הזדמנות לראות חיות לילה. מזמינים במחנה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  }
+ ]
+}

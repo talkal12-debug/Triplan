@@ -206,7 +206,8 @@
       "top_interest": "O vosso interesse principal: {interest}",
       "beach_time": "Férias de praia: praia até meio da tarde",
       "relax_hotel": "Férias de praia: descanso no hotel e na piscina",
-      "excursion_day": "Dia de passeio durante as férias"
+      "excursion_day": "Dia de passeio durante as férias",
+      "game_drive": "{part, select, morning {Saída com a primeira luz, quando os animais estão mais ativos} other {Fim da tarde, quando o calor diminui e os animais voltam a ficar ativos}}"
     },
     "weekdays": {
       "sunday": "domingo",
@@ -232,7 +233,9 @@
       "few_places_left": "Esgotámos as atrações para este destino: {days} dias livres",
       "must_visit_unplaced": "«{name}» da vossa lista não coube (fechado nas vossas datas ou longe demais). Tentem «Reconstruir» ou adicionem à mão.",
       "must_visit_unresolved": "Não conseguimos localizar «{name}». Verifiquem a ortografia ou escolham uma sugestão.",
-      "long_day_trip": "{city}: uma excursão longa, cerca de {minutes} min por trajeto. Mantém-se porque a escolheram."
+      "long_day_trip": "{city}: uma excursão longa, cerca de {minutes} min por trajeto. Mantém-se porque a escolheram.",
+      "park_transfer": "{city}: o acesso é longo, cerca de {hours} h de estrada a partir da cidade mais próxima, ou um voo doméstico curto de cerca de {flight} min. No dia da chegada o plano começa depois do almoço.",
+      "park_transfer_road": "{city}: cerca de {hours} h de estrada a partir da cidade mais próxima. No dia da chegada o plano começa depois do almoço."
     },
     "rainPlan": "Plano de chuva",
     "tripStats": "Total de {distance} a pé, {places} atrações, {verified}% com horários verificados",
@@ -759,7 +762,8 @@
       "cityRequired": "Escolha pelo menos uma cidade neste país",
       "coveredCities": "Cidades em {country}",
       "coveredCitiesHint": "Estas cidades vêm com atrações preparadas de antemão (OpenStreetMap, Wikipédia), por isso o plano constrói-se depressa. Outra cidade? Procure abaixo.",
-      "moreCities": "Mais cidades em {country}"
+      "moreCities": "Mais cidades em {country}",
+      "parkBadge": "Safári"
     },
     "dates": {
       "title": "Quando?",

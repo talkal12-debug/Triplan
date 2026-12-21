@@ -54,8 +54,26 @@ function load(countryCode: string): PoisFile | null {
     // Files built before the duplicate and market rules still carry twins and stray markets; drop them on load.
     data = parsed.success ? { ...parsed.data, places: withHebrew(code, limitPlainMarkets(dropDuplicatePlaces(parsed.data.places)), parsed.data.cities) } : null;
   }
+  const parks = loadParks(code);
+  if (parks) {
+    data = data
+      ? { ...data, cities: [...data.cities, ...parks.cities.filter((p) => !data!.cities.some((c) => c.slug === p.slug))], places: [...data.places, ...parks.places] }
+      : parks;
+  }
   cache.set(code, data);
   return data;
+}
+
+/**
+ * Safari parks written by hand (scripts/world/parks.mts): Maasai Mara, Serengeti, Kruger and the like.
+ * Kept apart from data/world so a catalogue rebuild keeps them; they join the country's cities on load.
+ */
+const parksDir = join(process.cwd(), "data", "parks");
+function loadParks(code: string): PoisFile | null {
+  const file = join(parksDir, `${code.toLowerCase()}.json`);
+  if (!existsSync(file)) return null;
+  const parsed = poisFileSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  return parsed.success ? parsed.data : null;
 }
 
 export function worldCountryCodes(): string[] {

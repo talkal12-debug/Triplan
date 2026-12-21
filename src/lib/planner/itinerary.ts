@@ -51,6 +51,7 @@ export const reasonSchema = z.object({
     "day_trip",
     "hotel_transfer",
     "must_visit",
+    "game_drive",
   ]),
   params: z.record(z.string(), z.union([z.string(), z.number()])).default({}),
 });
@@ -73,6 +74,8 @@ export const warningSchema = z.object({
     "few_places_left",
     "must_visit_unplaced",
     "must_visit_unresolved",
+    "park_transfer",
+    "park_transfer_road",
   ]),
   severity: z.enum(["info", "warning", "error"]),
   params: z.record(z.string(), z.union([z.string(), z.number()])).default({}),

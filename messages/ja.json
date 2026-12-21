@@ -206,7 +206,8 @@
       "top_interest": "一番の興味：{interest}",
       "beach_time": "ビーチ休暇：午後3時までビーチ",
       "relax_hotel": "ビーチ休暇：ホテルとプールで休息",
-      "excursion_day": "休暇中の遠出の日"
+      "excursion_day": "休暇中の遠出の日",
+      "game_drive": "{part, select, morning {夜明けとともに出発。動物が最も活発な時間です} other {夕方、暑さが和らぎ動物が再び活発になる時間です}}"
     },
     "weekdays": {
       "sunday": "日曜日",
@@ -232,7 +233,9 @@
       "few_places_left": "この目的地の観光スポットを使い切りました：空き{days}日",
       "must_visit_unplaced": "リストの「{name}」を組み込めませんでした（日程中は休業、または遠すぎます）。「再作成」するか手動で追加してください。",
       "must_visit_unresolved": "「{name}」を特定できませんでした。つづりを確認するか候補から選んでください。",
-      "long_day_trip": "{city}：長めの日帰り、片道約 {minutes} 分。選ばれたので残しています。"
+      "long_day_trip": "{city}：長めの日帰り、片道約 {minutes} 分。選ばれたので残しています。",
+      "park_transfer": "{city}：アクセスに時間がかかります。最寄りの都市から車で約{hours}時間、または国内線で約{flight}分。到着日の予定は昼食後から始まります。",
+      "park_transfer_road": "{city}：最寄りの都市から車で約{hours}時間。到着日の予定は昼食後から始まります。"
     },
     "rainPlan": "雨天プラン",
     "tripStats": "合計 徒歩{distance}、{places}か所、営業時間確認済み{verified}%",
@@ -759,7 +762,8 @@
       "cityRequired": "この国で少なくとも1都市を選んでください",
       "coveredCities": "{country}の都市",
       "coveredCitiesHint": "これらの都市は観光地があらかじめ用意されています（OpenStreetMap、Wikipedia）。プランがすぐ作れます。他の都市は下で検索。",
-      "moreCities": "{country}のその他の都市"
+      "moreCities": "{country}のその他の都市",
+      "parkBadge": "サファリ"
     },
     "dates": {
       "title": "いつ？",

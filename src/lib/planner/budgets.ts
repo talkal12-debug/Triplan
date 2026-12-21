@@ -25,6 +25,28 @@ export type DayBudget = {
   bufferShare: number;
 };
 
+/** A day in a safari park: out at 06:00 for the morning drive, back from the afternoon drive around 18:45. */
+export const PARK_DAY_START = 6 * 60;
+const PARK_DAY_END = 19 * 60;
+const PARK_ACTIVE = 7.5 * 60;
+
+export function isPark(city: { kind?: string } | undefined | null): boolean {
+  return city?.kind === "park";
+}
+
+/** The day budget for a city: a park keeps the traveller's limits but runs from dawn to dusk. */
+export function budgetForCity(budget: DayBudget, city: { kind?: string } | undefined | null): DayBudget {
+  if (!isPark(city)) return budget;
+  return {
+    ...budget,
+    dayStart: PARK_DAY_START,
+    dayEnd: Math.max(budget.dayEnd, PARK_DAY_END),
+    activeMinutes: Math.max(budget.activeMinutes, PARK_ACTIVE),
+    // Drives start and end at the lodge: no rest stops inside a three-hour drive.
+    restEveryMinutes: 0,
+  };
+}
+
 export function hasYoungChildren(prefs: TripPreferences): boolean {
   return prefs.party.infants > 0 || prefs.party.childrenAges.some((a) => a < 8);
 }

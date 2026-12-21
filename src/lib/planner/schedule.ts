@@ -22,6 +22,8 @@ export type ScheduleContext = {
   travel?: (a: LatLng, b: LatLng, mode: Transit["mode"]) => Transit | null;
   /** Beaches within reach of the base (relax trip style), nearest first; the day's beach block uses them. */
   beaches?: PlannerPlace[];
+  /** A day in a safari park: drives leave from the lodge at dawn and in the late afternoon. */
+  park?: boolean;
 };
 
 /**
@@ -88,8 +90,16 @@ function reasonsFor(
   prefs: TripPreferences,
   startMin: number,
   visitIndex: number,
+  park = false,
 ): Reason[] {
   const reasons: Reason[] = [];
+  if (park) {
+    // Dawn and late-afternoon drives say why they are at that hour (a midday boat ride does not).
+    const opens = opensAt(place, day.date) ?? 0;
+    const closes = closesAt(place, day.date, opens) ?? 24 * 60;
+    if (closes <= 11 * 60) reasons.push({ code: "game_drive", params: { part: "morning" } });
+    else if (opens >= 15 * 60) reasons.push({ code: "game_drive", params: { part: "afternoon" } });
+  }
   if (prefs.mustVisit.some((m) => m.placeId === place.id)) reasons.push({ code: "must_visit", params: {} });
   const tripDates = Array.from({ length: prefs.dates.days }, (_, i) => addDays(prefs.dates.start, i));
   reasons.push(...timingReasons(place, day.date, startMin, visitIndex, tripDates));
@@ -111,6 +121,36 @@ function reasonsFor(
   if (day.kind === "arrival") reasons.push({ code: "half_day_arrival", params: {} });
   if (day.kind === "departure") reasons.push({ code: "half_day_departure", params: {} });
   return reasons;
+}
+
+/**
+ * The visits of a day in a safari park, in time order: a dawn activity (it closes by 11:00: a game drive,
+ * a balloon flight, a bush walk), then flexible ones, then a late-afternoon drive (it opens at 15:00 or later).
+ * The arrival day of the trip has no dawn slot and the departure day no evening one. Candidates come from the
+ * day's own list and the park's pool, best first.
+ */
+export function parkDayOrder(candidates: ScoredPlace[], pool: ScoredPlace[], day: DayPlan, startMin: number): { ordered: ScoredPlace[]; dropped: ScoredPlace[]; fromPool: ScoredPlace[] } {
+  const all = [...candidates, ...pool.filter((p) => !candidates.includes(p))].filter((c) => opensOnDate(c.place, day.date) !== "closed");
+  const opens = (c: ScoredPlace) => opensAt(c.place, day.date) ?? 0;
+  const closes = (c: ScoredPlace) => closesAt(c.place, day.date, opens(c)) ?? 24 * 60;
+  const dawn = (c: ScoredPlace) => closes(c) <= 11 * 60;
+  const evening = (c: ScoredPlace) => opens(c) >= 15 * 60;
+  const best = (list: ScoredPlace[]) => [...list].sort((a, b) => b.score - a.score)[0];
+  const arrival = day.kind === "arrival" || day.kind === "arrival_departure";
+  const departure = day.kind === "departure" || day.kind === "arrival_departure";
+  // After a midday arrival lunch comes first; a long visit that no longer fits waits for a later day.
+  const from = startMin >= 11 * 60 ? startMin + 60 : startMin;
+  const fits = (c: ScoredPlace) => closes(c) - Math.max(opens(c), from) >= c.place.visitMinutes;
+  const morning = !arrival && startMin + 30 <= 6 * 60 + 30 ? best(all.filter(dawn)) : undefined;
+  const afternoon = !departure ? best(all.filter(evening)) : undefined;
+  // In between: the rest, best first (a village visit, a boat ride, the crater floor); the scheduler drops what does not fit.
+  const middle = all.filter((c) => !dawn(c) && !evening(c) && fits(c)).sort((a, b) => b.score - a.score);
+  const ordered = [...(morning ? [morning] : []), ...middle, ...(afternoon ? [afternoon] : [])];
+  return {
+    ordered,
+    dropped: candidates.filter((c) => !ordered.includes(c)),
+    fromPool: ordered.filter((c) => !candidates.includes(c) && pool.includes(c)),
+  };
 }
 
 /** Physical intensity: mostly about walking; a full but short-walk day is "moderate". */
@@ -170,6 +210,10 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
     });
     t += 45;
   }
+  // Into or out of a safari park: the morning goes on the road (or a light aircraft); the plan resumes after lunch.
+  if (day.lateStart) t = Math.max(t, 13 * 60);
+  // Flying into a park at the start of the trip: light aircraft land around midday, not at dawn.
+  if (ctx.park && (day.kind === "arrival" || day.kind === "arrival_departure") && !prefs.dates.arrivalTime) t = Math.max(t, 12 * 60);
   if (day.isDayTrip) {
     t += Math.round(day.dayTripMinutes / 2);
     dayEnd -= Math.round(day.dayTripMinutes / 2);
@@ -363,7 +407,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
       startMin: start,
       endMin: start + place.visitMinutes,
       locked,
-      reasons: reasonsFor(place, transit, isFirstVisit, day, prefs, start, activities.filter((a) => a.kind === "visit").length),
+      reasons: reasonsFor(place, transit, isFirstVisit, day, prefs, start, activities.filter((a) => a.kind === "visit").length, ctx.park),
       transitFromPrev: transit,
       dataQuality: place.dataQuality,
     });
@@ -383,8 +427,16 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
     return true;
   };
 
+  // A safari park day is shaped by the light, not by walking order: one dawn drive, something for the
+  // middle of the day, one late-afternoon drive. All of them leave from the lodge.
+  if (ctx.park && !ctx.fixedOrder) {
+    const parkDay = parkDayOrder(ordered, ctx.pool, day, t);
+    ordered = parkDay.ordered;
+    leftovers.push(...parkDay.dropped);
+    for (const c of parkDay.fromPool) ctx.pool.splice(ctx.pool.indexOf(c), 1);
+  }
   for (const cand of ordered) {
-    if (!placeVisit(cand, true)) leftovers.push(cand);
+    if (!placeVisit(cand, !ctx.park)) leftovers.push(cand);
   }
   for (const cand of deferred) {
     if (!placeVisit(cand, false)) leftovers.push(cand);
@@ -398,7 +450,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
   // A day is full when it has enough stops and runs into the late afternoon. Until then, top up
   // from the pool: nearest first, then wider and wider, with the limits relaxed a little.
   // (Arrival / departure days get half the target; a day that starts after it ends stays empty.)
-  if (!ctx.fixedOrder) {
+  if (!ctx.fixedOrder && !ctx.park) {
     const minVisits = relaxDay ? (day.kind === "full" ? 1 : 0) : prefs.tripStyle === "relax" ? 3 : day.kind === "full" ? MIN_VISITS_FULL : MIN_VISITS_HALF;
     const lastEnd = () => Math.max(0, ...activities.filter((a) => a.kind === "visit").map((a) => a.endMin));
     const isFull = () => activities.filter((a) => a.kind === "visit").length >= minVisits && (lastEnd() >= dayEnd - 90 || activeMinutes >= capacity * 0.85);

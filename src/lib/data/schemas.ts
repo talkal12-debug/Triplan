@@ -160,6 +160,10 @@ export const citySeedSchema = z.object({
   bbox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
   /** The city's Wikipedia lead photo, when fetched (`npm run data:summaries --images`). */
   image: z.object({ url: z.string().url(), page: z.string().url().nullable() }).nullable().optional(),
+  /** "park": a safari park (data/parks). The traveller sleeps in a lodge inside it and its days start at dawn. Absent = a city. */
+  kind: z.enum(["city", "park"]).optional(),
+  /** Parks only: suggested nights, and the way in from the nearest gateway city (road hours, scheduled flight minutes). */
+  park: z.object({ days: z.number().int().min(1).max(10), roadHours: z.number().positive(), flightMinutes: z.number().int().positive().nullable() }).optional(),
 });
 export type CitySeed = z.infer<typeof citySeedSchema>;
 

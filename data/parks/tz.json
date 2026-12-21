@@ -1,0 +1,817 @@
+{
+ "generatedAt": "2026-12-21",
+ "attribution": "Written for TripZazu; park borders from OpenStreetMap (ODbL), photos from Wikipedia (CC BY-SA)",
+ "cities": [
+  {
+   "slug": "serengeti",
+   "countryCode": "TZ",
+   "names": {
+    "en": "Serengeti National Park",
+    "he": "הפארק הלאומי סרנגטי"
+   },
+   "center": {
+    "lat": -2.43,
+    "lng": 34.82
+   },
+   "bbox": [
+    -3.3239331,
+    33.8646839,
+    -1.4188405,
+    35.2667581
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Serengeti-Landscape-2012.JPG/330px-Serengeti-Landscape-2012.JPG",
+    "page": "https://en.wikipedia.org/wiki/Serengeti_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 3,
+    "roadHours": 8,
+    "flightMinutes": 75
+   }
+  },
+  {
+   "slug": "ngorongoro",
+   "countryCode": "TZ",
+   "names": {
+    "en": "Ngorongoro Crater",
+    "he": "מכתש נגורונגורו"
+   },
+   "center": {
+    "lat": -3.22,
+    "lng": 35.53
+   },
+   "bbox": [
+    -3.2676946,
+    35.4762137,
+    -3.0842788,
+    35.6782265
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ngorongoro-1001-2.jpg/330px-Ngorongoro-1001-2.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ngorongoro_Conservation_Area"
+   },
+   "kind": "park",
+   "park": {
+    "days": 2,
+    "roadHours": 3.5,
+    "flightMinutes": null
+   }
+  },
+  {
+   "slug": "tarangire",
+   "countryCode": "TZ",
+   "names": {
+    "en": "Tarangire National Park",
+    "he": "הפארק הלאומי טרנגירה"
+   },
+   "center": {
+    "lat": -3.9,
+    "lng": 35.97
+   },
+   "bbox": [
+    -4.5700237,
+    35.8520305,
+    -3.6793322,
+    36.3084214
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Tarangine_%2862%29.jpg/330px-Tarangine_%2862%29.jpg",
+    "page": "https://en.wikipedia.org/wiki/Tarangire_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 1,
+    "roadHours": 2,
+    "flightMinutes": null
+   }
+  },
+  {
+   "slug": "lake-manyara",
+   "countryCode": "TZ",
+   "names": {
+    "en": "Lake Manyara National Park",
+    "he": "הפארק הלאומי אגם מניארה"
+   },
+   "center": {
+    "lat": -3.38,
+    "lng": 35.82
+   },
+   "bbox": [
+    -3.795626,
+    35.5475329,
+    -3.370176,
+    35.8688517
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lake_Manyara_Wildlife.jpg/330px-Lake_Manyara_Wildlife.jpg",
+    "page": "https://en.wikipedia.org/wiki/Lake_Manyara_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 1,
+    "roadHours": 2,
+    "flightMinutes": null
+   }
+  }
+ ],
+ "places": [
+  {
+   "id": "tz-serengeti-seronera",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Morning game drive: the Seronera valley",
+   "names": {
+    "en": "Morning game drive: the Seronera valley",
+    "he": "נסיעת תצפית בבוקר: עמק סרונרה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The heart of the Serengeti: the Seronera River lined with acacias and sausage trees where leopards rest, and lions on the plains around it. The area with the most wildlife all year round.",
+     "url": null
+    },
+    "he": {
+     "text": "לב הסרנגטי: נהר סרונרה עם עצי שיטה ועצי נקניק שבהם נחים נמרים, ואריות במישורים מסביב. האזור עם הכי הרבה חיות לאורך כל השנה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-serengeti-moru-kopjes",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Morning game drive: Moru Kopjes",
+   "names": {
+    "en": "Morning game drive: Moru Kopjes",
+    "he": "נסיעת תצפית בבוקר: גבעות מורו"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Granite outcrops south of Seronera where lions rest on the rocks, with old Maasai rock paintings.",
+     "url": null
+    },
+    "he": {
+     "text": "גבעות גרניט מדרום לסרונרה, שאריות נחים על הסלעים שלהן, עם ציורי סלע עתיקים של המסאי.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-serengeti-migration",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Morning game drive: following the Great Migration",
+   "names": {
+    "en": "Morning game drive: following the Great Migration",
+    "he": "נסיעת תצפית בבוקר: בעקבות הנדידה הגדולה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Where the herds are depends on the season: roughly December to March in the south (Ndutu, the calving season), June and July in the west, August to October in the north near the Mara River. Guides know where they are this week.",
+     "url": null
+    },
+    "he": {
+     "text": "מיקום העדרים תלוי בעונה: בערך בדצמבר עד מרץ בדרום (נדוטו, עונת ההמלטות), ביוני וביולי במערב, ובאוגוסט עד אוקטובר בצפון, ליד נהר המארה. המדריכים יודעים איפה הם השבוע.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-serengeti-retima",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Afternoon game drive: Retima Hippo Pool",
+   "names": {
+    "en": "Afternoon game drive: Retima Hippo Pool",
+    "he": "נסיעת תצפית אחר הצהריים: בריכת ההיפופוטמים רטימה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A pool where dozens of hippos crowd together, north of Seronera.",
+     "url": null
+    },
+    "he": {
+     "text": "בריכה מצפון לסרונרה שבה מצטופפים עשרות היפופוטמים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-serengeti-simba-kopjes",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Afternoon game drive: Simba Kopjes",
+   "names": {
+    "en": "Afternoon game drive: Simba Kopjes",
+    "he": "נסיעת תצפית אחר הצהריים: גבעות סימבה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Rock outcrops by the road from Ngorongoro to Seronera; their name ('simba' is lion in Swahili) says what to look for.",
+     "url": null
+    },
+    "he": {
+     "text": "גבעות סלע ליד הדרך מנגורונגורו לסרונרה, ששמן ('סימבה' זה אריה בסוואהילית) מסביר מה מחפשים שם.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-serengeti-masai-kopjes",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Afternoon game drive: Masai Kopjes",
+   "names": {
+    "en": "Afternoon game drive: Masai Kopjes",
+    "he": "נסיעת תצפית אחר הצהריים: גבעות מסאי"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Rock outcrops east of Seronera, a good place to find lion prides in the late afternoon light.",
+     "url": null
+    },
+    "he": {
+     "text": "גבעות סלע ממזרח לסרונרה, מקום טוב למצוא להקות אריות באור של אחר הצהריים המאוחר.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-serengeti-balloon",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "serengeti",
+   "nameLocal": "Hot-air balloon safari over the Serengeti",
+   "names": {
+    "en": "Hot-air balloon safari over the Serengeti",
+    "he": "ספארי בכדור פורח מעל הסרנגטי"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.43,
+   "lng": 34.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.9,
+   "minAge": 7,
+   "wheelchair": "limited",
+   "strollerOk": false,
+   "priceLevel": 4,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": true,
+   "indoor": false,
+   "kidFriendly": false,
+   "summary": {
+    "en": {
+     "text": "About an hour in the air at sunrise over the plains, then breakfast in the bush. Pick-up from the lodge is before dawn. Book ahead; it is expensive, and most operators take children from about 7.",
+     "url": null
+    },
+    "he": {
+     "text": "טיסה של כשעה עם הזריחה מעל המישורים, ואחריה ארוחת בוקר בשטח. האיסוף מהלודג' לפני עלות השחר. צריך להזמין מראש, המחיר גבוה, ורוב המפעילים לוקחים ילדים מגיל 7 בערך.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-ngorongoro-crater-floor",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "ngorongoro",
+   "nameLocal": "Game drive on the Ngorongoro Crater floor",
+   "names": {
+    "en": "Game drive on the Ngorongoro Crater floor",
+    "he": "ירידה למכתש נגורונגורו"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.22,
+   "lng": 35.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-18:00",
+   "closedDates": [],
+   "visitMinutes": 300,
+   "iconicity": 0.97,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A drive on the floor of a collapsed volcano, with a very dense concentration of wildlife in a small area: lions, elephants, buffaloes, hippos and sometimes black rhino. Time on the crater floor is limited, so tours go down early.",
+     "url": null
+    },
+    "he": {
+     "text": "נסיעה בתחתית לוע של הר געש שקרס, עם ריכוז גדול מאוד של חיות בשטח קטן: אריות, פילים, תאואים, היפופוטמים ולפעמים קרנף שחור. זמן השהייה בתחתית המכתש מוגבל, ולכן יורדים מוקדם.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-ngorongoro-rim-view",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "ngorongoro",
+   "nameLocal": "Ngorongoro crater rim viewpoint",
+   "names": {
+    "en": "Ngorongoro crater rim viewpoint",
+    "he": "תצפית משפת מכתש נגורונגורו"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.22,
+   "lng": 35.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-19:00",
+   "closedDates": [],
+   "visitMinutes": 30,
+   "iconicity": 0.8,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The view from the rim, about 600 m above the crater floor, over the whole caldera and its lake.",
+     "url": null
+    },
+    "he": {
+     "text": "התצפית משפת המכתש, כ-600 מטר מעל התחתית, על כל הלוע ועל האגם שבו.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-ngorongoro-village",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "ngorongoro",
+   "nameLocal": "Maasai village visit",
+   "names": {
+    "en": "Maasai village visit",
+    "he": "ביקור בכפר מסאי"
+   },
+   "category": "landmark",
+   "tags": [
+    "local",
+    "history",
+    "kids",
+    "photography"
+   ],
+   "lat": -3.22,
+   "lng": 35.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 10:00-16:00",
+   "closedDates": [],
+   "visitMinutes": 90,
+   "iconicity": 0.6,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A visit to a Maasai village: dances, mud-and-dung houses and a conversation about herding life. Most lodges arrange it, and the village charges an entry fee.",
+     "url": null
+    },
+    "he": {
+     "text": "ביקור בכפר של בני המסאי: ריקודים, בתים מבוץ וגללים, ושיחה על חיי הרועים. רוב הלודג'ים מתאמים את הביקור, והכפר גובה דמי כניסה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-tarangire-tarangire-river",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "tarangire",
+   "nameLocal": "Morning game drive: the Tarangire River",
+   "names": {
+    "en": "Morning game drive: the Tarangire River",
+    "he": "נסיעת תצפית בבוקר: נהר טרנגירה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.9,
+   "lng": 35.97,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "In the dry season (about June to October) the river is the main water in the area and large elephant herds come to it, among giant baobabs.",
+     "url": null
+    },
+    "he": {
+     "text": "בעונה היבשה (בערך יוני עד אוקטובר) הנהר הוא מקור המים העיקרי באזור, ועדרי פילים גדולים מגיעים אליו, בין עצי באובב ענקיים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-tarangire-silale",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "tarangire",
+   "nameLocal": "Afternoon game drive: Silale Swamp",
+   "names": {
+    "en": "Afternoon game drive: Silale Swamp",
+    "he": "נסיעת תצפית אחר הצהריים: ביצת סילאלה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.9,
+   "lng": 35.97,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A swamp that stays green in the dry season, with elephants, buffaloes, many birds and sometimes lions.",
+     "url": null
+    },
+    "he": {
+     "text": "ביצה שנשארת ירוקה גם בעונה היבשה, עם פילים, תאואים, הרבה ציפורים ולפעמים אריות.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-lake-manyara-forest-shore",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "lake-manyara",
+   "nameLocal": "Game drive: the groundwater forest and the lake shore",
+   "names": {
+    "en": "Game drive: the groundwater forest and the lake shore",
+    "he": "נסיעת תצפית: היער וחוף האגם"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.38,
+   "lng": 35.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:30-18:00",
+   "closedDates": [],
+   "visitMinutes": 240,
+   "iconicity": 0.9,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A green forest fed by groundwater, with baboon troops and blue monkeys, then the lake shore with birds, hippos and, at times, lions that climb trees.",
+     "url": null
+    },
+    "he": {
+     "text": "יער ירוק שניזון ממי תהום, עם להקות בבונים וקופים כחולים, ובהמשך חוף האגם עם ציפורים, היפופוטמים ולפעמים אריות שמטפסים על עצים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "tz-lake-manyara-treetop-walkway",
+   "externalId": null,
+   "countryCode": "TZ",
+   "city": "lake-manyara",
+   "nameLocal": "Treetop walkway",
+   "names": {
+    "en": "Treetop walkway",
+    "he": "שביל צמרות העצים"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.38,
+   "lng": 35.82,
+   "elevationM": null,
+   "openingHours": "Mo-Su 08:00-17:00",
+   "closedDates": [],
+   "visitMinutes": 60,
+   "iconicity": 0.7,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 2,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Suspension bridges at canopy height: about an hour's walk looking down on the monkeys and birds.",
+     "url": null
+    },
+    "he": {
+     "text": "גשרים תלויים בגובה צמרות היער: הליכה של כשעה עם מבט מלמעלה על הקופים והציפורים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import { RELAX_CAPACITY, RELAX_WALK } from "./schedule";
 import type { DayBudget } from "./budgets";
 import { haversineKm } from "./geo";
-import type { Itinerary, PlannerPlace, Warning } from "./itinerary";
+import type { Itinerary, ItineraryDay, PlannerPlace, Warning } from "./itinerary";
 import { openState } from "./opening";
 
 export type ValidationResult = { errors: Warning[]; warnings: Warning[] };
@@ -13,12 +13,14 @@ const MAX_JUMP_KM = 12;
  * Sanity check every generated plan must pass. Errors mean the plan is not shippable;
  * the generator repairs and re-validates until there are none.
  */
-export function validateItinerary(it: Itinerary, places: Map<string, PlannerPlace>, budget: DayBudget): ValidationResult {
+export function validateItinerary(it: Itinerary, places: Map<string, PlannerPlace>, tripBudget: DayBudget, budgetOfDay?: (day: ItineraryDay) => DayBudget): ValidationResult {
   const errors: Warning[] = [];
   const warnings: Warning[] = [];
   const seen = new Set<string>();
 
   for (const day of it.days) {
+    // A safari park day runs from dawn to dusk (budgetForCity).
+    const budget = budgetOfDay?.(day) ?? tripBudget;
     let lastEnd = -1;
     let lastPlace: PlannerPlace | null = null;
 

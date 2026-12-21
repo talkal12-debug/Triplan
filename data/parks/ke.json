@@ -1,0 +1,1567 @@
+{
+ "generatedAt": "2026-12-21",
+ "attribution": "Written for TripZazu; park borders from OpenStreetMap (ODbL), photos from Wikipedia (CC BY-SA)",
+ "cities": [
+  {
+   "slug": "maasai-mara",
+   "countryCode": "KE",
+   "names": {
+    "en": "Maasai Mara",
+    "he": "שמורת מסאי מארה"
+   },
+   "center": {
+    "lat": -1.465,
+    "lng": 35.12
+   },
+   "bbox": [
+    -1.725725,
+    34.7817219,
+    -1.249622,
+    35.3913364
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunset_and_clouds_over_Maasai_Mara_savanna_landscape%2C_Kenya.jpg/330px-Sunset_and_clouds_over_Maasai_Mara_savanna_landscape%2C_Kenya.jpg",
+    "page": "https://en.wikipedia.org/wiki/Maasai_Mara"
+   },
+   "kind": "park",
+   "park": {
+    "days": 3,
+    "roadHours": 5.5,
+    "flightMinutes": 45
+   }
+  },
+  {
+   "slug": "amboseli",
+   "countryCode": "KE",
+   "names": {
+    "en": "Amboseli National Park",
+    "he": "הפארק הלאומי אמבוסלי"
+   },
+   "center": {
+    "lat": -2.66,
+    "lng": 37.25
+   },
+   "bbox": [
+    -2.7429501,
+    37.0894965,
+    -2.5375449,
+    37.4008588
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg/330px-Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg",
+    "page": "https://en.wikipedia.org/wiki/Amboseli_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 2,
+    "roadHours": 4.5,
+    "flightMinutes": 45
+   }
+  },
+  {
+   "slug": "lake-nakuru",
+   "countryCode": "KE",
+   "names": {
+    "en": "Lake Nakuru National Park",
+    "he": "הפארק הלאומי אגם נאקורו"
+   },
+   "center": {
+    "lat": -0.42,
+    "lng": 36.11
+   },
+   "bbox": [
+    -0.4956493,
+    36.0302228,
+    -0.2893516,
+    36.1561909
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Lake-Nakuru-Baboon-Hill-View.JPG/330px-Lake-Nakuru-Baboon-Hill-View.JPG",
+    "page": "https://en.wikipedia.org/wiki/Lake_Nakuru_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 1,
+    "roadHours": 3,
+    "flightMinutes": null
+   }
+  },
+  {
+   "slug": "samburu",
+   "countryCode": "KE",
+   "names": {
+    "en": "Samburu National Reserve",
+    "he": "שמורת סמבורו"
+   },
+   "center": {
+    "lat": 0.6,
+    "lng": 37.53
+   },
+   "bbox": [
+    0.5641207,
+    37.4312536,
+    0.6668027,
+    37.6468994
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Samburu_National_Reserve%2C_Kenya-26December2012.jpg/330px-Samburu_National_Reserve%2C_Kenya-26December2012.jpg",
+    "page": "https://en.wikipedia.org/wiki/Samburu_National_Reserve"
+   },
+   "kind": "park",
+   "park": {
+    "days": 2,
+    "roadHours": 6,
+    "flightMinutes": 75
+   }
+  },
+  {
+   "slug": "tsavo-east",
+   "countryCode": "KE",
+   "names": {
+    "en": "Tsavo East National Park",
+    "he": "הפארק הלאומי צאבו מזרח"
+   },
+   "center": {
+    "lat": -3.25,
+    "lng": 38.7
+   },
+   "bbox": [
+    -3.687612,
+    38.1352414,
+    -1.9971148,
+    39.2635546
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/TSAVO_East_Buchuma_Gate.JPG/330px-TSAVO_East_Buchuma_Gate.JPG",
+    "page": "https://en.wikipedia.org/wiki/Tsavo_East_National_Park"
+   },
+   "kind": "park",
+   "park": {
+    "days": 2,
+    "roadHours": 5,
+    "flightMinutes": null
+   }
+  },
+  {
+   "slug": "lake-naivasha",
+   "countryCode": "KE",
+   "names": {
+    "en": "Lake Naivasha and Hell's Gate",
+    "he": "אגם נאיוואשה והלס גייט"
+   },
+   "center": {
+    "lat": -0.815,
+    "lng": 36.345
+   },
+   "bbox": [
+    -0.9129465,
+    36.2502951,
+    -0.6880452,
+    36.4283279
+   ],
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Naivasha_lake.jpg/330px-Naivasha_lake.jpg",
+    "page": "https://en.wikipedia.org/wiki/Lake_Naivasha"
+   },
+   "kind": "park",
+   "park": {
+    "days": 1,
+    "roadHours": 2,
+    "flightMinutes": null
+   }
+  }
+ ],
+ "places": [
+  {
+   "id": "ke-maasai-mara-mara-river",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Morning game drive: the Mara River",
+   "names": {
+    "en": "Morning game drive: the Mara River",
+    "he": "נסיעת תצפית בבוקר: נהר המארה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Out at first light along the Mara River: pods of hippos and big crocodiles, and from about July to October the crossing points of the great wildebeest migration. Early morning is when the predators are active.",
+     "url": null
+    },
+    "he": {
+     "text": "יציאה עם אור ראשון לאורך נהר המארה: להקות היפופוטמים ותנינים גדולים, ובערך מיולי עד אוקטובר גם נקודות החצייה של נדידת הגנו הגדולה. הבוקר המוקדם הוא הזמן שבו הטורפים פעילים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-musiara",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Morning game drive: Musiara Marsh",
+   "names": {
+    "en": "Morning game drive: Musiara Marsh",
+    "he": "נסיעת תצפית בבוקר: ביצת מוסיארה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The marsh in the north of the reserve, known for its lion prides and for the wildlife series filmed there. A good place to look for lions, cheetahs and leopards.",
+     "url": null
+    },
+    "he": {
+     "text": "הביצה בצפון השמורה, שהתפרסמה בזכות להקות האריות שלה ובזכות סדרות טבע שצולמו בה. מקום טוב לחפש אריות, ברדלסים ונמרים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-talek",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Morning game drive: Talek and the central plains",
+   "names": {
+    "en": "Morning game drive: Talek and the central plains",
+    "he": "נסיעת תצפית בבוקר: טאלק והמישורים המרכזיים"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The open grassland around the Talek River: cheetahs, lions, giraffes and zebras, the classic savanna view.",
+     "url": null
+    },
+    "he": {
+     "text": "המישורים הפתוחים סביב נהר טאלק: ברדלסים, אריות, ג'ירפות וזברות, נוף הסוואנה הקלאסי.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-mara-triangle",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Afternoon game drive: the Mara Triangle",
+   "names": {
+    "en": "Afternoon game drive: the Mara Triangle",
+    "he": "נסיעת תצפית אחר הצהריים: משולש המארה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The western part of the reserve, between the Mara River and the Oloololo escarpment: fewer vehicles, and the sunset against the escarpment.",
+     "url": null
+    },
+    "he": {
+     "text": "החלק המערבי של השמורה, בין נהר המארה למצוק אולולולו: פחות רכבים, ושקיעה מול המצוק.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-paradise-plains",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Afternoon game drive: Paradise Plains",
+   "names": {
+    "en": "Afternoon game drive: Paradise Plains",
+    "he": "נסיעת תצפית אחר הצהריים: מישורי פרדייס"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Plains along the Mara River known for cheetahs and lions. In the late afternoon the animals become active again.",
+     "url": null
+    },
+    "he": {
+     "text": "מישורים לאורך נהר המארה שידועים בברדלסים ובאריות. אחר הצהריים המאוחר החיות חוזרות להיות פעילות.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-sand-river",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Afternoon game drive: Sand River",
+   "names": {
+    "en": "Afternoon game drive: Sand River",
+    "he": "נסיעת תצפית אחר הצהריים: נהר סאנד"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The south of the reserve near the Tanzanian border, where the migration usually enters Kenya in July. Quieter than the centre.",
+     "url": null
+    },
+    "he": {
+     "text": "דרום השמורה, ליד הגבול עם טנזניה, שם הנדידה נכנסת לקניה בדרך כלל ביולי. שקט יותר מהמרכז.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-balloon",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Hot-air balloon safari over the Mara",
+   "names": {
+    "en": "Hot-air balloon safari over the Mara",
+    "he": "ספארי בכדור פורח מעל המארה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.9,
+   "minAge": 7,
+   "wheelchair": "limited",
+   "strollerOk": false,
+   "priceLevel": 4,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": true,
+   "indoor": false,
+   "kidFriendly": false,
+   "summary": {
+    "en": {
+     "text": "About an hour in the air at sunrise over the plains, then breakfast in the bush. Pick-up from the lodge is before dawn. Book ahead; it is expensive, and most operators take children from about 7.",
+     "url": null
+    },
+    "he": {
+     "text": "טיסה של כשעה עם הזריחה מעל המישורים, ואחריה ארוחת בוקר בשטח. האיסוף מהלודג' לפני עלות השחר. צריך להזמין מראש, המחיר גבוה, ורוב המפעילים לוקחים ילדים מגיל 7 בערך.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-maasai-mara-village",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "maasai-mara",
+   "nameLocal": "Maasai village visit",
+   "names": {
+    "en": "Maasai village visit",
+    "he": "ביקור בכפר מסאי"
+   },
+   "category": "landmark",
+   "tags": [
+    "local",
+    "history",
+    "kids",
+    "photography"
+   ],
+   "lat": -1.465,
+   "lng": 35.12,
+   "elevationM": null,
+   "openingHours": "Mo-Su 10:00-16:00",
+   "closedDates": [],
+   "visitMinutes": 90,
+   "iconicity": 0.6,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A visit to a Maasai village: dances, mud-and-dung houses and a conversation about herding life. Most lodges arrange it, and the village charges an entry fee.",
+     "url": null
+    },
+    "he": {
+     "text": "ביקור בכפר של בני המסאי: ריקודים, בתים מבוץ וגללים, ושיחה על חיי הרועים. רוב הלודג'ים מתאמים את הביקור, והכפר גובה דמי כניסה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-amboseli-enkongo-narok",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "amboseli",
+   "nameLocal": "Morning game drive: Enkongo Narok swamp",
+   "names": {
+    "en": "Morning game drive: Enkongo Narok swamp",
+    "he": "נסיעת תצפית בבוקר: ביצת אנקונגו נארוק"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.66,
+   "lng": 37.25,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The swamp fed by Kilimanjaro's snowmelt, where Amboseli's large elephant herds gather. On a clear morning the snow-capped summit of Kilimanjaro rises behind them.",
+     "url": null
+    },
+    "he": {
+     "text": "הביצה שניזונה ממי ההפשרה של הקילימנג'רו, ושבה מתרכזים עדרי הפילים הגדולים של אמבוסלי. בבוקר בהיר רואים מאחוריהם את פסגת הקילימנג'רו המושלגת.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-amboseli-sinet-delta",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "amboseli",
+   "nameLocal": "Morning game drive: Sinet Delta",
+   "names": {
+    "en": "Morning game drive: Sinet Delta",
+    "he": "נסיעת תצפית בבוקר: דלתת סינט"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.66,
+   "lng": 37.25,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Grass and thicket in the north of the park: giraffes, zebras, wildebeest and sometimes lions.",
+     "url": null
+    },
+    "he": {
+     "text": "עשב וסבך בצפון הפארק: ג'ירפות, זברות, גנו ולפעמים אריות.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-amboseli-observation-hill",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "amboseli",
+   "nameLocal": "Afternoon game drive: Observation Hill",
+   "names": {
+    "en": "Afternoon game drive: Observation Hill",
+    "he": "נסיעת תצפית אחר הצהריים: גבעת התצפית"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.66,
+   "lng": 37.25,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A hill where you may step out of the vehicle: a view over the swamps, the elephants and Kilimanjaro.",
+     "url": null
+    },
+    "he": {
+     "text": "גבעה שמותר לרדת בה מהרכב: תצפית על הביצות, על הפילים ועל הקילימנג'רו.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-amboseli-lake-amboseli",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "amboseli",
+   "nameLocal": "Afternoon game drive: Lake Amboseli",
+   "names": {
+    "en": "Afternoon game drive: Lake Amboseli",
+    "he": "נסיעת תצפית אחר הצהריים: אגם אמבוסלי"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -2.66,
+   "lng": 37.25,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The lake bed, dry most of the year, with mirages and sometimes flamingos after the rains. Sunset with an open view of Kilimanjaro.",
+     "url": null
+    },
+    "he": {
+     "text": "קרקעית האגם, שרוב השנה יבשה, עם מיראז'ים ולפעמים פלמינגו אחרי הגשמים. שקיעה עם נוף פתוח לקילימנג'רו.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-amboseli-village",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "amboseli",
+   "nameLocal": "Maasai village visit",
+   "names": {
+    "en": "Maasai village visit",
+    "he": "ביקור בכפר מסאי"
+   },
+   "category": "landmark",
+   "tags": [
+    "local",
+    "history",
+    "kids",
+    "photography"
+   ],
+   "lat": -2.66,
+   "lng": 37.25,
+   "elevationM": null,
+   "openingHours": "Mo-Su 10:00-16:00",
+   "closedDates": [],
+   "visitMinutes": 90,
+   "iconicity": 0.6,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A visit to a Maasai village: dances, mud-and-dung houses and a conversation about herding life. Most lodges arrange it, and the village charges an entry fee.",
+     "url": null
+    },
+    "he": {
+     "text": "ביקור בכפר של בני המסאי: ריקודים, בתים מבוץ וגללים, ושיחה על חיי הרועים. רוב הלודג'ים מתאמים את הביקור, והכפר גובה דמי כניסה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-lake-nakuru-lake-shore",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "lake-nakuru",
+   "nameLocal": "Morning game drive: the lake shore",
+   "names": {
+    "en": "Morning game drive: the lake shore",
+    "he": "נסיעת תצפית בבוקר: חוף האגם"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -0.42,
+   "lng": 36.11,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The soda lake at the heart of the park: flamingos and pelicans (their numbers change from year to year), buffaloes, and on the open ground white and black rhinos, for which the park is a sanctuary.",
+     "url": null
+    },
+    "he": {
+     "text": "האגם המלוח שבמרכז הפארק: פלמינגו ושקנאים (המספרים משתנים משנה לשנה), תאואים, ובשטחים הפתוחים קרנפים לבנים ושחורים, שהפארק הוא מקלט עבורם.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-lake-nakuru-baboon-cliff",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "lake-nakuru",
+   "nameLocal": "Afternoon game drive: Baboon Cliff and Makalia Falls",
+   "names": {
+    "en": "Afternoon game drive: Baboon Cliff and Makalia Falls",
+    "he": "נסיעת תצפית אחר הצהריים: צוק הבבונים ומפלי מקליה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -0.42,
+   "lng": 36.11,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The view of the whole lake from Baboon Cliff, then south through the woodland to Makalia Falls. Rothschild's giraffes along the way.",
+     "url": null
+    },
+    "he": {
+     "text": "תצפית על כל האגם מצוק הבבונים, ומשם דרומה דרך היער למפלי מקליה. בדרך אפשר לפגוש ג'ירפות רוטשילד.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-samburu-ewaso-nyiro",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "samburu",
+   "nameLocal": "Morning game drive: the Ewaso Ng'iro river",
+   "names": {
+    "en": "Morning game drive: the Ewaso Ng'iro river",
+    "he": "נסיעת תצפית בבוקר: נהר אוואסו נגירו"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": 0.6,
+   "lng": 37.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The river that crosses the dry reserve and draws elephants, crocodiles and much else to its banks.",
+     "url": null
+    },
+    "he": {
+     "text": "הנהר שחוצה את השמורה הצחיחה ומושך אל גדותיו פילים, תנינים ובעלי חיים רבים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-samburu-buffalo-springs",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "samburu",
+   "nameLocal": "Morning game drive: Buffalo Springs",
+   "names": {
+    "en": "Morning game drive: Buffalo Springs",
+    "he": "נסיעת תצפית בבוקר: באפלו ספרינגס"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": 0.6,
+   "lng": 37.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The neighbouring reserve south of the river, with springs, greener grass and fewer vehicles.",
+     "url": null
+    },
+    "he": {
+     "text": "השמורה השכנה, מדרום לנהר, עם מעיינות, עשב ירוק יותר ופחות רכבים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-samburu-special-five",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "samburu",
+   "nameLocal": "Afternoon game drive: the Samburu Special Five",
+   "names": {
+    "en": "Afternoon game drive: the Samburu Special Five",
+    "he": "נסיעת תצפית אחר הצהריים: חמשת המיוחדים של סמבורו"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": 0.6,
+   "lng": 37.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Looking for the five species rarely seen in southern Kenya: Grevy's zebra, reticulated giraffe, Beisa oryx, Somali ostrich and gerenuk.",
+     "url": null
+    },
+    "he": {
+     "text": "חיפוש אחר חמשת המינים שכמעט לא רואים בדרום קניה: זברת גרווי, ג'ירפה רשתית, אוריקס בייסה, יען סומלי וג'רנוק.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-samburu-shaba",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "samburu",
+   "nameLocal": "Afternoon game drive: Shaba",
+   "names": {
+    "en": "Afternoon game drive: Shaba",
+    "he": "נסיעת תצפית אחר הצהריים: שאבה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": 0.6,
+   "lng": 37.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "The neighbouring reserve to the east: rocky hills, springs and wild semi-desert, with very few vehicles.",
+     "url": null
+    },
+    "he": {
+     "text": "השמורה השכנה ממזרח: גבעות סלע, מעיינות ונוף מדברי פראי, עם מעט מאוד רכבים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-samburu-village",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "samburu",
+   "nameLocal": "Samburu village visit",
+   "names": {
+    "en": "Samburu village visit",
+    "he": "ביקור בכפר סמבורו"
+   },
+   "category": "landmark",
+   "tags": [
+    "local",
+    "history",
+    "kids",
+    "photography"
+   ],
+   "lat": 0.6,
+   "lng": 37.53,
+   "elevationM": null,
+   "openingHours": "Mo-Su 10:00-16:00",
+   "closedDates": [],
+   "visitMinutes": 90,
+   "iconicity": 0.6,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A visit to a Samburu village: dances, mud-and-dung houses and a conversation about herding life. Most lodges arrange it, and the village charges an entry fee.",
+     "url": null
+    },
+    "he": {
+     "text": "ביקור בכפר של בני הסמבורו: ריקודים, בתים מבוץ וגללים, ושיחה על חיי הרועים. רוב הלודג'ים מתאמים את הביקור, והכפר גובה דמי כניסה.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-tsavo-east-aruba-dam",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "tsavo-east",
+   "nameLocal": "Morning game drive: Aruba Dam",
+   "names": {
+    "en": "Morning game drive: Aruba Dam",
+    "he": "נסיעת תצפית בבוקר: סכר ארובה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.25,
+   "lng": 38.7,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A reservoir that draws herds in the dry season: Tsavo's 'red' elephants (coated in the red soil's dust), buffaloes and lions.",
+     "url": null
+    },
+    "he": {
+     "text": "מאגר מים שמושך אליו עדרים בעונה היבשה: הפילים ה'אדומים' של צאבו (מכוסים באבק האדמה האדומה), תאואים ואריות.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-tsavo-east-lugard-falls",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "tsavo-east",
+   "nameLocal": "Morning game drive: Galana River and Lugard Falls",
+   "names": {
+    "en": "Morning game drive: Galana River and Lugard Falls",
+    "he": "נסיעת תצפית בבוקר: נהר גלאנה ומפלי לוגרד"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.25,
+   "lng": 38.7,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-10:00",
+   "closedDates": [],
+   "visitMinutes": 210,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "Rapids cut into the rock along the Galana River, with crocodiles in the pools below.",
+     "url": null
+    },
+    "he": {
+     "text": "אשדות שנחצבו בסלע לאורך נהר גלאנה, עם תנינים בבריכות שמתחתם.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-tsavo-east-mudanda-rock",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "tsavo-east",
+   "nameLocal": "Afternoon game drive: Mudanda Rock",
+   "names": {
+    "en": "Afternoon game drive: Mudanda Rock",
+    "he": "נסיעת תצפית אחר הצהריים: סלע מודנדה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.25,
+   "lng": 38.7,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A long rock you can climb, above a waterhole where elephants come to drink in the dry season.",
+     "url": null
+    },
+    "he": {
+     "text": "סלע ארוך שאפשר לטפס עליו, מעל בריכת מים שבעונה היבשה מגיעים אליה פילים לשתות.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-tsavo-east-kanderi",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "tsavo-east",
+   "nameLocal": "Afternoon game drive: Kanderi Swamp",
+   "names": {
+    "en": "Afternoon game drive: Kanderi Swamp",
+    "he": "נסיעת תצפית אחר הצהריים: ביצת קנדרי"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -3.25,
+   "lng": 38.7,
+   "elevationM": null,
+   "openingHours": "Mo-Su 15:30-18:45",
+   "closedDates": [],
+   "visitMinutes": 180,
+   "iconicity": 0.95,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A green area near the Voi gate with elephants, buffaloes and birds, close to the lodges.",
+     "url": null
+    },
+    "he": {
+     "text": "אזור ירוק ליד שער ווי, עם פילים, תאואים וציפורים, קרוב ללודג'ים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-lake-naivasha-boat",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "lake-naivasha",
+   "nameLocal": "Boat ride on Lake Naivasha",
+   "names": {
+    "en": "Boat ride on Lake Naivasha",
+    "he": "שייט באגם נאיוואשה"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -0.815,
+   "lng": 36.345,
+   "elevationM": null,
+   "openingHours": "Mo-Su 07:00-17:30",
+   "closedDates": [],
+   "visitMinutes": 90,
+   "iconicity": 0.85,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A small boat among pods of hippos, with fish eagles snatching fish from the water.",
+     "url": null
+    },
+    "he": {
+     "text": "שייט בסירה קטנה בין להקות היפופוטמים, עם עיטי דגים שחוטפים דגים מהמים.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-lake-naivasha-crescent-island",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "lake-naivasha",
+   "nameLocal": "Walking safari on Crescent Island",
+   "names": {
+    "en": "Walking safari on Crescent Island",
+    "he": "ספארי רגלי באי קרסנט"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -0.815,
+   "lng": 36.345,
+   "elevationM": null,
+   "openingHours": "Mo-Su 08:00-17:00",
+   "closedDates": [],
+   "visitMinutes": 120,
+   "iconicity": 0.85,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A guided walk among giraffes, zebras and wildebeest, with no large predators: one of the few ways to see them on foot.",
+     "url": null
+    },
+    "he": {
+     "text": "הליכה מודרכת בין ג'ירפות, זברות וגנו, בלי טורפים גדולים: אחת הדרכים הבודדות לראות אותן ברגל.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-lake-naivasha-hells-gate",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "lake-naivasha",
+   "nameLocal": "Hell's Gate National Park by bike",
+   "names": {
+    "en": "Hell's Gate National Park by bike",
+    "he": "הפארק הלאומי הלס גייט באופניים"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -0.815,
+   "lng": 36.345,
+   "elevationM": null,
+   "openingHours": "Mo-Su 07:00-17:00",
+   "closedDates": [],
+   "visitMinutes": 240,
+   "iconicity": 0.85,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 2,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "One of the few parks in Kenya where you may cycle among zebras, giraffes and buffaloes. At the end of the road a narrow gorge to walk between rock walls. About 20 minutes from the lake by car.",
+     "url": null
+    },
+    "he": {
+     "text": "אחד הפארקים הבודדים בקניה שמותר לרכוב בהם על אופניים בין זברות, ג'ירפות ותאואים. בסוף הדרך ערוץ צר להליכה בין קירות סלע. כ-20 דקות נסיעה מהאגם.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": null
+  },
+  {
+   "id": "ke-nairobi-nairobi-national-park",
+   "externalId": null,
+   "countryCode": "KE",
+   "city": "nairobi",
+   "nameLocal": "Nairobi National Park",
+   "names": {
+    "en": "Nairobi National Park",
+    "he": "הפארק הלאומי של ניירובי"
+   },
+   "category": "nature",
+   "tags": [
+    "nature",
+    "adventure",
+    "photography",
+    "kids",
+    "iconic",
+    "attractions",
+    "views"
+   ],
+   "lat": -1.3863,
+   "lng": 36.8737,
+   "elevationM": null,
+   "openingHours": "Mo-Su 06:00-18:00",
+   "closedDates": [],
+   "visitMinutes": 240,
+   "iconicity": 0.9,
+   "minAge": null,
+   "wheelchair": "limited",
+   "strollerOk": null,
+   "priceLevel": 3,
+   "website": null,
+   "ticketUrl": null,
+   "requiresAdvanceBooking": false,
+   "indoor": false,
+   "kidFriendly": true,
+   "summary": {
+    "en": {
+     "text": "A real safari park at the edge of the city: lions, rhinos, giraffes and buffaloes with Nairobi's skyline behind them. Best early in the morning.",
+     "url": null
+    },
+    "he": {
+     "text": "פארק ספארי אמיתי בשולי העיר: אריות, קרנפים, ג'ירפות ותאואים, עם קו הרקיע של ניירובי ברקע. כדאי להגיע מוקדם בבוקר.",
+     "url": null
+    }
+   },
+   "dataQuality": "partial",
+   "source": "seed",
+   "wikidata": "Q739993"
+  }
+ ]
+}

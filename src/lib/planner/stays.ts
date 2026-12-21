@@ -2,7 +2,7 @@ import { estimateMinutes, haversineKm, routeCities } from "./geo";
 import type { Cluster } from "./clustering";
 import type { PlannerCity, Stay, Warning } from "./itinerary";
 import { recommendBaseMode, type TripPreferences } from "./types";
-import type { DayBudget } from "./budgets";
+import { isPark, type DayBudget } from "./budgets";
 
 /** One calendar day of the trip: where the traveller sleeps and where they spend the day. */
 export type DaySlot = {
@@ -17,6 +17,8 @@ export type DaySlot = {
   dayTripMinutes: number;
   /** Longer than the comfortable day-trip limit: kept because the traveller chose the city. */
   longDayTrip?: boolean;
+  /** Moving into or out of a safari park: hours on the road, so the day's plan starts after lunch. */
+  lateStart?: boolean;
 };
 
 /** A chosen city stays in a single-hotel trip as a day trip up to this far (one way); beyond it a second hotel is the only sensible plan. */
@@ -59,7 +61,8 @@ function cityInfos(prefs: TripPreferences, cities: PlannerCity[], clustersByCity
         value: cityValue(clusters),
         minutes: clusters.reduce((s, c) => s + c.visitMinutes, 0),
         order: at >= 0 ? at : Infinity,
-        requested: dest.cityDays?.[city.slug] ?? null,
+        // A park has its own suggested nights (three in the Mara), unless the traveller set them.
+        requested: dest.cityDays?.[city.slug] ?? (isPark(city) ? (city.park?.days ?? 2) : null),
       });
     }
   });
@@ -131,19 +134,32 @@ export function planStays(
     group.reduce((best, info) => (info.order < best.order || (info.order === best.order && info.value > best.value) ? info : best), group[0]);
 
   let dayCursor = 0;
+  let lastStayPark = false;
+  // The way into a park: hours on the road, or a short scheduled flight where there is one.
+  const parkWarning = (city: PlannerCity, dayIndex: number) => {
+    const park = city.park;
+    if (!park) return;
+    warnings.push(
+      park.flightMinutes
+        ? { code: "park_transfer", severity: "info", params: { city: city.slug, hours: park.roadHours, flight: park.flightMinutes }, dayIndex }
+        : { code: "park_transfer_road", severity: "info", params: { city: city.slug, hours: park.roadHours }, dayIndex },
+    );
+  };
   countryGroups.forEach((group, gi) => {
     const groupDays = countryDays[gi];
     // "Not sure" about hotels and a chosen city too far for a day trip: give it its own stay rather than drop it.
     // Unless the traveller asked for one or two days there and it is within a long day trip: then it is a day trip.
     let groupMode = mode;
     const base0 = baseOf(group);
-    const shortTrip = (info: CityInfo) => info.requested !== null && info.requested <= 2 && transferMinutes(base0.city, info.city, prefs) <= LONG_DAY_TRIP_MAX_ONE_WAY;
+    const shortTrip = (info: CityInfo) => !isPark(info.city) && info.requested !== null && info.requested <= 2 && transferMinutes(base0.city, info.city, prefs) <= LONG_DAY_TRIP_MAX_ONE_WAY;
     if (groupMode === "single" && prefs.hotel.baseMode === "auto" && group.length > 1 && groupDays >= group.length) {
       // Only cities the traveller picked: when the planner chose the cities itself, a far one is simply left out.
       const wantsOwnStay = (info: CityInfo) =>
         info !== base0 && info.order !== Infinity && !shortTrip(info) && ((info.requested ?? 0) >= 3 || transferMinutes(base0.city, info.city, prefs) * 2 > budget.maxBaseRoundTripMinutes);
       if (group.some(wantsOwnStay)) groupMode = "multi";
     }
+    // A safari park is never a day trip: the drives are at dawn and dusk, and the way in takes hours.
+    if (group.length > 1 && group.some((i) => isPark(i.city))) groupMode = "multi";
     if (groupMode === "multi" && group.length > 1) {
       // Moving route: one stay per city, routed by nearest neighbour from the base city.
       const startIndex = group.indexOf(baseOf(group));
@@ -179,6 +195,8 @@ export function planStays(
         const stayId = `stay-${stays.length + 1}`;
         const from = dayCursor;
         const to = dayCursor + perCity[ci] - 1;
+        const late = stays.length > 0 && (isPark(info.city) || lastStayPark);
+        if (stays.length > 0 && isPark(info.city)) parkWarning(info.city, from);
         stays.push({
           id: stayId,
           citySlug: info.city.slug,
@@ -196,8 +214,10 @@ export function planStays(
             isDayTrip: false,
             isTransfer: d === from && stays.length > 1,
             dayTripMinutes: 0,
+            ...(late && d === from ? { lateStart: true } : {}),
           });
         }
+        lastStayPark = isPark(info.city);
         dayCursor = to + 1;
       });
       return;
@@ -208,6 +228,8 @@ export function planStays(
     const stayId = `stay-${stays.length + 1}`;
     const from = dayCursor;
     const to = dayCursor + groupDays - 1;
+    const late = stays.length > 0 && (isPark(base.city) || lastStayPark);
+    if (stays.length > 0 && isPark(base.city)) parkWarning(base.city, from);
     stays.push({
       id: stayId,
       citySlug: base.city.slug,
@@ -269,8 +291,10 @@ export function planStays(
         isTransfer: d === from && stays.length > 1,
         dayTripMinutes: trip ? trip.minutes : 0,
         longDayTrip: trip?.long ?? false,
+        ...(late && d === from ? { lateStart: true } : {}),
       });
     }
+    lastStayPark = isPark(base.city);
     dayCursor = to + 1;
   });
 

@@ -206,7 +206,8 @@
       "top_interest": "Ihr wichtigstes Interesse: {interest}",
       "beach_time": "Strandurlaub: Strand bis zum Nachmittag",
       "relax_hotel": "Strandurlaub: Ruhe im Hotel und am Pool",
-      "excursion_day": "Ausflugstag im Urlaub"
+      "excursion_day": "Ausflugstag im Urlaub",
+      "game_drive": "{part, select, morning {Los beim ersten Licht, wenn die Tiere am aktivsten sind} other {Am späten Nachmittag, wenn die Hitze nachlässt und die Tiere wieder aktiv werden}}"
     },
     "weekdays": {
       "sunday": "Sonntag",
@@ -232,7 +233,9 @@
       "few_places_left": "Keine Sehenswürdigkeiten mehr für dieses Ziel: {days} freie Tage",
       "must_visit_unplaced": "„{name}“ von Ihrer Liste passte nicht (an Ihren Terminen geschlossen oder zu weit). Versuchen Sie „Neu erstellen“ oder fügen Sie es manuell ein.",
       "must_visit_unresolved": "„{name}“ konnte nicht gefunden werden. Prüfen Sie die Schreibweise oder wählen Sie einen Vorschlag.",
-      "long_day_trip": "{city}: ein langer Tagesausflug, etwa {minutes} Min. pro Strecke. Bleibt drin, weil Sie es gewählt haben."
+      "long_day_trip": "{city}: ein langer Tagesausflug, etwa {minutes} Min. pro Strecke. Bleibt drin, weil Sie es gewählt haben.",
+      "park_transfer": "{city}: lange Anreise, etwa {hours} Std. auf der Straße von der nächsten Stadt oder ein kurzer Inlandsflug von etwa {flight} Min. Am Anreisetag beginnt das Programm nach dem Mittagessen.",
+      "park_transfer_road": "{city}: etwa {hours} Std. auf der Straße von der nächsten Stadt. Am Anreisetag beginnt das Programm nach dem Mittagessen."
     },
     "rainPlan": "Regenplan",
     "tripStats": "Insgesamt {distance} zu Fuß, {places} Sehenswürdigkeiten, {verified} % mit geprüften Öffnungszeiten",
@@ -759,7 +762,8 @@
       "cityRequired": "Wählen Sie mindestens eine Stadt in diesem Land",
       "coveredCities": "Städte in {country}",
       "coveredCitiesHint": "Diese Städte kommen mit vorbereiteten Sehenswürdigkeiten (OpenStreetMap, Wikipedia), der Plan entsteht also schnell. Eine andere Stadt? Unten suchen.",
-      "moreCities": "Weitere Städte in {country}"
+      "moreCities": "Weitere Städte in {country}",
+      "parkBadge": "Safari"
     },
     "dates": {
       "title": "Wann?",

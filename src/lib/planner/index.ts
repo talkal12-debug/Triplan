@@ -1,6 +1,6 @@
 import { beachesNear, isBeach } from "./beaches";
 import { addDays, alignWithWeather, assignClusters, type DayPlan } from "./assign";
-import { computeBudgets, type DayBudget } from "./budgets";
+import { budgetForCity, computeBudgets, isPark, type DayBudget } from "./budgets";
 import { clusterEpsKm, clusterPlaces, type Cluster } from "./clustering";
 import type { Itinerary, ItineraryDay, PlannerInput, PlannerPlace, Warning } from "./itinerary";
 import { filterAndScore, type ScoredPlace } from "./scoring";
@@ -44,6 +44,8 @@ const MAX_REPAIRS = 8;
 export function generateItinerary(input: PlannerInput): PlannerResult {
   const { prefs, cities, weather, holidays } = input;
   const budget = computeBudgets(prefs);
+  const cityBySlug = new Map(cities.map((c) => [c.slug, c]));
+  const budgetFor = (citySlug: string) => budgetForCity(budget, cityBySlug.get(citySlug));
   const placesById = new Map(input.places.map((p) => [p.id, p]));
 
   // 1-3. Filter, score, cluster per city. On a beach holiday the beaches are the leisure blocks, not stops.
@@ -61,10 +63,14 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
   }
 
   // 5. Clusters -> days, then weather and variety passes.
-  const assigned = assignClusters(stayPlan.slots, clustersByCity, budget, prefs);
+  const assigned = assignClusters(stayPlan.slots, clustersByCity, budget, prefs, budgetFor);
   let dayPlans = alignWithWeather(assigned.days, weather);
   dayPlans = reorderForVariety(dayPlans, budget.walkKmMax);
   const pool = assigned.pool;
+  // A park's days pick from all of its places that are still unused (parkDayOrder), not from a share fixed in advance:
+  // otherwise the arrival day may hold two dawn drives and no afternoon one.
+  const parkPool = new Map<string, ScoredPlace[]>();
+  for (const city of cities) if (isPark(city)) parkPool.set(city.slug, [...(byCity.get(city.slug) ?? [])].sort((a, b) => b.score - a.score));
 
   // 6. Timetable per day, with repair loop.
   const stayById = new Map(stayPlan.stays.map((s) => [s.id, s]));
@@ -73,8 +79,10 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
   for (const plan of dayPlans) {
     const stay = stayById.get(plan.stayId)!;
     const base = plan.isDayTrip ? (cityCenter.get(plan.citySlug) ?? stay.center) : stay.center;
-    const cityPool = pool.get(plan.citySlug) ?? [];
-    let current: DayPlan = plan;
+    const park = isPark(cityBySlug.get(plan.citySlug));
+    const cityPool = (park ? parkPool.get(plan.citySlug) : pool.get(plan.citySlug)) ?? [];
+    // A park day is bounded by its drive times, not by the shortened capacity of a travel day.
+    let current: DayPlan = park ? { ...plan, candidates: [], capacity: Math.max(plan.capacity, budgetFor(plan.citySlug).activeMinutes) } : plan;
     // Wished places that did not fit an earlier day get another chance today.
     const mustPending = cityPool.filter((c) => prefs.mustVisit.some((m) => m.placeId === c.place.id) && !current.candidates.some((x) => x.place.id === c.place.id));
     if (mustPending.length) {
@@ -82,13 +90,14 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
       current = { ...current, candidates: [...mustPending, ...current.candidates] };
     }
     const beaches = prefs.tripStyle === "relax" ? beachesNear(input.places, base) : undefined;
-    let result = scheduleDay(current, { prefs, budget, base, pool: cityPool, beaches });
+    const dayBudget = budgetFor(plan.citySlug);
+    let result = scheduleDay(current, { prefs, budget: dayBudget, base, pool: cityPool, beaches, park });
     let attempts = 0;
     while (attempts++ < MAX_REPAIRS) {
       const check = validateItinerary(
         { version: 1, generatedAt: "", baseMode: stayPlan.baseMode, stays: stayPlan.stays, days: [result.day], warnings: [], stats: { totalWalkKm: 0, places: 0, verifiedShare: 0 } },
         placesById,
-        budget,
+        dayBudget,
       );
       if (check.errors.length === 0) break;
       // Repair: drop the lowest-scoring unlocked visit and try again.
@@ -98,7 +107,7 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
         .map((a) => ({ a, s: current.candidates.find((c) => c.place.id === a.placeId)?.score ?? 0 }))
         .sort((x, y) => x.s - y.s)[0].a;
       current = { ...current, candidates: current.candidates.filter((c) => c.place.id !== worst.placeId) };
-      result = scheduleDay(current, { prefs, budget, base, pool: cityPool, beaches });
+      result = scheduleDay(current, { prefs, budget: dayBudget, base, pool: cityPool, beaches, park });
     }
     // Leftovers go back to the pool for later days in the same city.
     cityPool.push(...result.leftovers.filter((l) => !cityPool.includes(l)));
@@ -148,7 +157,7 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
     },
   };
 
-  const final = validateItinerary(itinerary, placesById, budget);
+  const final = validateItinerary(itinerary, placesById, budget, (d) => budgetFor(d.citySlug));
   if (final.errors.length) {
     throw new PlannerError(`Plan failed validation: ${final.errors.map((e) => `${e.code}@${e.dayIndex}`).join(", ")}`, final.errors);
   }
