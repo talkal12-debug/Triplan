@@ -6,7 +6,7 @@ import type { StepProps } from "../step-props";
 
 /**
  * "How many days in each destination?" for trips with more than one chosen city. The first
- * city is the base and gets the rest; each other one is "Triplan decides" or a number of days
+ * city is the base and gets the rest; each other one is "TripZazu decides" or a number of days
  * (one or two near the base become day trips from it).
  */
 export function CityDays({ prefs, set, ctx }: Pick<StepProps, "prefs" | "set" | "ctx">) {

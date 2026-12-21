@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Triplan",
+    "appName": "TripZazu",
     "tagline": "Un plan de viaje completo en 3 minutos",
     "skipToContent": "Saltar al contenido",
     "comingSoon": "Próximamente",
@@ -95,10 +95,10 @@
   "home": {
     "eyebrow": "Planificador de viajes inteligente",
     "heroTitle": "De un sueño a un plan día a día, en 3 minutos",
-    "heroSubtitle": "Responde un cuestionario corto y Triplan construye tu viaje día a día y hora a hora, ajustado a tu ritmo, edades, transporte y horarios de apertura.",
+    "heroSubtitle": "Responde un cuestionario corto y TripZazu construye tu viaje día a día y hora a hora, ajustado a tu ritmo, edades, transporte y horarios de apertura.",
     "cta": "Crear mi viaje",
     "ctaSecondary": "Planes listos",
-    "featuresTitle": "Por qué Triplan",
+    "featuresTitle": "Por qué TripZazu",
     "features": {
       "fit": {
         "title": "Hecho para quien viaja",
@@ -129,7 +129,7 @@
       }
     },
     "statusTitle": "Estado del desarrollo",
-    "statusBody": "Triplan se construye por fases. Ya funciona: cuestionario, motor de planificación, cuatro vistas, mapa, exportación, modo sin conexión, 12 idiomas, cuentas y planificación en grupo. El asistente de IA necesita una clave de Anthropic.",
+    "statusBody": "TripZazu se construye por fases. Ya funciona: cuestionario, motor de planificación, cuatro vistas, mapa, exportación, modo sin conexión, 12 idiomas, cuentas y planificación en grupo. El asistente de IA necesita una clave de Anthropic.",
     "photosLabel": "Fotos de los destinos de demostración"
   },
   "plan": {
@@ -560,7 +560,7 @@
   },
   "gallery": {
     "title": "Planes listos",
-    "intro": "Planes creados con el motor de Triplan para los destinos de demostración. Copia uno a tus viajes, cambia fechas y preferencias y vuelve a generarlo.",
+    "intro": "Planes creados con el motor de TripZazu para los destinos de demostración. Copia uno a tus viajes, cambia fechas y preferencias y vuelve a generarlo.",
     "empty": "Todavía no hay planes en la galería.",
     "clone": "Copiar a mis viajes",
     "cloning": "Copiando...",
@@ -600,8 +600,8 @@
   },
   "disclosure": {
     "title": "Aviso legal",
-    "intro": "Triplan muestra enlaces a sitios de reserva externos: hoteles, entradas a atracciones y vuelos.",
-    "affiliate": "Algunos de estos enlaces son de afiliado. Si reservas a través de ellos, Triplan puede recibir una pequeña comisión. Tu precio no cambia.",
+    "intro": "TripZazu muestra enlaces a sitios de reserva externos: hoteles, entradas a atracciones y vuelos.",
+    "affiliate": "Algunos de estos enlaces son de afiliado. Si reservas a través de ellos, TripZazu puede recibir una pequeña comisión. Tu precio no cambia.",
     "marking": "Cada enlace de este tipo se marca como \"Enlace de afiliado\" en la interfaz y se abre en una pestaña nueva.",
     "data": "Los datos de atracciones no verificados se marcan como \"sin verificar\". Comprueba horarios y precios antes de ir.",
     "noKeys": "Actualmente no hay claves de afiliado activas y los enlaces son búsquedas normales.",
@@ -619,7 +619,7 @@
   },
   "footer": {
     "madeWith": "Construido con mapas abiertos y datos libres",
-    "rights": "© {year} Triplan"
+    "rights": "© {year} TripZazu"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -661,7 +661,7 @@
     "tipping": "Propinas",
     "extrasOnlyDemo": "La información práctica ampliada (electricidad, emergencias, propinas) solo está disponible por ahora para los destinos demo: Portugal, Italia y Japón.",
     "official": "Consulta las fuentes oficiales",
-    "officialNote": "Triplan no redacta consejos propios sobre visados, vacunas o seguridad, para evitar errores. Estos son los enlaces oficiales.",
+    "officialNote": "TripZazu no redacta consejos propios sobre visados, vacunas o seguridad, para evitar errores. Estos son los enlaces oficiales.",
     "linkMfa": "Ministerio de Exteriores de Israel: información para viajeros",
     "linkWho": "Organización Mundial de la Salud: salud en viajes",
     "linkCdc": "CDC: vacunas por destino",
@@ -744,7 +744,7 @@
       "underConstruction": "Próximamente",
       "underConstructionHint": "Portugal, Italia y Japón incluyen atracciones comprobadas a mano. En el resto, las atracciones se obtienen de OpenStreetMap y se marcan como \"sin verificar\".",
       "cities": "Zonas en {country} (opcional)",
-      "citiesHint": "Déjalo vacío y Triplan elegirá según la duración del viaje.",
+      "citiesHint": "Déjalo vacío y TripZazu elegirá según la duración del viaje.",
       "required": "Elige al menos un país para continuar",
       "demoBadge": "Disponible",
       "select": "Seleccionar {name}",
@@ -788,11 +788,11 @@
       "cityDays": {
         "title": "¿Cómo repartir los {days} días?",
         "hint": "{base} es la base. Para los otros destinos elegid los días; uno o dos días cerca de la base son excursiones desde ella, sin cambiar de hotel.",
-        "auto": "Triplan decide",
+        "auto": "TripZazu decide",
         "oneDay": "Un día (excursión)",
         "days": "{count, plural, one {# día} other {# días}}",
         "rest": "{base}: el resto de días ({count})",
-        "tooMany": "Son más días de los que tiene el viaje ({days}). Triplan lo acortará."
+        "tooMany": "Son más días de los que tiene el viaje ({days}). TripZazu lo acortará."
       }
     },
     "party": {
@@ -1043,7 +1043,7 @@
         },
         "auto": {
           "title": "No estoy seguro",
-          "body": "Triplan recomienda según la duración del viaje y los destinos."
+          "body": "TripZazu recomienda según la duración del viaje y los destinos."
         }
       },
       "recommendation": "Nuestra recomendación: {mode}",
@@ -1066,7 +1066,7 @@
       "infantsCount": "{count, plural, one {1 bebé} other {# bebés}}",
       "seniorsCount": "{count, plural, one {1 de ellos mayor de 65} other {# de ellos mayores de 65}}",
       "days": "{count, plural, one {1 día} other {# días}} desde el {date}",
-      "noCities": "Zonas elegidas por Triplan",
+      "noCities": "Zonas elegidas por TripZazu",
       "none": "Ninguno",
       "visit": {
         "1": "Primera vez",
@@ -1251,14 +1251,14 @@
       "offlineReady": "Plan y mapa guardados en este dispositivo ({tiles} teselas)",
       "offlineUnsupported": "Este navegador no permite guardar para usar sin conexión (o la app está en modo de desarrollo)",
       "offlineError": "La descarga falló: {message}",
-      "installHint": "Consejo: instala Triplan en la pantalla de inicio desde el menú del navegador para abrir el plan con un toque, incluso sin red."
+      "installHint": "Consejo: instala TripZazu en la pantalla de inicio desde el menú del navegador para abrir el plan con un toque, incluso sin red."
     }
   },
   "print": {
     "title": "Plan para imprimir",
     "print": "Imprimir",
     "subtitle": "{days} días · {places} atracciones · {distance} a pie",
-    "generated": "Hecho con Triplan",
+    "generated": "Hecho con TripZazu",
     "tip": "En el cuadro de impresión elige \"Guardar como PDF\".",
     "back": "Volver al plan"
   },

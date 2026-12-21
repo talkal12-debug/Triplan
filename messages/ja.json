@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Triplan",
+    "appName": "TripZazu",
     "tagline": "3分で完成する旅行プラン",
     "skipToContent": "本文へスキップ",
     "comingSoon": "近日公開",
@@ -95,10 +95,10 @@
   "home": {
     "eyebrow": "スマート旅行プランナー",
     "heroTitle": "夢から日ごとのプランへ、わずか3分",
-    "heroSubtitle": "短いアンケートに答えるだけで、Triplanがペース・年齢・交通手段・営業時間に合わせて、日ごと・時間ごとの旅程を組み立てます。",
+    "heroSubtitle": "短いアンケートに答えるだけで、TripZazuがペース・年齢・交通手段・営業時間に合わせて、日ごと・時間ごとの旅程を組み立てます。",
     "cta": "旅行を作成",
     "ctaSecondary": "完成プラン",
-    "featuresTitle": "Triplanを選ぶ理由",
+    "featuresTitle": "TripZazuを選ぶ理由",
     "features": {
       "fit": {
         "title": "旅する人に合わせて",
@@ -129,7 +129,7 @@
       }
     },
     "statusTitle": "開発状況",
-    "statusBody": "Triplanは段階的に開発しています。現在利用できる機能：アンケート、計画エンジン、4つの表示、地図、書き出し、オフライン、12言語、アカウント、共同計画。AIアシスタントにはAnthropicのキーが必要です。",
+    "statusBody": "TripZazuは段階的に開発しています。現在利用できる機能：アンケート、計画エンジン、4つの表示、地図、書き出し、オフライン、12言語、アカウント、共同計画。AIアシスタントにはAnthropicのキーが必要です。",
     "photosLabel": "デモ目的地の写真"
   },
   "plan": {
@@ -560,7 +560,7 @@
   },
   "gallery": {
     "title": "完成プラン",
-    "intro": "Triplanのエンジンがデモ目的地向けに作ったプランです。自分の旅行にコピーし、日程や希望を変えて作り直せます。",
+    "intro": "TripZazuのエンジンがデモ目的地向けに作ったプランです。自分の旅行にコピーし、日程や希望を変えて作り直せます。",
     "empty": "ギャラリーにはまだプランがありません。",
     "clone": "マイ旅行にコピー",
     "cloning": "コピー中...",
@@ -600,8 +600,8 @@
   },
   "disclosure": {
     "title": "開示事項",
-    "intro": "Triplanは外部予約サイト（ホテル、観光チケット、航空券）へのリンクを表示します。",
-    "affiliate": "一部のリンクはアフィリエイトリンクです。そこから予約するとTriplanが少額の手数料を受け取ることがあります。お客様の価格は変わりません。",
+    "intro": "TripZazuは外部予約サイト（ホテル、観光チケット、航空券）へのリンクを表示します。",
+    "affiliate": "一部のリンクはアフィリエイトリンクです。そこから予約するとTripZazuが少額の手数料を受け取ることがあります。お客様の価格は変わりません。",
     "marking": "該当するリンクはすべて画面上で「アフィリエイトリンク」と表示され、新しいタブで開きます。",
     "data": "確認していない観光スポットの情報には「未確認」と表示されます。営業時間と料金は出発前にご確認ください。",
     "noKeys": "現在アフィリエイトキーは有効化されておらず、リンクは通常の検索リンクです。",
@@ -619,7 +619,7 @@
   },
   "footer": {
     "madeWith": "オープンな地図と自由なデータで作られています",
-    "rights": "© {year} Triplan"
+    "rights": "© {year} TripZazu"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -661,7 +661,7 @@
     "tipping": "チップ",
     "extrasOnlyDemo": "詳しい実用情報（電源、緊急番号、チップ）は現在デモ目的地のポルトガル、イタリア、日本のみ提供しています。",
     "official": "公式情報を確認",
-    "officialNote": "誤りを避けるため、Triplanはビザ・予防接種・安全に関する独自の助言を書きません。以下が公式リンクです。",
+    "officialNote": "誤りを避けるため、TripZazuはビザ・予防接種・安全に関する独自の助言を書きません。以下が公式リンクです。",
     "linkMfa": "イスラエル外務省：渡航情報",
     "linkWho": "世界保健機関：旅行者の健康",
     "linkCdc": "CDC：目的地別ワクチン",
@@ -744,7 +744,7 @@
       "underConstruction": "近日公開",
       "underConstructionHint": "ポルトガル、イタリア、日本は手作業で確認した観光スポットがあります。その他の国ではOpenStreetMapから取得し「未確認」と表示されます。",
       "cities": "{country}のエリア（任意）",
-      "citiesHint": "空のままにすると、旅行日数に応じてTriplanが選びます。",
+      "citiesHint": "空のままにすると、旅行日数に応じてTripZazuが選びます。",
       "required": "続けるには少なくとも1か国を選んでください",
       "demoBadge": "対応済み",
       "select": "{name}を選択",
@@ -788,11 +788,11 @@
       "cityDays": {
         "title": "{days} 日間をどう配分しますか？",
         "hint": "{base} が拠点です。他の目的地は日数を選択。拠点に近い1〜2日はホテルを変えずに日帰りになります。",
-        "auto": "Triplan に任せる",
+        "auto": "TripZazu に任せる",
         "oneDay": "1日（日帰り）",
         "days": "{count, plural, other {# 日}}",
         "rest": "{base}：残りの日数（{count}）",
-        "tooMany": "旅行の日数（{days}）を超えています。Triplan が短縮します。"
+        "tooMany": "旅行の日数（{days}）を超えています。TripZazu が短縮します。"
       }
     },
     "party": {
@@ -1043,7 +1043,7 @@
         },
         "auto": {
           "title": "わからない",
-          "body": "旅行日数と目的地に応じてTriplanがおすすめします。"
+          "body": "旅行日数と目的地に応じてTripZazuがおすすめします。"
         }
       },
       "recommendation": "おすすめ：{mode}",
@@ -1066,7 +1066,7 @@
       "infantsCount": "{count, plural, other {乳児#人}}",
       "seniorsCount": "{count, plural, other {うち65歳以上#人}}",
       "days": "{date}から{count, plural, other {#日間}}",
-      "noCities": "エリアはTriplanが選択",
+      "noCities": "エリアはTripZazuが選択",
       "none": "なし",
       "visit": {
         "1": "初めて",
@@ -1251,14 +1251,14 @@
       "offlineReady": "プランと地図をこの端末に保存しました（{tiles}タイル）",
       "offlineUnsupported": "このブラウザはオフライン保存に対応していません（またはアプリが開発モードで動作中）",
       "offlineError": "ダウンロードに失敗しました：{message}",
-      "installHint": "ヒント：ブラウザのメニューからTriplanをホーム画面に追加すると、電波がなくてもワンタップでプランを開けます。"
+      "installHint": "ヒント：ブラウザのメニューからTripZazuをホーム画面に追加すると、電波がなくてもワンタップでプランを開けます。"
     }
   },
   "print": {
     "title": "印刷用プラン",
     "print": "印刷",
     "subtitle": "{days}日間 · {places}か所 · 徒歩{distance}",
-    "generated": "Triplanで作成",
+    "generated": "TripZazuで作成",
     "tip": "印刷ダイアログで「PDFとして保存」を選んでください。",
     "back": "プランに戻る"
   },

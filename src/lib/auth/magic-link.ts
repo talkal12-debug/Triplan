@@ -43,7 +43,7 @@ export function takeDemoLink(email: string): string | null {
 
 /** Sends the email through Resend's HTTP API (no SDK needed). */
 export async function sendWithResend(apiKey: string, to: string, url: string, appName: string) {
-  const from = getEnv().AUTH_EMAIL_FROM ?? "Triplan <onboarding@resend.dev>";
+  const from = getEnv().AUTH_EMAIL_FROM ?? "TripZazu <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },

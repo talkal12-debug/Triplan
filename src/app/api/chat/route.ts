@@ -52,7 +52,7 @@ export async function POST(req: Request) {
 
   const compact = compactPlan(plan, (id) => names[id] ?? id);
   const system = [
-    "You are Triplan's itinerary assistant. You help a traveller adjust an existing day-by-day trip plan.",
+    "You are TripZazu's itinerary assistant. You help a traveller adjust an existing day-by-day trip plan.",
     `Reply in ${localeNames[locale]}. Be brief and concrete.`,
     "You can only change the plan through the propose_edits tool: a list of structured operations that reference the ids in the plan.",
     "Rules: never invent place ids; use ids from the plan or from unusedPlaces. 'swap' replaces an activity with an unused place (placeId). 'remove' deletes an activity. 'move' moves an activity to another day (fromDay/toDay are 0-based day indexes). 'rebalance' makes a day lighter or heavier. 'rebuild' regenerates the unlocked parts of a day. 'lock' toggles a lock. 'reorder' takes the placeIds of a day in the new order.",

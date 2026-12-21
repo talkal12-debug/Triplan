@@ -38,12 +38,12 @@ export function SharePanel({ trip, ctx, onTripChange }: Props) {
   const plan = trip.plan;
   const title = trip.preferences.destinations.map((d) => ctx.countries.find((c) => c.code === d.countryCode)?.name ?? d.countryCode).join(" · ");
   const exportOpts = {
-    title: `Triplan · ${title}`,
+    title: `TripZazu · ${title}`,
     placeName: (id: string) => placeLabel(plan?.places[id], locale, id),
     kindLabel: (kind: string) => tp(`activity.${kind}` as never),
     dayLabel: (i: number) => `${tp("dayTitle", { n: i + 1 })} · ${fmtDate(plan!.itinerary.days[i].date, { day: "numeric", month: "short" })}`,
   };
-  const file = safeFilename(`triplan-${title}`);
+  const file = safeFilename(`tripzazu-${title}`);
   const shareUrl = trip.share ? `${typeof window !== "undefined" ? window.location.origin : ""}/${locale}/share/${trip.share.token}` : null;
 
   async function createShare() {

@@ -41,7 +41,7 @@ function fold(line: string): string {
 
 export function buildIcs(plan: GuestPlan, opts: Options): string {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const lines: string[] = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Triplan//Trip plan//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${icsEscape(opts.title)}`];
+  const lines: string[] = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TripZazu//Trip plan//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${icsEscape(opts.title)}`];
   for (const day of plan.itinerary.days) {
     for (const a of day.activities) {
       const place = a.placeId ? plan.places[a.placeId] : undefined;

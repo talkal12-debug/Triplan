@@ -1,4 +1,4 @@
-# Triplan
+# TripZazu (formerly Triplan)
 
 Trip planning PWA: answer a 3-minute questionnaire, get a day-by-day, hour-by-hour itinerary
 that respects your pace, ages, transport, hotel and opening hours. Hebrew-first, RTL, works offline.

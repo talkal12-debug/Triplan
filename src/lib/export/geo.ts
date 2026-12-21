@@ -40,7 +40,7 @@ export function buildGpx(plan: GuestPlan, opts: Options): string {
     })
     .filter(Boolean)
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Triplan" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${xmlEscape(opts.title)}</name></metadata>\n${wpts}\n${trks}\n</gpx>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="TripZazu" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>${xmlEscape(opts.title)}</name></metadata>\n${wpts}\n${trks}\n</gpx>\n`;
 }
 
 export function buildKml(plan: GuestPlan, opts: Options): string {

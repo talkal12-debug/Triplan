@@ -27,12 +27,12 @@ const providers: Provider[] = [
     id: "email",
     type: "email",
     name: "Email",
-    from: env.AUTH_EMAIL_FROM ?? "Triplan <onboarding@resend.dev>",
+    from: env.AUTH_EMAIL_FROM ?? "TripZazu <onboarding@resend.dev>",
     maxAge: 24 * 60 * 60,
     options: {},
     async sendVerificationRequest({ identifier, url }) {
       if (env.AUTH_RESEND_KEY) {
-        await sendWithResend(env.AUTH_RESEND_KEY, identifier, url, "Triplan");
+        await sendWithResend(env.AUTH_RESEND_KEY, identifier, url, "TripZazu");
         return;
       }
       if (isDemoLoginEnabled()) {

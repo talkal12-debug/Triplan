@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Triplan",
+    "appName": "TripZazu",
     "tagline": "3 分钟生成完整旅行计划",
     "skipToContent": "跳到内容",
     "comingSoon": "即将推出",
@@ -95,10 +95,10 @@
   "home": {
     "eyebrow": "智能旅行规划器",
     "heroTitle": "从梦想到逐日计划，只需 3 分钟",
-    "heroSubtitle": "回答一份简短问卷，Triplan 会按天按小时为您构建旅程，贴合您的节奏、年龄、交通方式和景点开放时间。",
+    "heroSubtitle": "回答一份简短问卷，TripZazu 会按天按小时为您构建旅程，贴合您的节奏、年龄、交通方式和景点开放时间。",
     "cta": "生成我的旅行",
     "ctaSecondary": "现成计划",
-    "featuresTitle": "为什么选择 Triplan",
+    "featuresTitle": "为什么选择 TripZazu",
     "features": {
       "fit": {
         "title": "为出行者量身定制",
@@ -129,7 +129,7 @@
       }
     },
     "statusTitle": "开发状态",
-    "statusBody": "Triplan 分阶段构建。目前可用：问卷、规划引擎、四种视图、地图、导出、离线、12 种语言、账户和共同规划。AI 助手需要 Anthropic 密钥。",
+    "statusBody": "TripZazu 分阶段构建。目前可用：问卷、规划引擎、四种视图、地图、导出、离线、12 种语言、账户和共同规划。AI 助手需要 Anthropic 密钥。",
     "photosLabel": "演示目的地的照片"
   },
   "plan": {
@@ -560,7 +560,7 @@
   },
   "gallery": {
     "title": "现成计划",
-    "intro": "由 Triplan 引擎为演示目的地生成的计划。复制到您的旅行，修改日期和偏好，然后重新生成。",
+    "intro": "由 TripZazu 引擎为演示目的地生成的计划。复制到您的旅行，修改日期和偏好，然后重新生成。",
     "empty": "画廊中还没有计划。",
     "clone": "复制到我的旅行",
     "cloning": "正在复制...",
@@ -600,8 +600,8 @@
   },
   "disclosure": {
     "title": "披露声明",
-    "intro": "Triplan 会显示外部预订网站的链接：酒店、景点门票和机票。",
-    "affiliate": "其中部分是联盟链接。如果您通过这些链接预订，Triplan 可能获得少量佣金。您的价格不会改变。",
+    "intro": "TripZazu 会显示外部预订网站的链接：酒店、景点门票和机票。",
+    "affiliate": "其中部分是联盟链接。如果您通过这些链接预订，TripZazu 可能获得少量佣金。您的价格不会改变。",
     "marking": "每个此类链接在界面中都标注为“联盟链接”，并在新标签页中打开。",
     "data": "未经核实的景点数据标注为“未核实”。出发前请确认开放时间和价格。",
     "noKeys": "目前没有启用任何联盟密钥，链接均为普通搜索链接。",
@@ -619,7 +619,7 @@
   },
   "footer": {
     "madeWith": "基于开放地图和免费数据构建",
-    "rights": "© {year} Triplan"
+    "rights": "© {year} TripZazu"
   },
   "notFound": {
     "title": "页面未找到",
@@ -661,7 +661,7 @@
     "tipping": "小费",
     "extrasOnlyDemo": "扩展实用信息（电力、紧急电话、小费）目前仅适用于演示目的地：葡萄牙、意大利和日本。",
     "official": "查看官方来源",
-    "officialNote": "为避免错误，Triplan 不自行编写签证、疫苗或安全建议。以下是官方链接。",
+    "officialNote": "为避免错误，TripZazu 不自行编写签证、疫苗或安全建议。以下是官方链接。",
     "linkMfa": "以色列外交部：旅行信息",
     "linkWho": "世界卫生组织：旅行健康",
     "linkCdc": "CDC：按目的地查看疫苗",
@@ -744,7 +744,7 @@
       "underConstruction": "即将推出",
       "underConstructionHint": "葡萄牙、意大利和日本的景点已人工核实。其他地区的景点来自 OpenStreetMap，并标注为“未核实”。",
       "cities": "{country} 的区域（可选）",
-      "citiesHint": "留空则由 Triplan 根据旅行时长选择。",
+      "citiesHint": "留空则由 TripZazu 根据旅行时长选择。",
       "required": "请至少选择一个国家以继续",
       "demoBadge": "可用",
       "select": "选择 {name}",
@@ -788,11 +788,11 @@
       "cityDays": {
         "title": "{days} 天怎么分配？",
         "hint": "{base} 是基地。为其他目的地选择天数；基地附近的一两天会作为一日游，不用换酒店。",
-        "auto": "由 Triplan 决定",
+        "auto": "由 TripZazu 决定",
         "oneDay": "一天（一日游）",
         "days": "{count, plural, other {# 天}}",
         "rest": "{base}：其余天数（{count}）",
-        "tooMany": "超过了行程天数（{days}）。Triplan 会缩短。"
+        "tooMany": "超过了行程天数（{days}）。TripZazu 会缩短。"
       }
     },
     "party": {
@@ -1043,7 +1043,7 @@
         },
         "auto": {
           "title": "不确定",
-          "body": "Triplan 根据旅行时长和目的地推荐。"
+          "body": "TripZazu 根据旅行时长和目的地推荐。"
         }
       },
       "recommendation": "我们的建议：{mode}",
@@ -1066,7 +1066,7 @@
       "infantsCount": "{count, plural, other {# 位婴儿}}",
       "seniorsCount": "{count, plural, other {其中 # 位 65 岁以上}}",
       "days": "从 {date} 起 {count, plural, other {# 天}}",
-      "noCities": "由 Triplan 选择区域",
+      "noCities": "由 TripZazu 选择区域",
       "none": "无",
       "visit": {
         "1": "第一次",
@@ -1251,14 +1251,14 @@
       "offlineReady": "计划和地图已保存在此设备上（{tiles} 个瓦片）",
       "offlineUnsupported": "此浏览器不支持离线保存（或应用正在开发模式下运行）",
       "offlineError": "下载失败：{message}",
-      "installHint": "提示：通过浏览器菜单将 Triplan 安装到主屏幕，即使没有网络也能一键打开计划。"
+      "installHint": "提示：通过浏览器菜单将 TripZazu 安装到主屏幕，即使没有网络也能一键打开计划。"
     }
   },
   "print": {
     "title": "可打印计划",
     "print": "打印",
     "subtitle": "{days} 天 · {places} 个景点 · 步行 {distance}",
-    "generated": "由 Triplan 生成",
+    "generated": "由 TripZazu 生成",
     "tip": "在打印对话框中选择“另存为 PDF”。",
     "back": "返回计划"
   },

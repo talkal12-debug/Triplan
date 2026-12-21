@@ -15,5 +15,5 @@ export function downloadText(filename: string, content: string, mime: string) {
 }
 
 export function safeFilename(s: string): string {
-  return s.replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim().slice(0, 80) || "triplan";
+  return s.replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim().slice(0, 80) || "tripzazu";
 }

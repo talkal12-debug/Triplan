@@ -14,7 +14,7 @@ export type Summary = { text: string; url: string | null; translatedFrom?: strin
 
 const WIKIDATA = "https://www.wikidata.org/w/api.php";
 // Wikimedia throttles generic agents hard (HTTP 429); an agent that names the site and how to reach it is served normally.
-const USER_AGENT = "Triplan/1.0 (https://triplan-rho.vercel.app; trip planner)";
+const USER_AGENT = "TripZazu/1.0 (https://triplan-rho.vercel.app; trip planner)";
 const MAX_CHARS = 280;
 const PAUSE_MS = 120;
 

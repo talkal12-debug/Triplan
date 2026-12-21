@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Triplan palette
+  TripZazu palette
   - warm neutral base (paper / sand)
   - primary: sea teal
   - sunset: warm orange accent (own token; shadcn `accent` stays a hover tint)
