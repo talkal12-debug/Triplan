@@ -94,7 +94,7 @@
   },
   "home": {
     "eyebrow": "スマート旅行プランナー",
-    "heroTitle": "夢から日ごとのプランへ、わずか3分",
+    "heroTitle": "次の旅を、",
     "heroSubtitle": "短いアンケートに答えるだけで、TripZazuがペース・年齢・交通手段・営業時間に合わせて、日ごと・時間ごとの旅程を組み立てます。",
     "cta": "旅行を作成",
     "ctaSecondary": "完成プラン",
@@ -128,9 +128,60 @@
         "body": "ドラッグ、入れ替え、固定。PDFやカレンダーに書き出し、同行者と共有。"
       }
     },
-    "statusTitle": "開発状況",
-    "statusBody": "TripZazuは段階的に開発しています。現在利用できる機能：アンケート、計画エンジン、4つの表示、地図、書き出し、オフライン、12言語、アカウント、共同計画。AIアシスタントにはAnthropicのキーが必要です。",
-    "photosLabel": "デモ目的地の写真"
+    "heroTitleAccent": "3分でプランに。",
+    "trust": {
+      "free": "完全無料",
+      "noSignup": "登録不要",
+      "offline": "オフラインでも使える"
+    },
+    "preview": {
+      "label": "サンプルの1日",
+      "title": "2日目 · 京都",
+      "weather": "22° 晴れ",
+      "walk": "徒歩 6.4 km",
+      "badge": "家族向け",
+      "items": {
+        "1": {
+          "time": "08:30",
+          "name": "金閣寺",
+          "tag": "ホテルから徒歩12分"
+        },
+        "2": {
+          "time": "11:00",
+          "name": "嵐山の竹林",
+          "tag": "朝がいちばん静か"
+        },
+        "3": {
+          "time": "13:30",
+          "name": "錦市場でランチ",
+          "tag": "徒歩8分"
+        },
+        "4": {
+          "time": "16:30",
+          "name": "伏見稲荷大社の鳥居",
+          "tag": "夕暮れが特に美しい"
+        }
+      }
+    },
+    "stats": {
+      "label": "数字で見る TripZazu",
+      "countries": "か国",
+      "places": "都市・公園",
+      "languages": "言語",
+      "minutes": "分で完成するプラン",
+      "minutesValue": "3"
+    },
+    "howEyebrow": "1、2、3のかんたんステップ",
+    "destinations": {
+      "eyebrow": "インスピレーション",
+      "title": "次はどこへ？",
+      "subtitle": "行き先をタップすると、選んだ状態でプランナーが開きます。"
+    },
+    "featuresEyebrow": "TripZazu の違い",
+    "ctaBand": {
+      "title": "さあ、出発しましょう",
+      "body": "10の短い質問、3分で、1日ごとの旅程が完成。登録もクレジットカードも不要です。"
+    }
   },
   "plan": {
     "build": "プランを作成",
@@ -1133,6 +1184,11 @@
       "owner": "オーナー",
       "editor": "編集者",
       "viewer": "閲覧者"
+    },
+    "hero": {
+      "fallbackTitle": "あなたの旅",
+      "days": "{count}日間",
+      "travellers": "{count}人"
     }
   },
   "tools": {

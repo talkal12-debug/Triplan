@@ -94,7 +94,7 @@
   },
   "home": {
     "eyebrow": "Intelligenter Reiseplaner",
-    "heroTitle": "Vom Traum zum Tagesplan, in 3 Minuten",
+    "heroTitle": "Ihre nächste Reise,",
     "heroSubtitle": "Beantworten Sie einen kurzen Fragebogen, und TripZazu baut Ihre Reise Tag für Tag und Stunde für Stunde, passend zu Ihrem Tempo, Alter, Verkehrsmittel und den Öffnungszeiten.",
     "cta": "Meine Reise erstellen",
     "ctaSecondary": "Fertige Pläne",
@@ -128,9 +128,60 @@
         "body": "Ziehen, tauschen, fixieren. Als PDF und Kalender exportieren und mit Ihren Reisepartnern teilen."
       }
     },
-    "statusTitle": "Entwicklungsstand",
-    "statusBody": "TripZazu entsteht in Phasen. Heute funktionieren: Fragebogen, Planungsmodul, vier Ansichten, Karte, Export, Offline, 12 Sprachen, Konten und gemeinsames Planen. Der KI-Assistent braucht einen Anthropic-Schlüssel.",
-    "photosLabel": "Fotos der Demo-Ziele"
+    "heroTitleAccent": "in 3 Minuten geplant.",
+    "trust": {
+      "free": "Völlig kostenlos",
+      "noSignup": "Ohne Anmeldung",
+      "offline": "Funktioniert offline"
+    },
+    "preview": {
+      "label": "Beispieltag",
+      "title": "Tag 2 · Kyoto",
+      "weather": "22°, sonnig",
+      "walk": "6,4 km zu Fuß",
+      "badge": "Familienfreundlich",
+      "items": {
+        "1": {
+          "time": "08:30",
+          "name": "Kinkaku-ji, der Goldene Pavillon",
+          "tag": "12 Min. zu Fuß vom Hotel"
+        },
+        "2": {
+          "time": "11:00",
+          "name": "Bambuswald von Arashiyama",
+          "tag": "Morgens am ruhigsten"
+        },
+        "3": {
+          "time": "13:30",
+          "name": "Mittagessen auf dem Nishiki-Markt",
+          "tag": "8 Min. zu Fuß"
+        },
+        "4": {
+          "time": "16:30",
+          "name": "Die Tore von Fushimi Inari",
+          "tag": "Am schönsten bei Sonnenuntergang"
+        }
+      }
+    },
+    "stats": {
+      "label": "TripZazu in Zahlen",
+      "countries": "Länder",
+      "places": "Städte und Parks",
+      "languages": "Sprachen",
+      "minutes": "Minuten bis zum fertigen Plan",
+      "minutesValue": "3"
+    },
+    "howEyebrow": "So einfach wie 1, 2, 3",
+    "destinations": {
+      "eyebrow": "Inspiration",
+      "title": "Wohin geht's diesmal?",
+      "subtitle": "Ziel antippen, und der Planer öffnet sich mit diesem Ziel."
+    },
+    "featuresEyebrow": "Was uns ausmacht",
+    "ctaBand": {
+      "title": "Bereit für die Reise?",
+      "body": "10 kurze Fragen, 3 Minuten und eine ganze Reise, Tag für Tag. Ohne Anmeldung, ohne Kreditkarte."
+    }
   },
   "plan": {
     "build": "Plan erstellen",
@@ -1133,6 +1184,11 @@
       "owner": "Besitzer",
       "editor": "Bearbeiter",
       "viewer": "Betrachter"
+    },
+    "hero": {
+      "fallbackTitle": "Ihre Reise",
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "travellers": "{count, plural, one {# Reisende/r} other {# Reisende}}"
     }
   },
   "tools": {

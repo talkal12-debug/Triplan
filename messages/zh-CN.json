@@ -94,7 +94,7 @@
   },
   "home": {
     "eyebrow": "智能旅行规划器",
-    "heroTitle": "从梦想到逐日计划，只需 3 分钟",
+    "heroTitle": "你的下一次旅行，",
     "heroSubtitle": "回答一份简短问卷，TripZazu 会按天按小时为您构建旅程，贴合您的节奏、年龄、交通方式和景点开放时间。",
     "cta": "生成我的旅行",
     "ctaSecondary": "现成计划",
@@ -128,9 +128,60 @@
         "body": "拖动、替换、锁定。导出为 PDF 和日历，并与同行者分享。"
       }
     },
-    "statusTitle": "开发状态",
-    "statusBody": "TripZazu 分阶段构建。目前可用：问卷、规划引擎、四种视图、地图、导出、离线、12 种语言、账户和共同规划。AI 助手需要 Anthropic 密钥。",
-    "photosLabel": "演示目的地的照片"
+    "heroTitleAccent": "3 分钟规划好。",
+    "trust": {
+      "free": "完全免费",
+      "noSignup": "无需注册",
+      "offline": "离线也能用"
+    },
+    "preview": {
+      "label": "示例行程",
+      "title": "第 2 天 · 京都",
+      "weather": "22° 晴",
+      "walk": "步行 6.4 公里",
+      "badge": "适合家庭",
+      "items": {
+        "1": {
+          "time": "08:30",
+          "name": "金阁寺",
+          "tag": "距酒店步行 12 分钟"
+        },
+        "2": {
+          "time": "11:00",
+          "name": "岚山竹林",
+          "tag": "清晨最安静"
+        },
+        "3": {
+          "time": "13:30",
+          "name": "锦市场午餐",
+          "tag": "步行 8 分钟"
+        },
+        "4": {
+          "time": "16:30",
+          "name": "伏见稻荷大社的鸟居",
+          "tag": "日落时分最美"
+        }
+      }
+    },
+    "stats": {
+      "label": "TripZazu 数据一览",
+      "countries": "个国家",
+      "places": "座城市和公园",
+      "languages": "种语言",
+      "minutes": "分钟生成完整行程",
+      "minutesValue": "3"
+    },
+    "howEyebrow": "简单三步",
+    "destinations": {
+      "eyebrow": "灵感",
+      "title": "这次去哪儿？",
+      "subtitle": "点一个目的地，规划器会直接带着它打开。"
+    },
+    "featuresEyebrow": "我们的不同之处",
+    "ctaBand": {
+      "title": "准备出发了吗？",
+      "body": "10 个简短问题，3 分钟，一份逐日完整行程。无需注册，无需信用卡。"
+    }
   },
   "plan": {
     "build": "生成计划",
@@ -1133,6 +1184,11 @@
       "owner": "所有者",
       "editor": "编辑者",
       "viewer": "查看者"
+    },
+    "hero": {
+      "fallbackTitle": "你的旅行",
+      "days": "{count} 天",
+      "travellers": "{count} 位旅客"
     }
   },
   "tools": {

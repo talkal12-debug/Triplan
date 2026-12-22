@@ -26,22 +26,15 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/*
-  TripZazu palette
-  - warm neutral base (paper / sand)
-  - primary: sea teal
-  - sunset: warm orange accent (own token; shadcn `accent` stays a hover tint)
-*/
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   /* Rubik has no CJK / Devanagari glyphs: name the common system fonts so zh-CN, ja and hi render cleanly. */
   --font-sans: var(--font-heebo), ui-sans-serif, system-ui, "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Yu Gothic UI", "Meiryo", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* One typeface: headings are the same sans, heavier and tighter. */
-  --font-display: var(--font-sans);
-  --font-heading: var(--font-sans);
+  /* Headlines in Rubik, body in Heebo; both fall back to the system list for other scripts. */
+  --font-display: var(--font-rubik), var(--font-sans);
+  --font-heading: var(--font-rubik), var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -73,6 +66,10 @@
   --color-card: var(--card);
   --color-sunset: var(--sunset);
   --color-sunset-foreground: var(--sunset-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -82,80 +79,112 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+  Rubik (OFL, public/fonts/RUBIK-LICENSE.txt) for headlines: rounder and bolder than Heebo, with real Hebrew.
+  "swap" here: a headline in the fallback face for a moment is better than an invisible one.
+*/
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-hebrew-wght-normal.woff2") format("woff2-variations"), url("/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-latin-wght-normal.woff2") format("woff2-variations"), url("/fonts/rubik-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+  "Golden hour": warm sand paper, deep night-sea ink, and a sunset coral as the one loud colour.
+  --sunset is the amber partner used for small marks and the second stop of the gradient.
+*/
 :root {
   --font-heebo: "Heebo";
-  /* White, ink text, deep blue as the one strong colour, brass for hairlines and small marks. */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.2 0.03 262);
+  --font-rubik: "Rubik";
+  --background: oklch(0.985 0.006 80);
+  --foreground: oklch(0.21 0.035 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.03 262);
+  --card-foreground: oklch(0.21 0.035 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.03 262);
-  --primary: oklch(0.32 0.11 262);
-  --primary-foreground: oklch(0.99 0.005 262);
-  --secondary: oklch(0.96 0.006 262);
-  --secondary-foreground: oklch(0.2 0.03 262);
-  --muted: oklch(0.965 0.005 262);
-  --muted-foreground: oklch(0.47 0.02 262);
-  --accent: oklch(0.95 0.01 262);
-  --accent-foreground: oklch(0.2 0.03 262);
-  --destructive: oklch(0.5 0.18 27);
-  --border: oklch(0.89 0.008 262);
-  --input: oklch(0.89 0.008 262);
-  --ring: oklch(0.32 0.11 262);
-  --sunset: oklch(0.66 0.11 78);
-  --sunset-foreground: oklch(0.2 0.03 78);
-  --chart-1: oklch(0.32 0.11 262);
-  --chart-2: oklch(0.66 0.11 78);
-  --chart-3: oklch(0.55 0.08 250);
-  --chart-4: oklch(0.6 0.1 20);
-  --chart-5: oklch(0.46 0.02 250);
-  --radius: 0.375rem;
-  --sidebar: oklch(0.98 0.004 262);
-  --sidebar-foreground: oklch(0.2 0.03 262);
-  --sidebar-primary: oklch(0.32 0.11 262);
-  --sidebar-primary-foreground: oklch(0.99 0.005 262);
-  --sidebar-accent: oklch(0.95 0.01 262);
-  --sidebar-accent-foreground: oklch(0.2 0.03 262);
-  --sidebar-border: oklch(0.89 0.008 262);
-  --sidebar-ring: oklch(0.32 0.11 262);
+  --popover-foreground: oklch(0.21 0.035 255);
+  --primary: oklch(0.585 0.2 32);
+  --primary-foreground: oklch(0.99 0.005 60);
+  --secondary: oklch(0.955 0.012 75);
+  --secondary-foreground: oklch(0.21 0.035 255);
+  --muted: oklch(0.955 0.01 75);
+  --muted-foreground: oklch(0.47 0.025 255);
+  --accent: oklch(0.95 0.02 50);
+  --accent-foreground: oklch(0.21 0.035 255);
+  --destructive: oklch(0.52 0.2 25);
+  --border: oklch(0.9 0.012 75);
+  --input: oklch(0.88 0.014 75);
+  --ring: oklch(0.585 0.2 32);
+  --sunset: oklch(0.76 0.15 68);
+  --sunset-foreground: oklch(0.22 0.04 60);
+  --ink: oklch(0.19 0.04 258);
+  --ink-foreground: oklch(0.97 0.01 80);
+  --chart-1: oklch(0.585 0.2 32);
+  --chart-2: oklch(0.76 0.15 68);
+  --chart-3: oklch(0.55 0.1 220);
+  --chart-4: oklch(0.6 0.12 160);
+  --chart-5: oklch(0.46 0.03 255);
+  --radius: 0.75rem;
+  --shadow-soft: 0 1px 2px oklch(0.21 0.035 255 / 0.05), 0 8px 24px -8px oklch(0.21 0.035 255 / 0.12);
+  --shadow-lift: 0 2px 4px oklch(0.21 0.035 255 / 0.06), 0 24px 48px -16px oklch(0.21 0.035 255 / 0.28);
+  --sidebar: oklch(0.975 0.008 80);
+  --sidebar-foreground: oklch(0.21 0.035 255);
+  --sidebar-primary: oklch(0.585 0.2 32);
+  --sidebar-primary-foreground: oklch(0.99 0.005 60);
+  --sidebar-accent: oklch(0.95 0.02 50);
+  --sidebar-accent-foreground: oklch(0.21 0.035 255);
+  --sidebar-border: oklch(0.9 0.012 75);
+  --sidebar-ring: oklch(0.585 0.2 32);
 }
 
 .dark {
-  /* Warm charcoal, the same ink-and-brass logic; pine turns to sage so it reads on dark. */
-  --background: oklch(0.17 0.02 262);
-  --foreground: oklch(0.95 0.008 262);
-  --card: oklch(0.21 0.02 262);
-  --card-foreground: oklch(0.95 0.008 262);
-  --popover: oklch(0.21 0.02 262);
-  --popover-foreground: oklch(0.95 0.008 262);
-  --primary: oklch(0.76 0.09 255);
-  --primary-foreground: oklch(0.15 0.03 262);
-  --secondary: oklch(0.26 0.02 262);
-  --secondary-foreground: oklch(0.95 0.008 262);
-  --muted: oklch(0.26 0.02 262);
-  --muted-foreground: oklch(0.72 0.01 262);
-  --accent: oklch(0.29 0.025 262);
-  --accent-foreground: oklch(0.95 0.008 262);
-  --destructive: oklch(0.7 0.16 27);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.76 0.09 255);
-  --sunset: oklch(0.74 0.11 78);
-  --sunset-foreground: oklch(0.18 0.03 78);
-  --chart-1: oklch(0.76 0.09 255);
-  --chart-2: oklch(0.74 0.11 78);
-  --chart-3: oklch(0.7 0.08 250);
-  --chart-4: oklch(0.7 0.1 20);
-  --chart-5: oklch(0.7 0.012 85);
-  --sidebar: oklch(0.21 0.02 262);
-  --sidebar-foreground: oklch(0.95 0.008 262);
-  --sidebar-primary: oklch(0.76 0.09 255);
-  --sidebar-primary-foreground: oklch(0.15 0.03 262);
-  --sidebar-accent: oklch(0.29 0.025 262);
-  --sidebar-accent-foreground: oklch(0.95 0.008 262);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.76 0.09 255);
+  --background: oklch(0.165 0.03 258);
+  --foreground: oklch(0.96 0.01 80);
+  --card: oklch(0.21 0.032 258);
+  --card-foreground: oklch(0.96 0.01 80);
+  --popover: oklch(0.21 0.032 258);
+  --popover-foreground: oklch(0.96 0.01 80);
+  --primary: oklch(0.72 0.17 40);
+  --primary-foreground: oklch(0.17 0.03 40);
+  --secondary: oklch(0.26 0.03 258);
+  --secondary-foreground: oklch(0.96 0.01 80);
+  --muted: oklch(0.25 0.03 258);
+  --muted-foreground: oklch(0.74 0.02 258);
+  --accent: oklch(0.29 0.035 258);
+  --accent-foreground: oklch(0.96 0.01 80);
+  --destructive: oklch(0.7 0.17 25);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.17 40);
+  --sunset: oklch(0.8 0.14 70);
+  --sunset-foreground: oklch(0.2 0.04 60);
+  --ink: oklch(0.13 0.03 258);
+  --ink-foreground: oklch(0.97 0.01 80);
+  --chart-1: oklch(0.72 0.17 40);
+  --chart-2: oklch(0.8 0.14 70);
+  --chart-3: oklch(0.7 0.1 220);
+  --chart-4: oklch(0.72 0.12 160);
+  --chart-5: oklch(0.7 0.02 258);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.3), 0 24px 48px -16px oklch(0 0 0 / 0.7);
+  --sidebar: oklch(0.21 0.032 258);
+  --sidebar-foreground: oklch(0.96 0.01 80);
+  --sidebar-primary: oklch(0.72 0.17 40);
+  --sidebar-primary-foreground: oklch(0.17 0.03 40);
+  --sidebar-accent: oklch(0.29 0.035 258);
+  --sidebar-accent-foreground: oklch(0.96 0.01 80);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.72 0.17 40);
 }
 
 /* Small tracked label with a brass hairline in front: the "eyebrow" of an editorial layout. */
@@ -185,6 +214,78 @@
   font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.03em;
+}
+
+/* The brand gradient: coral into amber, the colour of the last hour of light. */
+@utility bg-golden {
+  background-image: linear-gradient(120deg, oklch(0.6 0.21 28), oklch(0.68 0.2 42) 45%, oklch(0.78 0.16 70));
+}
+@utility text-golden {
+  background-image: linear-gradient(100deg, oklch(0.72 0.19 35), oklch(0.82 0.15 70));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Frosted glass over photos. */
+@utility glass {
+  background: oklch(1 0 0 / 0.12);
+  border: 1px solid oklch(1 0 0 / 0.22);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+@utility glass-dark {
+  background: oklch(0.19 0.04 258 / 0.5);
+  border: 1px solid oklch(1 0 0 / 0.16);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+/*
+  Home hero: six photos crossfade in a 42 s loop, each slowly zooming (Ken Burns). CSS only, so the
+  first photo paints with the HTML. Reduced motion: the first photo stays, still.
+*/
+@keyframes hero-fade {
+  0% { opacity: 0; visibility: visible; }
+  3% { opacity: 1; }
+  16.6% { opacity: 1; visibility: visible; }
+  20% { opacity: 0; visibility: hidden; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.14); }
+}
+/* Hidden slides are also invisible to clicks: their captions are links. */
+.hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  animation: hero-fade 42s linear infinite;
+}
+.hero-slide:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+.hero-slide img {
+  animation: hero-zoom 9s ease-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-slide img {
+    animation: none !important;
+  }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
 }
 
 /* Wizard step transition (replaces Framer Motion): slides in from --wizard-slide, direction-aware. */

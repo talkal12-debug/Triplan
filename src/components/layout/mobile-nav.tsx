@@ -13,7 +13,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label={t("mobileNav")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-foreground/8 bg-background/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_oklch(0.2_0.03_255/0.3)] backdrop-blur-xl md:hidden"
     >
       <ul className="grid grid-cols-3">
         {mobileNavItems.map(({ href, key, icon: Icon }) => {
@@ -25,11 +25,13 @@ export function MobileNav() {
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
+                  "group flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
                   active ? "text-primary" : "text-muted-foreground",
                 )}
               >
-                <Icon className="size-5" aria-hidden />
+                <span className={cn("grid h-7 w-12 place-items-center rounded-full transition-colors", active && "bg-primary/12")}>
+                  <Icon className="size-5" aria-hidden />
+                </span>
                 {t(key)}
               </Link>
             </li>

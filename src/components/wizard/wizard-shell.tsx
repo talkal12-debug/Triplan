@@ -60,6 +60,12 @@ export function WizardShell({ step, ctx }: Props) {
   useEffect(() => {
     void Promise.resolve(useWizardStore.persist.rehydrate()).then(() => {
       const s = useWizardStore.getState();
+      // A destination picked on the home page (/plan?to=GR:athens) joins the draft once.
+      const to = new URLSearchParams(window.location.search).get("to");
+      const [code, slug] = (to ?? "").split(":");
+      if (code && /^[A-Z]{2}$/.test(code) && !s.prefs.destinations.some((d) => d.countryCode === code)) {
+        s.update({ destinations: [...s.prefs.destinations, { countryCode: code, cities: slug ? [slug] : [] }] });
+      }
       if (s.done.length > 0 || s.reached !== "destination") return;
       const cache = readProfileCache();
       const visited = cache.visited.map((v) => v.placeId);

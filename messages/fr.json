@@ -94,7 +94,7 @@
   },
   "home": {
     "eyebrow": "Planificateur de voyage intelligent",
-    "heroTitle": "D'un rêve à un plan jour par jour, en 3 minutes",
+    "heroTitle": "Votre prochain voyage,",
     "heroSubtitle": "Répondez à un court questionnaire et TripZazu construit votre voyage jour par jour et heure par heure, adapté à votre rythme, aux âges, aux transports et aux horaires d'ouverture.",
     "cta": "Créer mon voyage",
     "ctaSecondary": "Plans prêts",
@@ -128,9 +128,60 @@
         "body": "Glissez, remplacez, verrouillez. Exportez en PDF et vers l'agenda, partagez avec vos compagnons de voyage."
       }
     },
-    "statusTitle": "État du développement",
-    "statusBody": "TripZazu est construit par étapes. Déjà en place : questionnaire, moteur de planification, quatre vues, carte, export, hors ligne, 12 langues, comptes et planification à plusieurs. L'assistant IA nécessite une clé Anthropic.",
-    "photosLabel": "Photos des destinations de démonstration"
+    "heroTitleAccent": "planifié en 3 minutes.",
+    "trust": {
+      "free": "Entièrement gratuit",
+      "noSignup": "Sans inscription",
+      "offline": "Fonctionne hors ligne"
+    },
+    "preview": {
+      "label": "Exemple de journée",
+      "title": "Jour 2 · Kyoto",
+      "weather": "22°, ensoleillé",
+      "walk": "6,4 km à pied",
+      "badge": "Idéal en famille",
+      "items": {
+        "1": {
+          "time": "08:30",
+          "name": "Kinkaku-ji, le Pavillon d'or",
+          "tag": "12 min à pied de l'hôtel"
+        },
+        "2": {
+          "time": "11:00",
+          "name": "Bambouseraie d'Arashiyama",
+          "tag": "Plus calme le matin"
+        },
+        "3": {
+          "time": "13:30",
+          "name": "Déjeuner au marché Nishiki",
+          "tag": "8 min à pied"
+        },
+        "4": {
+          "time": "16:30",
+          "name": "Les portiques de Fushimi Inari",
+          "tag": "Magnifique au coucher du soleil"
+        }
+      }
+    },
+    "stats": {
+      "label": "TripZazu en chiffres",
+      "countries": "pays",
+      "places": "villes et parcs",
+      "languages": "langues",
+      "minutes": "minutes pour un plan complet",
+      "minutesValue": "3"
+    },
+    "howEyebrow": "Simple comme 1, 2, 3",
+    "destinations": {
+      "eyebrow": "Inspiration",
+      "title": "On part où cette fois ?",
+      "subtitle": "Touchez une destination : le planificateur s'ouvre avec elle déjà choisie."
+    },
+    "featuresEyebrow": "Ce qui nous distingue",
+    "ctaBand": {
+      "title": "Prêts à partir ?",
+      "body": "10 questions rapides, 3 minutes, et un voyage complet jour par jour. Sans inscription, sans carte bancaire."
+    }
   },
   "plan": {
     "build": "Construire le plan",
@@ -1133,6 +1184,11 @@
       "owner": "propriétaire",
       "editor": "éditeur",
       "viewer": "lecteur"
+    },
+    "hero": {
+      "fallbackTitle": "Votre voyage",
+      "days": "{count, plural, one {# jour} other {# jours}}",
+      "travellers": "{count, plural, one {# voyageur} other {# voyageurs}}"
     }
   },
   "tools": {

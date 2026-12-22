@@ -17,6 +17,7 @@ import { PreferencesSummary } from "@/components/wizard/preferences-summary";
 import type { WizardContext } from "@/components/wizard/step-props";
 import { PlanWorkspace } from "./plan-workspace";
 import { TripTools } from "./trip-tools";
+import { TripHero } from "./trip-hero";
 
 type Props = { id: string; ctx: WizardContext };
 
@@ -180,23 +181,22 @@ export function GuestTripView({ id, ctx }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-bold">{t("title")}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("created", { date: format.dateTime(new Date(trip.createdAt), { dateStyle: "medium" }) })}
-          </p>
-        </div>
-        <Badge variant="secondary">
-          {trip.membership
-            ? t("sharedBy", { name: trip.membership.ownerName ?? "?", role: t(`roles.${trip.membership.role}`) })
-            : status === "authenticated"
-              ? t("synced")
-              : t("savedLocally")}
-        </Badge>
-      </div>
+      <TripHero
+        prefs={trip.preferences}
+        ctx={ctx}
+        badge={
+          <Badge className="border-white/20 bg-ink/60 text-white backdrop-blur">
+            {trip.membership
+              ? t("sharedBy", { name: trip.membership.ownerName ?? "?", role: t(`roles.${trip.membership.role}`) })
+              : status === "authenticated"
+                ? t("synced")
+                : t("savedLocally")}
+          </Badge>
+        }
+      />
+      <p className="sr-only">{t("title")}</p>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-2">
         <Button type="button" onClick={build} disabled={building}>
           <Sparkles aria-hidden />
           {building ? tp("building") : trip.plan ? tp("rebuild") : tp("build")}
@@ -214,6 +214,7 @@ export function GuestTripView({ id, ctx }: Props) {
             {t("newTrip")}
           </Link>
         </Button>
+        <p className="ms-auto text-xs text-muted-foreground">{t("created", { date: format.dateTime(new Date(trip.createdAt), { dateStyle: "medium" }) })}</p>
       </div>
 
       {error && (

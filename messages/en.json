@@ -94,7 +94,7 @@
   },
   "home": {
     "eyebrow": "Smart trip planner",
-    "heroTitle": "From a dream to a day-by-day plan, in 3 minutes",
+    "heroTitle": "Your next trip,",
     "heroSubtitle": "Answer a short questionnaire and TripZazu builds your trip day by day and hour by hour, fitted to your pace, ages, transport and opening hours.",
     "cta": "Build my trip",
     "ctaSecondary": "Ready plans",
@@ -128,9 +128,60 @@
         "body": "Drag, swap, lock. Export to PDF and calendar, and share with your travel partners."
       }
     },
-    "statusTitle": "Development status",
-    "statusBody": "TripZazu is built in phases. Working today: questionnaire, planning engine, four views, map, export, offline, 12 languages, accounts and planning together. The AI assistant needs an Anthropic key.",
-    "photosLabel": "Photos of the demo destinations"
+    "heroTitleAccent": "planned in 3 minutes.",
+    "trust": {
+      "free": "Completely free",
+      "noSignup": "No sign-up",
+      "offline": "Works offline"
+    },
+    "preview": {
+      "label": "Sample day",
+      "title": "Day 2 · Kyoto",
+      "weather": "22° sunny",
+      "walk": "6.4 km of walking",
+      "badge": "Family-friendly",
+      "items": {
+        "1": {
+          "time": "08:30",
+          "name": "Kinkaku-ji, the Golden Pavilion",
+          "tag": "12 min walk from the hotel"
+        },
+        "2": {
+          "time": "11:00",
+          "name": "Arashiyama Bamboo Grove",
+          "tag": "Quietest in the morning"
+        },
+        "3": {
+          "time": "13:30",
+          "name": "Lunch at Nishiki Market",
+          "tag": "8 min walk"
+        },
+        "4": {
+          "time": "16:30",
+          "name": "Fushimi Inari's gates",
+          "tag": "Best at sunset"
+        }
+      }
+    },
+    "stats": {
+      "label": "TripZazu in numbers",
+      "countries": "countries",
+      "places": "cities and parks",
+      "languages": "languages",
+      "minutes": "minutes to a full plan",
+      "minutesValue": "3"
+    },
+    "howEyebrow": "As easy as 1, 2, 3",
+    "destinations": {
+      "eyebrow": "Inspiration",
+      "title": "Where to next?",
+      "subtitle": "Tap a destination and the planner opens with it already filled in."
+    },
+    "featuresEyebrow": "What makes it different",
+    "ctaBand": {
+      "title": "Ready to go?",
+      "body": "10 short questions, 3 minutes, and a whole trip, day by day. No sign-up, no credit card."
+    }
   },
   "plan": {
     "build": "Build the plan",
@@ -1133,6 +1184,11 @@
       "owner": "owner",
       "editor": "editor",
       "viewer": "viewer"
+    },
+    "hero": {
+      "fallbackTitle": "Your trip",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "travellers": "{count, plural, one {# traveller} other {# travellers}}"
     }
   },
   "tools": {

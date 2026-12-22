@@ -94,7 +94,7 @@
   },
   "home": {
     "eyebrow": "Planeador de viagens inteligente",
-    "heroTitle": "De um sonho a um plano dia a dia, em 3 minutos",
+    "heroTitle": "Sua próxima viagem,",
     "heroSubtitle": "Responda a um questionário curto e o TripZazu constrói a sua viagem dia a dia e hora a hora, ajustada ao seu ritmo, idades, transportes e horários de abertura.",
     "cta": "Criar a minha viagem",
     "ctaSecondary": "Planos prontos",
@@ -128,9 +128,60 @@
         "body": "Arraste, troque, bloqueie. Exporte para PDF e calendário e partilhe com os seus companheiros de viagem."
       }
     },
-    "statusTitle": "Estado do desenvolvimento",
-    "statusBody": "O TripZazu é construído por fases. Já funciona: questionário, motor de planeamento, quatro vistas, mapa, exportação, offline, 12 idiomas, contas e planeamento em conjunto. O assistente de IA precisa de uma chave da Anthropic.",
-    "photosLabel": "Fotos dos destinos de demonstração"
+    "heroTitleAccent": "planejada em 3 minutos.",
+    "trust": {
+      "free": "Totalmente grátis",
+      "noSignup": "Sem cadastro",
+      "offline": "Funciona offline"
+    },
+    "preview": {
+      "label": "Dia de exemplo",
+      "title": "Dia 2 · Quioto",
+      "weather": "22°, sol",
+      "walk": "6,4 km a pé",
+      "badge": "Ideal para famílias",
+      "items": {
+        "1": {
+          "time": "08:30",
+          "name": "Kinkaku-ji, o Pavilhão Dourado",
+          "tag": "12 min a pé do hotel"
+        },
+        "2": {
+          "time": "11:00",
+          "name": "Bosque de bambu de Arashiyama",
+          "tag": "Mais tranquilo de manhã"
+        },
+        "3": {
+          "time": "13:30",
+          "name": "Almoço no mercado Nishiki",
+          "tag": "8 min a pé"
+        },
+        "4": {
+          "time": "16:30",
+          "name": "Os portões de Fushimi Inari",
+          "tag": "Lindos ao pôr do sol"
+        }
+      }
+    },
+    "stats": {
+      "label": "TripZazu em números",
+      "countries": "países",
+      "places": "cidades e parques",
+      "languages": "idiomas",
+      "minutes": "minutos para um plano completo",
+      "minutesValue": "3"
+    },
+    "howEyebrow": "Fácil como 1, 2, 3",
+    "destinations": {
+      "eyebrow": "Inspiração",
+      "title": "Para onde desta vez?",
+      "subtitle": "Toque num destino e o planejador abre com ele já escolhido."
+    },
+    "featuresEyebrow": "O que nos diferencia",
+    "ctaBand": {
+      "title": "Prontos para partir?",
+      "body": "10 perguntas rápidas, 3 minutos e uma viagem inteira, dia a dia. Sem cadastro e sem cartão."
+    }
   },
   "plan": {
     "build": "Criar o plano",
@@ -1133,6 +1184,11 @@
       "owner": "proprietário",
       "editor": "editor",
       "viewer": "observador"
+    },
+    "hero": {
+      "fallbackTitle": "Sua viagem",
+      "days": "{count, plural, one {# dia} other {# dias}}",
+      "travellers": "{count, plural, one {# viajante} other {# viajantes}}"
     }
   },
   "tools": {
