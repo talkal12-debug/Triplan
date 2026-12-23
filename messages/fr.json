@@ -1465,7 +1465,7 @@
       },
       "auth": {
         "purpose": "Vous gardent connecté et protègent contre les requêtes falsifiées.",
-        "kind": "Nécessaire, utilisateurs inscrits uniquement"
+        "kind": "Nécessaire"
       },
       "drive": {
         "purpose": "Déposé par Travelpayouts : identifie la visite pour attribuer les réservations effectuées via des liens d'affiliation.",

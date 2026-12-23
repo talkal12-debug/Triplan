@@ -25,6 +25,8 @@ export async function Hero({ slides }: { slides: Showcase[] }) {
           <div key={s.slug} className="hero-slide absolute inset-0" style={{ animationDelay: `${i * HOLD - 1.5}s` }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized */}
             <img
+              // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
+              crossOrigin="anonymous"
               src={wikiThumb(s.image.url, 1920)}
               srcSet={[960, 1280, 1920].map((w) => `${wikiThumb(s.image.url, w)} ${w}w`).join(", ")}
               sizes="100vw"

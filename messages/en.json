@@ -1465,7 +1465,7 @@
       },
       "auth": {
         "purpose": "Keep you signed in and protect against forged requests.",
-        "kind": "Necessary, signed-up users only"
+        "kind": "Necessary"
       },
       "drive": {
         "purpose": "Set by Travelpayouts: identifies the visit to credit bookings made through affiliate links.",

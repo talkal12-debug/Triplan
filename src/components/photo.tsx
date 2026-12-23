@@ -13,6 +13,8 @@ export function Photo({ image, alt, width = 640, className, credit, sizes }: { i
     <figure className={cn("relative overflow-hidden bg-muted", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized; no optimizer needed */}
       <img
+        // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
+        crossOrigin="anonymous"
         src={wikiThumb(image.url, width)}
         srcSet={[Math.round(width / 2), width, width * 2].map((w) => `${wikiThumb(image.url, w)} ${w}w`).join(", ")}
         sizes={sizes ?? `${width}px`}

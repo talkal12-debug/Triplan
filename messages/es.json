@@ -1465,7 +1465,7 @@
       },
       "auth": {
         "purpose": "Mantienen tu sesión iniciada y protegen contra solicitudes falsificadas.",
-        "kind": "Necesaria, solo para usuarios registrados"
+        "kind": "Necesaria"
       },
       "drive": {
         "purpose": "La establece Travelpayouts: identifica la visita para atribuir las reservas hechas a través de enlaces de afiliados.",

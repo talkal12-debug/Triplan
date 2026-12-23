@@ -1465,7 +1465,7 @@
       },
       "auth": {
         "purpose": "Halten dich angemeldet und schützen vor gefälschten Anfragen.",
-        "kind": "Notwendig, nur für registrierte Nutzer"
+        "kind": "Notwendig"
       },
       "drive": {
         "purpose": "Von Travelpayouts gesetzt: erkennt den Besuch, um Buchungen über Affiliate-Links zuzuordnen.",

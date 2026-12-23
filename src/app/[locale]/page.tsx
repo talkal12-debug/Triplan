@@ -118,6 +118,8 @@ export default async function HomePage({ params }: Props) {
                 <Link href={d.href} className="group relative block size-full overflow-hidden rounded-3xl bg-muted shadow-soft outline-none focus-visible:ring-4 focus-visible:ring-ring/50">
                   {/* eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized */}
                   <img
+                    // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
+                    crossOrigin="anonymous"
                     src={wikiThumb(d.image.url, i === 0 ? 1280 : 500)}
                     srcSet={(i === 0 ? [960, 1280, 1920] : [500, 960]).map((w) => `${wikiThumb(d.image.url, w)} ${w}w`).join(", ")}
                     sizes={i === 0 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}

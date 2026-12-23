@@ -66,6 +66,8 @@ export function TripHero({ prefs, ctx, badge }: { prefs: TripPreferences; ctx: W
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized
         <img
+          // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
+          crossOrigin="anonymous"
           src={wikiThumb(image.url, 1280)}
           srcSet={[960, 1280, 1920].map((w) => `${wikiThumb(image!.url, w)} ${w}w`).join(", ")}
           sizes="(max-width: 768px) 100vw, 768px"
