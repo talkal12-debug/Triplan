@@ -113,7 +113,7 @@
   --card-foreground: oklch(0.21 0.035 255);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.035 255);
-  --primary: oklch(0.585 0.2 32);
+  --primary: oklch(0.54 0.185 34);
   --primary-foreground: oklch(0.99 0.005 60);
   --secondary: oklch(0.955 0.012 75);
   --secondary-foreground: oklch(0.21 0.035 255);
@@ -124,7 +124,7 @@
   --destructive: oklch(0.52 0.2 25);
   --border: oklch(0.9 0.012 75);
   --input: oklch(0.88 0.014 75);
-  --ring: oklch(0.585 0.2 32);
+  --ring: oklch(0.54 0.185 34);
   --sunset: oklch(0.76 0.15 68);
   --sunset-foreground: oklch(0.22 0.04 60);
   --ink: oklch(0.19 0.04 258);
@@ -139,7 +139,7 @@
   --shadow-lift: 0 2px 4px oklch(0.21 0.035 255 / 0.06), 0 24px 48px -16px oklch(0.21 0.035 255 / 0.28);
   --sidebar: oklch(0.975 0.008 80);
   --sidebar-foreground: oklch(0.21 0.035 255);
-  --sidebar-primary: oklch(0.585 0.2 32);
+  --sidebar-primary: oklch(0.54 0.185 34);
   --sidebar-primary-foreground: oklch(0.99 0.005 60);
   --sidebar-accent: oklch(0.95 0.02 50);
   --sidebar-accent-foreground: oklch(0.21 0.035 255);
@@ -218,7 +218,8 @@
 
 /* The brand gradient: coral into amber, the colour of the last hour of light. */
 @utility bg-golden {
-  background-image: linear-gradient(120deg, oklch(0.6 0.21 28), oklch(0.68 0.2 42) 45%, oklch(0.78 0.16 70));
+  /* Every stop keeps white text above 4.5:1 (WCAG AA). */
+  background-image: linear-gradient(120deg, oklch(0.54 0.2 30), oklch(0.56 0.18 40) 50%, oklch(0.57 0.16 52));
 }
 @utility text-golden {
   background-image: linear-gradient(100deg, oklch(0.72 0.19 35), oklch(0.82 0.15 70));

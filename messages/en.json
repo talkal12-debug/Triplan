@@ -23,7 +23,9 @@
     "mainNav": "Main navigation",
     "mobileNav": "Bottom navigation",
     "knowBefore": "Know before you go",
-    "myTrips": "My trips"
+    "myTrips": "My trips",
+    "privacy": "Privacy policy",
+    "accessibility": "Accessibility statement"
   },
   "theme": {
     "toggle": "Toggle color theme",
@@ -79,7 +81,18 @@
     "visited": "Already visited",
     "visitedHint": "Attractions you marked \"already visited\" in a plan. They are left out of future trips.",
     "visitedEmpty": "Nothing yet. In a plan, every attraction's menu has \"Already visited\".",
-    "visitedRemove": "Remove {name} from the list"
+    "visitedRemove": "Remove {name} from the list",
+    "data": {
+      "title": "Your data",
+      "intro": "You can delete what is stored on this device and, if you signed up, your account and every trip in it.",
+      "privacyLink": "What is stored and where",
+      "device": "Delete data from this device",
+      "deviceConfirm": "Delete the trips, questionnaire, profile and saved travellers from this device? This cannot be undone.",
+      "account": "Delete my account",
+      "accountConfirm": "Delete your account with all its trips, comments and votes? This cannot be undone.",
+      "working": "Deleting…",
+      "error": "Deleting failed. Please try again in a moment."
+    }
   },
   "journal": {
     "subtitle": "A few words about each day and a rating. Saved with the trip, and synced to your account if you signed in.",
@@ -667,7 +680,7 @@
     "affiliate": "Some of these links are affiliate links. If you book through them, TripZazu may earn a small commission. Your price does not change.",
     "marking": "Every such link is labeled \"Affiliate link\" in the interface and opens in a new tab.",
     "data": "Attraction data that has not been verified is labeled \"unverified\". Check opening hours and prices before you go.",
-    "drive": "Some links to booking sites become affiliate links automatically through Travelpayouts. When you book through them, Travelpayouts may store a cookie in your browser to credit the booking to TripZazu. Your price does not change.",
+    "drive": "Some links to booking sites become affiliate links automatically through Travelpayouts, only if you agreed in the cookie notice. Travelpayouts then stores a cookie in your browser to credit the booking to TripZazu. Your price does not change.",
     "noKeys": "There are currently no active affiliate keys, and the links are plain search links.",
     "partners": "The sites we link to",
     "partnersIntro": "Every link opens on the trip's city, dates and number of travellers. These are the sites and what each one does:",
@@ -1397,5 +1410,109 @@
     "opsReadOnly": "{count} changes proposed (view only, not applied)",
     "error": "The assistant failed: {message}",
     "disclaimer": "The assistant never invents places: it only picks from attractions the engine knows, and every change passes the same checks as a manual edit."
+  },
+  "consent": {
+    "title": "Cookies for affiliate links",
+    "body": "The site works without tracking cookies. If you agree, Travelpayouts stores a cookie and receives page-view data, so TripZazu earns a commission when you book through our links. Your price does not change.",
+    "more": "Privacy policy",
+    "accept": "Accept",
+    "decline": "No, thanks",
+    "settings": "Cookie settings"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: {date}",
+    "intro": "TripZazu is a trip planner. This page explains in plain language what is stored, where, and who else sees it. You can use the site without signing up, and then everything stays on your device. We do not sell data and we show no ads.",
+    "local": {
+      "title": "What stays on your device",
+      "body": "The questionnaire, trips you built without an account, travellers you saved (name and age, if you entered them), your profile, language, theme, units and your cookie choice. All of these live in your browser and are not sent to us. You can delete them at any time on the profile page."
+    },
+    "account": {
+      "title": "If you sign up",
+      "body": "Our server stores your email address, your name and picture from Google (if you signed in with it), the trips you saved, your profile preferences (including travellers' ages), places you marked \"already visited\", and comments and votes on shared trips. This is used only to show you your trips and keep your devices in sync."
+    },
+    "sharing": {
+      "title": "Sharing trips",
+      "body": "When you create a share link, a copy of the trip is stored on our server, including the traveller details from the questionnaire (ages, and names if you entered them). Anyone who has the link can see the trip and, if you chose so, edit it. Invite links for other accounts can be replaced or revoked from the trip. To delete a copy you shared, write to us."
+    },
+    "planning": {
+      "title": "How a trip is built",
+      "body": "To plan, our server asks open data services only for what it needs: city names, coordinates and dates, with nothing that identifies you. The services: OpenStreetMap, OSRM (travel times), Open-Meteo (weather), Nager.Date (holidays), Frankfurter (currency) and Wikipedia/Wikivoyage (descriptions)."
+    },
+    "booking": {
+      "title": "Links to booking sites",
+      "body": "A link to a hotel, flight, car or ticket takes you to another site, whose own privacy policy applies there. The link passes on only the city, the dates and the number of travellers. Some links are affiliate links: TripZazu may earn a commission, and your price does not change.",
+      "link": "Details on the disclosure page"
+    },
+    "services": {
+      "title": "Services that see information about you",
+      "vercel": "Vercel hosts the site. Like any server, it logs IP addresses and access times.",
+      "neon": "Neon is the database that holds accounts and trips of signed-up users.",
+      "resend": "Resend sends the sign-in email, so it receives the email address you entered.",
+      "google": "Google, only if you choose to sign in with a Google account.",
+      "media": "Wikimedia and OpenFreeMap: photos and maps load straight from their servers, so they see your IP address.",
+      "travelpayouts": "Travelpayouts, only if you accepted cookies: it receives page-view data and credits bookings made through affiliate links."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "intro": "Most of what the site stores is needed for it to work, so we do not ask for it. One cookie is optional and loads only if you agree:",
+      "colName": "Name",
+      "colPurpose": "Purpose",
+      "colKind": "Type",
+      "locale": {
+        "purpose": "Remembers the language you chose.",
+        "kind": "Necessary"
+      },
+      "auth": {
+        "purpose": "Keep you signed in and protect against forged requests.",
+        "kind": "Necessary, signed-up users only"
+      },
+      "drive": {
+        "purpose": "Set by Travelpayouts: identifies the visit to credit bookings made through affiliate links.",
+        "kind": "Optional, only with consent"
+      },
+      "change": "You can change your choice at any time with the \"Cookie settings\" link at the bottom of the page."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "You can see, correct and delete your information. Most of it you can do yourself on the <profile>profile page</profile>, including deleting your account.",
+      "contact": "For anything else, write to us:"
+    },
+    "changes": {
+      "title": "Changes to this policy",
+      "body": "If this policy changes, we will update it here along with the date at the top."
+    }
+  },
+  "accessibility": {
+    "title": "Accessibility statement",
+    "updated": "Last updated: {date}",
+    "intro": "We want everyone to be able to plan a trip with TripZazu, including people with disabilities. The site follows Israeli Standard 5568, which is based on WCAG 2.1 level AA.",
+    "done": {
+      "title": "What we did",
+      "keyboard": "The whole site works with a keyboard alone, with a clear focus indicator and a \"Skip to content\" link at the top of every page.",
+      "screenReader": "The site is built for screen readers: ordered headings, a label on every button and field, and descriptions for images.",
+      "contrast": "Colour contrast meets level AA, in dark mode too.",
+      "languages": "The site is available in 12 languages, including right-to-left Hebrew and Arabic.",
+      "zoom": "Text can be enlarged to 200% without losing content, and the layout adapts to any screen size.",
+      "motion": "If your device is set to reduce motion, the site runs without animations.",
+      "reorder": "You can reorder a day's activities with the keyboard, not only by dragging.",
+      "needs": "In the questionnaire you can note needs such as a wheelchair, a stroller, little walking or difficulty with stairs, and the plan takes them into account."
+    },
+    "check": {
+      "title": "How we checked",
+      "body": "We tested the main pages with the automated tool axe-core, in Hebrew and English, on desktop and mobile, in light and dark mode, and fixed what it found. Last check: {date}. Automated testing does not catch everything, and no testing with users with disabilities has been done yet."
+    },
+    "limits": {
+      "title": "What is not fully accessible yet",
+      "map": "The interactive map is not accessible to screen readers. Everything on it also appears in the timeline and the list.",
+      "content": "Place descriptions and photos come from Wikipedia and OpenStreetMap, and not every photo has a detailed description.",
+      "partners": "The booking sites we link to are not under our control, and their accessibility varies."
+    },
+    "contact": {
+      "title": "Found a problem?",
+      "body": "If something on the site is not accessible to you, we want to hear about it and fix it. Write to us and we will try to reply within 14 days.",
+      "name": "Accessibility contact",
+      "email": "Email"
+    }
   }
 }

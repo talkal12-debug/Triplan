@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { PlaneTakeoff } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { navItems } from "./nav-items";
+import { ConsentSettingsButton } from "./consent-banner";
+import { travelpayoutsDriveEnabled } from "@/lib/travelpayouts-drive";
 
 /** Night-sea footer: the brand and its one-line promise, the main links, and the small print. */
 export async function Footer() {
@@ -34,10 +36,18 @@ export async function Footer() {
                   </Link>
                 </li>
               ))}
+              {(["disclosure", "privacy", "accessibility"] as const).map((key) => (
+                <li key={key}>
+                  <Link href={`/${key}`} prefetch={false} className="text-white/75 transition-colors hover:text-white">
+                    {tn(key)}
+                  </Link>
+                </li>
+              ))}
               <li>
-                <Link href="/disclosure" prefetch={false} className="text-white/75 transition-colors hover:text-white">
-                  {tn("disclosure")}
-                </Link>
+                <ConsentSettingsButton
+                  enabled={travelpayoutsDriveEnabled()}
+                  className="text-start text-white/75 transition-colors hover:text-white"
+                />
               </li>
             </ul>
           </nav>

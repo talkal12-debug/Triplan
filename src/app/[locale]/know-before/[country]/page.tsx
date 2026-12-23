@@ -116,16 +116,17 @@ export default async function CountryPage({ params }: Props) {
         </h2>
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {facts.map(({ key, icon: Icon, value }) => (
-            <div key={key} className="flex gap-3 rounded-md border bg-card p-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <div className="min-w-0">
-                <dt className="text-sm text-muted-foreground">{t(key)}</dt>
-                <dd className="font-medium" dir="auto">
-                  {value}
-                </dd>
-              </div>
+            // dl > div may hold only dt/dd, so the icon sits inside the dt, positioned in the gutter.
+            <div key={key} className="relative min-h-[4.5rem] rounded-md border bg-card p-4 ps-[4.25rem]">
+              <dt className="text-sm text-muted-foreground">
+                <span aria-hidden className="absolute start-4 top-4 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <Icon className="size-5" />
+                </span>
+                {t(key)}
+              </dt>
+              <dd className="min-w-0 font-medium" dir="auto">
+                {value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -200,14 +201,14 @@ export default async function CountryPage({ params }: Props) {
 
 function Fact({ icon: Icon, label, children }: { icon: typeof Coins; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-md border bg-card p-4">
-      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-sunset/15 text-sunset">
-        <Icon className="size-5" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <dt className="text-sm text-muted-foreground">{label}</dt>
-        <dd className="font-medium">{children}</dd>
-      </div>
+    <div className="relative min-h-[4.5rem] rounded-md border bg-card p-4 ps-[4.25rem]">
+      <dt className="text-sm text-muted-foreground">
+        <span aria-hidden className="absolute start-4 top-4 grid size-10 place-items-center rounded-lg bg-sunset/15 text-sunset">
+          <Icon className="size-5" />
+        </span>
+        {label}
+      </dt>
+      <dd className="min-w-0 font-medium">{children}</dd>
     </div>
   );
 }

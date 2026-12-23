@@ -23,7 +23,9 @@
     "mainNav": "Navegação principal",
     "mobileNav": "Navegação inferior",
     "knowBefore": "Saber antes de ir",
-    "myTrips": "As minhas viagens"
+    "myTrips": "As minhas viagens",
+    "privacy": "Política de privacidade",
+    "accessibility": "Declaração de acessibilidade"
   },
   "theme": {
     "toggle": "Mudar tema de cor",
@@ -79,7 +81,18 @@
     "visited": "Já visitados",
     "visitedHint": "Atrações que marcou como \"já visitei\" num plano. Ficam de fora das próximas viagens.",
     "visitedEmpty": "Ainda nada. Num plano, o menu de cada atração tem \"Já visitei\".",
-    "visitedRemove": "Remover {name} da lista"
+    "visitedRemove": "Remover {name} da lista",
+    "data": {
+      "title": "Os seus dados",
+      "intro": "Pode eliminar o que está guardado neste dispositivo e, se se registou, a sua conta e todas as viagens que contém.",
+      "privacyLink": "O que é guardado e onde",
+      "device": "Eliminar os dados deste dispositivo",
+      "deviceConfirm": "Eliminar deste dispositivo as viagens, o questionário, o perfil e os viajantes guardados? Esta ação não pode ser anulada.",
+      "account": "Eliminar a minha conta",
+      "accountConfirm": "Eliminar a sua conta com todas as viagens, comentários e votos? Esta ação não pode ser anulada.",
+      "working": "A eliminar…",
+      "error": "Não foi possível eliminar. Tente novamente daqui a pouco."
+    }
   },
   "journal": {
     "subtitle": "Algumas palavras sobre cada dia e uma classificação. Guardado com a viagem e sincronizado com a conta se tiver sessão iniciada.",
@@ -667,7 +680,7 @@
     "affiliate": "Alguns destes links são links de afiliado. Se reservar através deles, o TripZazu pode receber uma pequena comissão. O seu preço não muda.",
     "marking": "Cada link deste tipo está identificado como \"Link de afiliado\" na interface e abre num novo separador.",
     "data": "Os dados de atrações que não foram verificados estão identificados como \"não verificado\". Confirme horários e preços antes de ir.",
-    "drive": "Alguns links para sites de reserva tornam-se automaticamente links de afiliado através da Travelpayouts. Ao reservar por eles, a Travelpayouts pode guardar um cookie no seu navegador para atribuir a reserva ao TripZazu. O seu preço não muda.",
+    "drive": "Alguns links para sites de reservas tornam-se automaticamente links de afiliados através da Travelpayouts, apenas se tiver concordado no aviso de cookies. Nesse caso, a Travelpayouts guarda um cookie no seu navegador para atribuir a reserva ao TripZazu. O seu preço não muda.",
     "noKeys": "Atualmente não há chaves de afiliado ativas e os links são simples links de pesquisa.",
     "partners": "Os sites para onde ligamos",
     "partnersIntro": "Cada link abre na cidade, nas datas e no número de viajantes da viagem. Estes são os sites e o que cada um faz:",
@@ -1397,5 +1410,109 @@
     "opsReadOnly": "{count} alterações propostas (só leitura, não aplicadas)",
     "error": "O assistente falhou: {message}",
     "disclaimer": "O assistente nunca inventa lugares: escolhe apenas entre as atrações que o motor conhece, e cada alteração passa pelas mesmas verificações de uma edição manual."
+  },
+  "consent": {
+    "title": "Cookies para links de afiliados",
+    "body": "O site funciona sem cookies de rastreio. Se concordar, a Travelpayouts guarda um cookie e recebe dados de visualização de páginas, para que o TripZazu receba uma comissão quando reserva através dos nossos links. O seu preço não muda.",
+    "more": "Política de privacidade",
+    "accept": "Aceitar",
+    "decline": "Não, obrigado",
+    "settings": "Definições de cookies"
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "updated": "Última atualização: {date}",
+    "intro": "O TripZazu é um planeador de viagens. Esta página explica em linguagem simples o que é guardado, onde e quem mais o vê. Pode usar o site sem se registar e, nesse caso, tudo fica no seu dispositivo. Não vendemos dados nem mostramos anúncios.",
+    "local": {
+      "title": "O que fica no seu dispositivo",
+      "body": "O questionário, as viagens criadas sem conta, os viajantes que guardou (nome e idade, se os introduziu), o seu perfil, o idioma, o tema, as unidades e a sua escolha sobre cookies. Tudo isto fica no seu navegador e não nos é enviado. Pode eliminá-lo a qualquer momento na página de perfil."
+    },
+    "account": {
+      "title": "Se se registar",
+      "body": "O nosso servidor guarda o seu endereço de e-mail, o seu nome e a sua fotografia do Google (se iniciou sessão com o Google), as viagens que guardou, as suas preferências de perfil (incluindo as idades dos viajantes), os locais que marcou como «Já visitado» e os comentários e votos em viagens partilhadas. Estes dados servem apenas para lhe mostrar as suas viagens e manter os seus dispositivos sincronizados."
+    },
+    "sharing": {
+      "title": "Partilhar viagens",
+      "body": "Quando cria um link de partilha, é guardada no nosso servidor uma cópia da viagem, incluindo os dados dos viajantes do questionário (idades e, se os introduziu, nomes). Qualquer pessoa que tenha o link pode ver a viagem e, se assim o escolheu, editá-la. Os links de convite para outras contas podem ser substituídos ou revogados a partir da viagem. Para eliminar uma cópia que partilhou, escreva-nos."
+    },
+    "planning": {
+      "title": "Como é criada uma viagem",
+      "body": "Para planear, o nosso servidor pede aos serviços de dados abertos apenas o que precisa: nomes de cidades, coordenadas e datas, sem nada que o identifique. Os serviços: OpenStreetMap, OSRM (tempos de viagem), Open-Meteo (meteorologia), Nager.Date (feriados), Frankfurter (moedas) e Wikipedia/Wikivoyage (descrições)."
+    },
+    "booking": {
+      "title": "Links para sites de reservas",
+      "body": "Um link para um hotel, voo, carro ou bilhete leva-o para outro site, onde se aplica a política de privacidade desse site. O link transmite apenas a cidade, as datas e o número de viajantes. Alguns links são links de afiliados: o TripZazu pode receber uma comissão, e o seu preço não muda.",
+      "link": "Detalhes na página de transparência"
+    },
+    "services": {
+      "title": "Serviços que veem informações sobre si",
+      "vercel": "A Vercel aloja o site. Como qualquer servidor, regista endereços IP e horas de acesso.",
+      "neon": "O Neon é a base de dados que guarda as contas e as viagens dos utilizadores registados.",
+      "resend": "O Resend envia o e-mail de início de sessão, por isso recebe o endereço de e-mail que introduziu.",
+      "google": "Google, apenas se optar por iniciar sessão com uma conta Google.",
+      "media": "Wikimedia e OpenFreeMap: as fotografias e os mapas são carregados diretamente dos seus servidores, por isso estes veem o seu endereço IP.",
+      "travelpayouts": "Travelpayouts, apenas se aceitou cookies: recebe dados de visualização de páginas e atribui as reservas feitas através de links de afiliados."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "intro": "A maior parte do que o site guarda é necessária para que funcione, por isso não pedimos autorização. Um cookie é opcional e só é carregado se concordar:",
+      "colName": "Nome",
+      "colPurpose": "Finalidade",
+      "colKind": "Tipo",
+      "locale": {
+        "purpose": "Memoriza o idioma que escolheu.",
+        "kind": "Necessário"
+      },
+      "auth": {
+        "purpose": "Mantêm a sessão iniciada e protegem contra pedidos falsificados.",
+        "kind": "Necessário, apenas para utilizadores registados"
+      },
+      "drive": {
+        "purpose": "Definido pela Travelpayouts: identifica a visita para atribuir as reservas feitas através de links de afiliados.",
+        "kind": "Opcional, apenas com consentimento"
+      },
+      "change": "Pode alterar a sua escolha a qualquer momento através do link «Definições de cookies» no fundo da página."
+    },
+    "rights": {
+      "title": "Os seus direitos",
+      "body": "Pode consultar, corrigir e eliminar as suas informações. A maior parte pode fazê-lo sozinho na <profile>página de perfil</profile>, incluindo eliminar a sua conta.",
+      "contact": "Para qualquer outro assunto, escreva-nos:"
+    },
+    "changes": {
+      "title": "Alterações a esta política",
+      "body": "Se esta política mudar, atualizá-la-emos aqui, juntamente com a data no topo."
+    }
+  },
+  "accessibility": {
+    "title": "Declaração de acessibilidade",
+    "updated": "Última atualização: {date}",
+    "intro": "Queremos que todos possam planear uma viagem com o TripZazu, incluindo pessoas com deficiência. O site segue a norma israelita 5568, baseada nas WCAG 2.1 nível AA.",
+    "done": {
+      "title": "O que fizemos",
+      "keyboard": "Todo o site funciona apenas com o teclado, com um indicador de foco bem visível e um link «Saltar para o conteúdo» no topo de cada página.",
+      "screenReader": "O site está preparado para leitores de ecrã: títulos ordenados, uma etiqueta em cada botão e campo, e descrições das imagens.",
+      "contrast": "O contraste de cores cumpre o nível AA, também no modo escuro.",
+      "languages": "O site está disponível em 12 idiomas, incluindo o hebraico e o árabe, que se escrevem da direita para a esquerda.",
+      "zoom": "O texto pode ser ampliado até 200% sem perda de conteúdo, e o layout adapta-se a qualquer tamanho de ecrã.",
+      "motion": "Se o seu dispositivo estiver configurado para «Reduzir movimento», o site funciona sem animações.",
+      "reorder": "Pode reordenar as atividades de um dia com o teclado, e não apenas arrastando.",
+      "needs": "No questionário pode indicar necessidades como cadeira de rodas, carrinho de bebé, pouca caminhada ou dificuldade com escadas, e o plano tem-nas em conta."
+    },
+    "check": {
+      "title": "Como verificámos",
+      "body": "Testámos as páginas principais com a ferramenta automática axe-core, em hebraico e inglês, no computador e no telemóvel, nos modos claro e escuro, e corrigimos o que foi encontrado. Última verificação: {date}. Os testes automáticos não detetam tudo, e ainda não foram feitos testes com utilizadores com deficiência."
+    },
+    "limits": {
+      "title": "O que ainda não está totalmente acessível",
+      "map": "O mapa interativo não é acessível a leitores de ecrã. Tudo o que nele aparece está também na cronologia e na lista.",
+      "content": "As descrições e as fotografias dos locais vêm da Wikipedia e do OpenStreetMap, e nem todas as fotografias têm uma descrição detalhada.",
+      "partners": "Os sites de reservas para os quais remetemos não estão sob o nosso controlo, e a sua acessibilidade varia."
+    },
+    "contact": {
+      "title": "Encontrou um problema?",
+      "body": "Se alguma coisa no site não lhe for acessível, queremos saber e corrigir. Escreva-nos e tentaremos responder no prazo de 14 dias.",
+      "name": "Contacto para acessibilidade",
+      "email": "E-mail"
+    }
   }
 }

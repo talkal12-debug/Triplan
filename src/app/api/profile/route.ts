@@ -38,3 +38,19 @@ export async function PUT(req: Request) {
   ]);
   return NextResponse.json({ profile: await loadProfile(user.id) });
 }
+
+/**
+ * DELETE /api/profile -> { deleted: true }
+ * Deletes the account and everything tied to it: trips the user owns (with their days, members,
+ * comments and votes), memberships in other people's trips, comments, votes, visited places,
+ * the profile, sign-in accounts and sessions. Trips of other owners stay.
+ */
+export async function DELETE() {
+  const user = await currentUser();
+  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  await prisma.$transaction([
+    prisma.trip.deleteMany({ where: { ownerId: user.id } }),
+    prisma.user.delete({ where: { id: user.id } }),
+  ]);
+  return NextResponse.json({ deleted: true });
+}

@@ -51,9 +51,12 @@ type Props = {
   /** dnd-kit handle props, when the card is sortable */
   dragHandle?: React.HTMLAttributes<HTMLButtonElement> & { ref?: (el: HTMLElement | null) => void };
   compact?: boolean;
+  /** Sortable wrapper ref and transform: set on the <li> itself so the <ol> holds only list items. */
+  itemRef?: (el: HTMLLIElement | null) => void;
+  itemStyle?: React.CSSProperties;
 };
 
-export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onSelect, actions, reasonText, dragHandle, compact }: Props) {
+export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onSelect, actions, reasonText, dragHandle, compact, itemRef, itemStyle }: Props) {
   const t = useTranslations("plan");
   const fmtDate = useCalendarFormat();
   const locale = useLocale() as Locale;
@@ -69,7 +72,7 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
   const tc = useTranslations("common");
 
   return (
-    <li className="relative">
+    <li ref={itemRef} style={itemStyle} className="relative">
       {a.transitFromPrev && Transit && (
         <p className="mb-1 flex items-center gap-1.5 ps-2 text-xs text-muted-foreground">
           <Transit className="size-3.5" aria-hidden />

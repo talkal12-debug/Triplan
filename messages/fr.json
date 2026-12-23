@@ -23,7 +23,9 @@
     "mainNav": "Navigation principale",
     "mobileNav": "Navigation du bas",
     "knowBefore": "À savoir avant de partir",
-    "myTrips": "Mes voyages"
+    "myTrips": "Mes voyages",
+    "privacy": "Politique de confidentialité",
+    "accessibility": "Déclaration d'accessibilité"
   },
   "theme": {
     "toggle": "Changer le thème de couleur",
@@ -79,7 +81,18 @@
     "visited": "Déjà visité",
     "visitedHint": "Les attractions marquées « déjà visité » dans un plan. Elles sont exclues des prochains voyages.",
     "visitedEmpty": "Rien pour l'instant. Dans un plan, le menu de chaque attraction propose « Déjà visité ».",
-    "visitedRemove": "Retirer {name} de la liste"
+    "visitedRemove": "Retirer {name} de la liste",
+    "data": {
+      "title": "Vos données",
+      "intro": "Vous pouvez supprimer ce qui est enregistré sur cet appareil et, si vous vous êtes inscrit, votre compte et tous les voyages qu'il contient.",
+      "privacyLink": "Ce qui est enregistré, et où",
+      "device": "Supprimer les données de cet appareil",
+      "deviceConfirm": "Supprimer de cet appareil les voyages, le questionnaire, le profil et les voyageurs enregistrés ? Cette action est irréversible.",
+      "account": "Supprimer mon compte",
+      "accountConfirm": "Supprimer votre compte avec tous ses voyages, commentaires et votes ? Cette action est irréversible.",
+      "working": "Suppression…",
+      "error": "La suppression a échoué. Veuillez réessayer dans un instant."
+    }
   },
   "journal": {
     "subtitle": "Quelques mots sur chaque journée et une note. Enregistré avec le voyage, et synchronisé avec votre compte si vous êtes connecté.",
@@ -667,7 +680,7 @@
     "affiliate": "Certains de ces liens sont des liens affiliés. Si vous réservez via ces liens, TripZazu peut toucher une petite commission. Votre prix ne change pas.",
     "marking": "Chaque lien de ce type est signalé « Lien affilié » dans l'interface et s'ouvre dans un nouvel onglet.",
     "data": "Les données d'attractions non vérifiées sont signalées « non vérifié ». Vérifiez horaires et prix avant de partir.",
-    "drive": "Certains liens vers des sites de réservation deviennent automatiquement des liens affiliés via Travelpayouts. Si vous réservez par ces liens, Travelpayouts peut enregistrer un cookie dans votre navigateur pour attribuer la réservation à TripZazu. Votre prix ne change pas.",
+    "drive": "Certains liens vers des sites de réservation deviennent automatiquement des liens d'affiliation via Travelpayouts, uniquement si vous l'avez accepté dans l'avis sur les cookies. Travelpayouts enregistre alors un cookie dans votre navigateur pour attribuer la réservation à TripZazu. Votre prix ne change pas.",
     "noKeys": "Il n'y a actuellement aucune clé d'affiliation active ; les liens sont de simples liens de recherche.",
     "partners": "Les sites vers lesquels nous renvoyons",
     "partnersIntro": "Chaque lien s'ouvre sur la ville, les dates et le nombre de voyageurs du voyage. Voici les sites et ce que fait chacun :",
@@ -1397,5 +1410,109 @@
     "opsReadOnly": "{count} modification(s) proposée(s) (lecture seule, non appliquées)",
     "error": "L'assistant a échoué : {message}",
     "disclaimer": "L'assistant n'invente jamais de lieux : il choisit uniquement parmi les attractions que le moteur connaît, et chaque modification passe les mêmes contrôles qu'une édition manuelle."
+  },
+  "consent": {
+    "title": "Cookies pour les liens d'affiliation",
+    "body": "Le site fonctionne sans cookies de suivi. Si vous acceptez, Travelpayouts enregistre un cookie et reçoit des données sur les pages consultées, afin que TripZazu touche une commission lorsque vous réservez via nos liens. Votre prix ne change pas.",
+    "more": "Politique de confidentialité",
+    "accept": "Accepter",
+    "decline": "Non, merci",
+    "settings": "Paramètres des cookies"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : {date}",
+    "intro": "TripZazu est un planificateur de voyages. Cette page explique simplement ce qui est enregistré, où, et qui d'autre y a accès. Vous pouvez utiliser le site sans vous inscrire : tout reste alors sur votre appareil. Nous ne vendons pas de données et n'affichons aucune publicité.",
+    "local": {
+      "title": "Ce qui reste sur votre appareil",
+      "body": "Le questionnaire, les voyages créés sans compte, les voyageurs enregistrés (nom et âge, si vous les avez saisis), votre profil, la langue, le thème, les unités et votre choix concernant les cookies. Tout cela est stocké dans votre navigateur et ne nous est pas envoyé. Vous pouvez le supprimer à tout moment sur la page de profil."
+    },
+    "account": {
+      "title": "Si vous vous inscrivez",
+      "body": "Notre serveur enregistre votre adresse e-mail, votre nom et votre photo Google (si vous vous êtes connecté avec Google), les voyages que vous avez enregistrés, vos préférences de profil (y compris l'âge des voyageurs), les lieux que vous avez marqués « Déjà visité », ainsi que les commentaires et votes sur les voyages partagés. Ces données servent uniquement à afficher vos voyages et à synchroniser vos appareils."
+    },
+    "sharing": {
+      "title": "Partager des voyages",
+      "body": "Lorsque vous créez un lien de partage, une copie du voyage est enregistrée sur notre serveur, y compris les informations sur les voyageurs issues du questionnaire (âges, et noms si vous les avez saisis). Toute personne disposant du lien peut voir le voyage et, si vous l'avez choisi, le modifier. Les liens d'invitation destinés à d'autres comptes peuvent être remplacés ou révoqués depuis le voyage. Pour supprimer une copie que vous avez partagée, écrivez-nous."
+    },
+    "planning": {
+      "title": "Comment un voyage est construit",
+      "body": "Pour planifier, notre serveur ne demande aux services de données ouvertes que ce dont il a besoin : noms de villes, coordonnées et dates, sans rien qui vous identifie. Les services : OpenStreetMap, OSRM (temps de trajet), Open-Meteo (météo), Nager.Date (jours fériés), Frankfurter (devises) et Wikipedia/Wikivoyage (descriptions)."
+    },
+    "booking": {
+      "title": "Liens vers des sites de réservation",
+      "body": "Un lien vers un hôtel, un vol, une voiture ou un billet vous mène vers un autre site, où s'applique sa propre politique de confidentialité. Le lien ne transmet que la ville, les dates et le nombre de voyageurs. Certains liens sont des liens d'affiliation : TripZazu peut toucher une commission, et votre prix ne change pas.",
+      "link": "Détails sur la page de transparence"
+    },
+    "services": {
+      "title": "Services qui voient des informations vous concernant",
+      "vercel": "Vercel héberge le site. Comme tout serveur, il enregistre les adresses IP et les heures d'accès.",
+      "neon": "Neon est la base de données qui contient les comptes et les voyages des utilisateurs inscrits.",
+      "resend": "Resend envoie l'e-mail de connexion et reçoit donc l'adresse e-mail que vous avez saisie.",
+      "google": "Google, uniquement si vous choisissez de vous connecter avec un compte Google.",
+      "media": "Wikimedia et OpenFreeMap : les photos et les cartes sont chargées directement depuis leurs serveurs, qui voient donc votre adresse IP.",
+      "travelpayouts": "Travelpayouts, uniquement si vous avez accepté les cookies : il reçoit des données sur les pages consultées et attribue les réservations effectuées via des liens d'affiliation."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "intro": "L'essentiel de ce que le site enregistre est nécessaire à son fonctionnement, c'est pourquoi nous ne demandons pas votre accord. Un seul cookie est facultatif et ne se charge que si vous l'acceptez :",
+      "colName": "Nom",
+      "colPurpose": "Finalité",
+      "colKind": "Type",
+      "locale": {
+        "purpose": "Mémorise la langue que vous avez choisie.",
+        "kind": "Nécessaire"
+      },
+      "auth": {
+        "purpose": "Vous gardent connecté et protègent contre les requêtes falsifiées.",
+        "kind": "Nécessaire, utilisateurs inscrits uniquement"
+      },
+      "drive": {
+        "purpose": "Déposé par Travelpayouts : identifie la visite pour attribuer les réservations effectuées via des liens d'affiliation.",
+        "kind": "Facultatif, uniquement avec votre consentement"
+      },
+      "change": "Vous pouvez modifier votre choix à tout moment grâce au lien « Paramètres des cookies » en bas de la page."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "body": "Vous pouvez consulter, corriger et supprimer vos informations. Vous pouvez faire l'essentiel vous-même sur la <profile>page de profil</profile>, y compris supprimer votre compte.",
+      "contact": "Pour toute autre demande, écrivez-nous :"
+    },
+    "changes": {
+      "title": "Modifications de cette politique",
+      "body": "Si cette politique change, nous la mettrons à jour ici, ainsi que la date en haut de la page."
+    }
+  },
+  "accessibility": {
+    "title": "Déclaration d'accessibilité",
+    "updated": "Dernière mise à jour : {date}",
+    "intro": "Nous voulons que tout le monde puisse planifier un voyage avec TripZazu, y compris les personnes en situation de handicap. Le site respecte la norme israélienne 5568, fondée sur les WCAG 2.1 niveau AA.",
+    "done": {
+      "title": "Ce que nous avons fait",
+      "keyboard": "L'ensemble du site fonctionne au clavier seul, avec un indicateur de focus bien visible et un lien « Aller au contenu » en haut de chaque page.",
+      "screenReader": "Le site est conçu pour les lecteurs d'écran : titres hiérarchisés, une étiquette pour chaque bouton et chaque champ, et des descriptions pour les images.",
+      "contrast": "Le contraste des couleurs atteint le niveau AA, y compris en mode sombre.",
+      "languages": "Le site est disponible en 12 langues, dont l'hébreu et l'arabe, qui s'écrivent de droite à gauche.",
+      "zoom": "Le texte peut être agrandi jusqu'à 200 % sans perte de contenu, et la mise en page s'adapte à toutes les tailles d'écran.",
+      "motion": "Si votre appareil est réglé sur « Réduire les animations », le site fonctionne sans animations.",
+      "reorder": "Vous pouvez réorganiser les activités d'une journée au clavier, pas seulement par glisser-déposer.",
+      "needs": "Dans le questionnaire, vous pouvez indiquer des besoins comme un fauteuil roulant, une poussette, peu de marche ou des difficultés avec les escaliers, et le programme en tient compte."
+    },
+    "check": {
+      "title": "Comment nous avons vérifié",
+      "body": "Nous avons testé les pages principales avec l'outil automatisé axe-core, en hébreu et en anglais, sur ordinateur et sur mobile, en mode clair et sombre, et corrigé ce qu'il a détecté. Dernière vérification : {date}. Les tests automatisés ne détectent pas tout, et aucun test avec des utilisateurs en situation de handicap n'a encore été réalisé."
+    },
+    "limits": {
+      "title": "Ce qui n'est pas encore entièrement accessible",
+      "map": "La carte interactive n'est pas accessible aux lecteurs d'écran. Tout ce qu'elle contient figure aussi dans la chronologie et dans la liste.",
+      "content": "Les descriptions et les photos des lieux proviennent de Wikipedia et d'OpenStreetMap, et toutes les photos n'ont pas de description détaillée.",
+      "partners": "Les sites de réservation vers lesquels nous renvoyons ne dépendent pas de nous, et leur accessibilité varie."
+    },
+    "contact": {
+      "title": "Vous avez trouvé un problème ?",
+      "body": "Si quelque chose sur le site ne vous est pas accessible, nous voulons le savoir pour le corriger. Écrivez-nous et nous nous efforcerons de répondre sous 14 jours.",
+      "name": "Contact accessibilité",
+      "email": "E-mail"
+    }
   }
 }

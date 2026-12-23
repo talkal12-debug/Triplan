@@ -16,6 +16,7 @@ import { TransportStep } from "@/components/wizard/steps/transport-step";
 import { InterestsStep } from "@/components/wizard/steps/interests-step";
 import { BudgetStep } from "@/components/wizard/steps/budget-step";
 import { HotelStep } from "@/components/wizard/steps/hotel-step";
+import { YourData } from "./your-data";
 import { defaultTripPreferences, type TripPreferences } from "@/lib/planner/types";
 import { readProfileCache, refreshProfileCache, saveProfile, unmarkVisited, type ProfileCache } from "@/lib/profile/client";
 import { profileDefaultsSchema, type ProfileDefaults } from "@/lib/profile/schema";
@@ -144,6 +145,8 @@ export function ProfileForm({ ctx }: Props) {
           </ul>
         )}
       </section>
+
+      <YourData signedIn={signedIn} />
     </div>
   );
 }

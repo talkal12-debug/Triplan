@@ -259,8 +259,6 @@ function SortableActivity(props: {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: props.activity.placeId! });
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.6 : 1 };
   return (
-    <div ref={setNodeRef} style={style}>
-      <ActivityCard {...props} dragHandle={{ ...attributes, ...listeners, ref: setActivatorNodeRef }} />
-    </div>
+    <ActivityCard {...props} itemRef={setNodeRef} itemStyle={style} dragHandle={{ ...attributes, ...listeners, ref: setActivatorNodeRef }} />
   );
 }

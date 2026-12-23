@@ -226,7 +226,8 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
         <Tabs value={view} onValueChange={(v) => setView(v as View)}>
           <TabsList aria-label={t("viewsLabel")}>
             {views.map(({ id, icon: Icon }) => (
-              <TabsTrigger key={id} value={id} className="gap-1.5">
+              // Radix would point aria-controls at a TabsContent we don't render; point it at our own panel.
+              <TabsTrigger key={id} value={id} id={`plan-view-tab-${id}`} aria-controls="plan-view-panel" className="gap-1.5">
                 <Icon className="size-4" aria-hidden />
                 {t(`views.${id}`)}
               </TabsTrigger>
@@ -251,6 +252,7 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
         </p>
       )}
 
+      <div id="plan-view-panel" role="tabpanel" aria-labelledby={`plan-view-tab-${view}`} className="space-y-4">
       {(view === "timeline" || view === "map") && <DayRail plan={plan} dayIndex={dayIndex} onSelect={(i) => { setDayIndex(i); setSelectedId(null); }} />}
 
       {view === "timeline" && <DayTimeline plan={plan} dayIndex={dayIndex} selectedId={selectedId} onSelect={setSelectedId} actions={actions} busy={busy} travelers={trip.preferences.travelers} />}
@@ -274,6 +276,7 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
       )}
       {view === "calendar" && <PlanCalendar plan={plan} dayIndex={dayIndex} onSelect={(i) => { setDayIndex(i); setView("timeline"); }} />}
       {view === "list" && <PlanList plan={plan} selectedId={selectedId} onSelect={setSelectedId} actions={actions} />}
+      </div>
 
       {nowHref && (
         <Button asChild className="fixed bottom-20 end-4 z-30 h-12 rounded-full px-5 shadow-lg md:hidden">

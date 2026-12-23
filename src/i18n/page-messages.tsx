@@ -7,7 +7,7 @@ import { getMessages } from "next-intl/server";
  * <PageMessages>, so a locale's whole 50 KB catalogue is not inlined into every
  * HTML document. Server components are unaffected: getTranslations sees it all.
  */
-export const baseNamespaces = ["common", "nav", "theme", "locale", "units", "auth", "notFound"] as const;
+export const baseNamespaces = ["common", "nav", "theme", "locale", "units", "auth", "notFound", "consent"] as const;
 
 export function pickMessages(all: AbstractIntlMessages, namespaces: readonly string[]): AbstractIntlMessages {
   const out: AbstractIntlMessages = {};
