@@ -667,6 +667,7 @@
     "affiliate": "Some of these links are affiliate links. If you book through them, TripZazu may earn a small commission. Your price does not change.",
     "marking": "Every such link is labeled \"Affiliate link\" in the interface and opens in a new tab.",
     "data": "Attraction data that has not been verified is labeled \"unverified\". Check opening hours and prices before you go.",
+    "drive": "Some links to booking sites become affiliate links automatically through Travelpayouts. When you book through them, Travelpayouts may store a cookie in your browser to credit the booking to TripZazu. Your price does not change.",
     "noKeys": "There are currently no active affiliate keys, and the links are plain search links.",
     "partners": "The sites we link to",
     "partnersIntro": "Every link opens on the trip's city, dates and number of travellers. These are the sites and what each one does:",

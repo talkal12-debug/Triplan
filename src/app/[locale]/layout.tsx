@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { DemoBanner } from "@/components/layout/demo-banner";
+import { TRAVELPAYOUTS_DRIVE_SRC, travelpayoutsDriveEnabled } from "@/lib/travelpayouts-drive";
 import "../globals.css";
 
 // Heebo (Hebrew and Latin) is self-hosted: see the @font-face rules in globals.css. Arabic, Cyrillic,
@@ -73,6 +74,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       dir={dir}
       suppressHydrationWarning
     >
+      {travelpayoutsDriveEnabled() && (
+        <head>
+          <script async src={TRAVELPAYOUTS_DRIVE_SRC} data-cmp-ab="2" />
+        </head>
+      )}
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <NextIntlClientProvider messages={shellMessages}>
           <Providers dir={dir}>

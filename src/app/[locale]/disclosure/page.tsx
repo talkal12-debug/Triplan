@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { travelpayoutsDriveEnabled } from "@/lib/travelpayouts-drive";
 import { affiliateIdsFromEnv, affiliateProviders, type AffiliateProvider } from "@/lib/providers/affiliate";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -52,6 +53,7 @@ export default async function DisclosurePage({ params }: Props) {
   const t = await getTranslations("disclosure");
   const tl = await getTranslations("plan.links");
   const active = activePrograms();
+  const drive = travelpayoutsDriveEnabled();
   const groups = ["hotel", "flight", "car", "ticket", "event"] as const;
 
   return (
@@ -62,7 +64,8 @@ export default async function DisclosurePage({ params }: Props) {
         <p>{t("affiliate")}</p>
         <p>{t("marking")}</p>
         <p>{t("data")}</p>
-        {active.size === 0 && <p className="rounded-md border border-dashed p-4 text-sm">{t("noKeys")}</p>}
+        {drive && <p>{t("drive")}</p>}
+        {active.size === 0 && !drive && <p className="rounded-md border border-dashed p-4 text-sm">{t("noKeys")}</p>}
       </div>
 
       <section className="mt-10" aria-labelledby="partners-title">

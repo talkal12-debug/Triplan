@@ -667,6 +667,7 @@
     "affiliate": "Alguns destes links são links de afiliado. Se reservar através deles, o TripZazu pode receber uma pequena comissão. O seu preço não muda.",
     "marking": "Cada link deste tipo está identificado como \"Link de afiliado\" na interface e abre num novo separador.",
     "data": "Os dados de atrações que não foram verificados estão identificados como \"não verificado\". Confirme horários e preços antes de ir.",
+    "drive": "Alguns links para sites de reserva tornam-se automaticamente links de afiliado através da Travelpayouts. Ao reservar por eles, a Travelpayouts pode guardar um cookie no seu navegador para atribuir a reserva ao TripZazu. O seu preço não muda.",
     "noKeys": "Atualmente não há chaves de afiliado ativas e os links são simples links de pesquisa.",
     "partners": "Os sites para onde ligamos",
     "partnersIntro": "Cada link abre na cidade, nas datas e no número de viajantes da viagem. Estes são os sites e o que cada um faz:",
