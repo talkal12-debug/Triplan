@@ -1489,6 +1489,7 @@
     "intro": "Nous voulons que tout le monde puisse planifier un voyage avec TripZazu, y compris les personnes en situation de handicap. Le site respecte la norme israélienne 5568, fondée sur les WCAG 2.1 niveau AA.",
     "done": {
       "title": "Ce que nous avons fait",
+      "menu": "Le bouton d’accessibilité dans le coin de l’écran permet d’agrandir le texte, d’augmenter le contraste, de souligner les liens et d’arrêter les animations.",
       "keyboard": "L'ensemble du site fonctionne au clavier seul, avec un indicateur de focus bien visible et un lien « Aller au contenu » en haut de chaque page.",
       "screenReader": "Le site est conçu pour les lecteurs d'écran : titres hiérarchisés, une étiquette pour chaque bouton et chaque champ, et des descriptions pour les images.",
       "contrast": "Le contraste des couleurs atteint le niveau AA, y compris en mode sombre.",
@@ -1514,5 +1515,21 @@
       "name": "Contact accessibilité",
       "email": "E-mail"
     }
+  },
+  "a11yMenu": {
+    "open": "Menu d’accessibilité",
+    "title": "Accessibilité",
+    "textSize": "Taille du texte",
+    "sizes": {
+      "0": "Normale",
+      "1": "Grande",
+      "2": "Plus grande"
+    },
+    "contrast": "Contraste élevé",
+    "links": "Souligner les liens",
+    "motion": "Arrêter les animations",
+    "reset": "Réinitialiser",
+    "statement": "Déclaration d'accessibilité",
+    "close": "Fermer"
   }
 }

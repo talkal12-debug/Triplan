@@ -63,7 +63,7 @@ export function ConsentBanner({ driveSrc }: Props) {
     <section
       role="region"
       aria-labelledby="consent-title"
-      className="fixed inset-x-3 bottom-[5.5rem] z-50 mx-auto max-w-xl rounded-2xl border bg-background/95 p-4 shadow-lift backdrop-blur md:bottom-4 print:hidden"
+      className="fixed start-[4.5rem] end-3 bottom-[5.5rem] z-50 mx-auto max-w-xl rounded-2xl md:inset-x-3 border bg-background/95 p-4 shadow-lift backdrop-blur md:bottom-4 print:hidden"
     >
       <div className="flex gap-3">
         <Cookie aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />

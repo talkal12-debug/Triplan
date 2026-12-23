@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const done = [
+  "menu",
   "keyboard",
   "screenReader",
   "contrast",

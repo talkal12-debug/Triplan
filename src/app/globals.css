@@ -352,3 +352,33 @@
     }
   }
 }
+
+/* Accessibility menu (components/layout/accessibility-menu.tsx): classes on <html>, saved per device. */
+html.a11y-text-1 {
+  font-size: 112.5%;
+}
+html.a11y-text-2 {
+  font-size: 125%;
+}
+html.a11y-contrast {
+  --muted-foreground: var(--foreground);
+  --border: color-mix(in oklch, var(--foreground) 55%, transparent);
+  --input: color-mix(in oklch, var(--foreground) 55%, transparent);
+}
+html.a11y-contrast .glass,
+html.a11y-contrast .glass-dark {
+  background: var(--ink);
+  color: var(--ink-foreground);
+  backdrop-filter: none;
+}
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

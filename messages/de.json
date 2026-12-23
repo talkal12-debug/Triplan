@@ -1489,6 +1489,7 @@
     "intro": "Wir möchten, dass alle mit TripZazu eine Reise planen können, auch Menschen mit Behinderungen. Die Website folgt der israelischen Norm 5568, die auf WCAG 2.1 Stufe AA basiert.",
     "done": {
       "title": "Was wir getan haben",
+      "menu": "Mit dem Barrierefreiheit-Button in der Bildschirmecke kannst du Text vergrößern, den Kontrast erhöhen, Links unterstreichen und Animationen stoppen.",
       "keyboard": "Die gesamte Website lässt sich allein mit der Tastatur bedienen, mit einer gut sichtbaren Fokusanzeige und einem Link „Zum Inhalt springen“ oben auf jeder Seite.",
       "screenReader": "Die Website ist für Screenreader ausgelegt: geordnete Überschriften, eine Beschriftung für jede Schaltfläche und jedes Feld sowie Beschreibungen für Bilder.",
       "contrast": "Der Farbkontrast erfüllt Stufe AA, auch im dunklen Modus.",
@@ -1514,5 +1515,21 @@
       "name": "Ansprechperson für Barrierefreiheit",
       "email": "E-Mail"
     }
+  },
+  "a11yMenu": {
+    "open": "Barrierefreiheit-Menü",
+    "title": "Barrierefreiheit",
+    "textSize": "Textgröße",
+    "sizes": {
+      "0": "Normal",
+      "1": "Groß",
+      "2": "Größer"
+    },
+    "contrast": "Hoher Kontrast",
+    "links": "Links unterstreichen",
+    "motion": "Animationen stoppen",
+    "reset": "Zurücksetzen",
+    "statement": "Erklärung zur Barrierefreiheit",
+    "close": "Schließen"
   }
 }

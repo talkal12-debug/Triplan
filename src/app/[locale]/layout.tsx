@@ -11,6 +11,7 @@ import { Footer } from "@/components/layout/footer";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { DemoBanner } from "@/components/layout/demo-banner";
 import { ConsentBanner } from "@/components/layout/consent-banner";
+import { AccessibilityMenu } from "@/components/layout/accessibility-menu";
 import { TRAVELPAYOUTS_DRIVE_SRC, travelpayoutsDriveEnabled } from "@/lib/travelpayouts-drive";
 import "../globals.css";
 
@@ -91,6 +92,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             </main>
             <Footer />
             <MobileNav />
+            <AccessibilityMenu />
             <ConsentBanner driveSrc={travelpayoutsDriveEnabled() ? TRAVELPAYOUTS_DRIVE_SRC : null} />
           </Providers>
         </NextIntlClientProvider>
