@@ -1,5 +1,6 @@
 import { clustersAdjacent, type Cluster } from "./clustering";
 import { haversineKm, tourOrder } from "./geo";
+import { kindCounter } from "./kinds";
 import type { DayBudget } from "./budgets";
 import type { DayKind, DayWeather } from "./itinerary";
 import type { ScoredPlace } from "./scoring";
@@ -23,6 +24,8 @@ export type DayPlan = DaySlot & {
 /** Rough per-place overhead for walking inside a cluster, minutes. */
 const INTRA_CLUSTER_MIN = 12;
 const ADJACENT_KM = 2.5;
+/** Nearby clusters a day may draw from besides its main one. */
+const MAX_NEIGHBOURS = 3;
 
 export function addDays(iso: string, n: number): string {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -152,16 +155,19 @@ export function assignClusters(
     const clusterIds: string[] = [];
     let used = 0;
     let museums = 0;
+    const kinds = kindCounter();
 
     const take = (cluster: Cluster) => {
       const keep: ScoredPlace[] = [];
       for (const m of cluster.members) {
         const cost = m.place.visitMinutes + INTRA_CLUSTER_MIN;
         const isMuseum = m.place.category === "museum" || m.place.category === "gallery";
-        if (used + cost <= capacity && (!isMuseum || museums < budget.maxMuseums)) {
+        const wished = mustIds.has(m.place.id);
+        if (used + cost <= capacity && (!isMuseum || museums < budget.maxMuseums) && (wished || kinds.fits(m.place.category))) {
           candidates.push(m);
           used += cost;
           if (isMuseum) museums += 1;
+          kinds.add(m.place.category);
         } else {
           keep.push(m);
         }
@@ -179,15 +185,14 @@ export function assignClusters(
     if (first) {
       clusterIds.push(first.id);
       take(first);
-      // Room for a neighbour?
-      if (capacity - used >= 75) {
+      // Room for neighbours? (The per-kind limit leaves room that a nearby cluster of other kinds can fill.)
+      for (let n = 0; n < MAX_NEIGHBOURS && capacity - used >= 75; n++) {
         const neighbour = cityClusters.find(
-          (c) => c !== first && c.members.length > 0 && clustersAdjacent(first, c, ADJACENT_KM),
+          (c) => !clusterIds.includes(c.id) && c.members.length > 0 && clustersAdjacent(first, c, ADJACENT_KM),
         );
-        if (neighbour) {
-          clusterIds.push(neighbour.id);
-          take(neighbour);
-        }
+        if (!neighbour) break;
+        clusterIds.push(neighbour.id);
+        take(neighbour);
       }
     }
 

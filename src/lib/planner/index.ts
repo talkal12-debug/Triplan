@@ -38,6 +38,32 @@ export type PlannerResult = {
 const MAX_REPAIRS = 8;
 
 /**
+ * One entry per real place: the map data sometimes holds the same sight twice (a building and its
+ * grounds, both linked to one Wikidata item), which would put it on the plan twice. A wished copy wins.
+ */
+export function dedupePlaces(places: PlannerPlace[], prefs: Pick<PlannerInput["prefs"], "mustVisit">): PlannerPlace[] {
+  const wished = new Set(prefs.mustVisit.map((m) => m.placeId).filter(Boolean));
+  const keep = new Map<string, PlannerPlace>();
+  const out: PlannerPlace[] = [];
+  for (const p of places) {
+    if (!p.wikidata) {
+      out.push(p);
+      continue;
+    }
+    const key = `${p.city}|${p.wikidata}`;
+    const prev = keep.get(key);
+    if (!prev) {
+      keep.set(key, p);
+      out.push(p);
+    } else if (wished.has(p.id) && !wished.has(prev.id)) {
+      out[out.indexOf(prev)] = p;
+      keep.set(key, p);
+    }
+  }
+  return out;
+}
+
+/**
  * TripPreferences + places -> Itinerary. Pure and deterministic.
  * Throws PlannerError only when there is nothing to plan with.
  */
@@ -49,7 +75,8 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
   const placesById = new Map(input.places.map((p) => [p.id, p]));
 
   // 1-3. Filter, score, cluster per city. On a beach holiday the beaches are the leisure blocks, not stops.
-  const sightseeing = prefs.tripStyle === "relax" ? input.places.filter((p) => !isBeach(p)) : input.places;
+  const places = dedupePlaces(input.places, prefs);
+  const sightseeing = prefs.tripStyle === "relax" ? places.filter((p) => !isBeach(p)) : places;
   const { scored, excluded } = filterAndScore(sightseeing, prefs);
   const byCity = new Map<string, ScoredPlace[]>();
   for (const s of scored) byCity.set(s.place.city, [...(byCity.get(s.place.city) ?? []), s]);
@@ -89,7 +116,7 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
       for (const c of mustPending) cityPool.splice(cityPool.indexOf(c), 1);
       current = { ...current, candidates: [...mustPending, ...current.candidates] };
     }
-    const beaches = prefs.tripStyle === "relax" ? beachesNear(input.places, base) : undefined;
+    const beaches = prefs.tripStyle === "relax" ? beachesNear(places, base) : undefined;
     const dayBudget = budgetFor(plan.citySlug);
     let result = scheduleDay(current, { prefs, budget: dayBudget, base, pool: cityPool, beaches, park });
     let attempts = 0;

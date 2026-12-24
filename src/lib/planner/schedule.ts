@@ -4,6 +4,7 @@ import { estimateTravel, haversineKm, tourOrder, walkedKm, type LatLng } from ".
 import type { Activity, DayStats, ItineraryDay, PlannerPlace, Reason, Transit, Warning } from "./itinerary";
 import { closesAt, earliestOpenStart, opensAt, opensOnDate } from "./opening";
 import { addDays, type DayPlan } from "./assign";
+import { kindCounter } from "./kinds";
 import type { ScoredPlace } from "./scoring";
 import type { TripPreferences } from "./types";
 
@@ -333,6 +334,10 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
   const gentle = prefs.party.infants > 0 || prefs.party.stroller || prefs.party.seniors > 0 || prefs.accessibility.length > 0 || prefs.travelers.some((t) => t.needs.includes("lowWalking"));
   const relaxWalk = gentle ? 1 : RELAX_WALK;
 
+  // At most a few places of one kind a day (two squares, one beach...), so the kinds mix across days.
+  const kinds = kindCounter();
+  const wishedIds = new Set(prefs.mustVisit.map((m) => m.placeId).filter(Boolean));
+
   const placeVisit = (cand: ScoredPlace, allowDefer: boolean): boolean => {
     const place = cand.place;
     // Lunch is due and the traveller named a restaurant: eat there first, then continue.
@@ -349,6 +354,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
       if (walkAfter > budget.walkKmMax * (relax ? relaxWalk : 1)) return false;
       if (activeMinutes + transit.minutes + place.visitMinutes > capacity * (relax ? RELAX_CAPACITY : 1)) return false;
       if (isMuseum(place) && museums >= budget.maxMuseums + (relax ? 1 : 0)) return false;
+      if (!ctx.fixedOrder && !wishedIds.has(place.id) && !kinds.fits(place.category)) return false;
     }
 
     // Lunch before this visit if the window has opened.
@@ -424,6 +430,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
     transitMinutes += transit.minutes;
     sinceRest += transit.minutes + place.visitMinutes;
     if (isMuseum(place)) museums += 1;
+    kinds.add(place.category);
     return true;
   };
 
