@@ -25,7 +25,8 @@
     "knowBefore": "Gut zu wissen",
     "myTrips": "Meine Reisen",
     "privacy": "Datenschutzerklärung",
-    "accessibility": "Erklärung zur Barrierefreiheit"
+    "accessibility": "Erklärung zur Barrierefreiheit",
+    "cta": "Reise planen"
   },
   "theme": {
     "toggle": "Farbschema wechseln",
@@ -305,8 +306,8 @@
     "tripStats": "Insgesamt {distance} zu Fuß, {places} Sehenswürdigkeiten, {verified} % mit geprüften Öffnungszeiten",
     "dataQuality": {
       "verified": "Geprüft",
-      "partial": "Teilweise",
-      "unverified": "Ungeprüft"
+      "partial": "Die Angaben zu diesem Ort sind unvollständig",
+      "unverified": "Die Angaben zu diesem Ort sind nicht geprüft"
     },
     "stays": "Unterkünfte",
     "stayLabel": "{city}: Tage {from}–{to}",
@@ -632,11 +633,16 @@
       "there": "Schnellster Weg hin",
       "back": "Zurück zum Hotel",
       "byCar": "Mit dem Auto"
-    }
+    },
+    "buildingHint": "Wir erstellen Ihre Route Tag für Tag. Das dauert ein paar Sekunden.",
+    "tripSummary": "{places} Sehenswürdigkeiten · insgesamt {distance} zu Fuß",
+    "bookJump": "Unterkunft & Flüge",
+    "bookTitle": "Reise buchen",
+    "details": "Details und Datenquellen"
   },
   "gallery": {
     "title": "Fertige Pläne",
-    "intro": "Pläne, die das TripZazu-Modul für die Demoziele gebaut hat. In die eigenen Reisen kopieren, Daten und Vorgaben ändern, neu erstellen.",
+    "intro": "Komplette Pläne Tag für Tag. In Ihre Reisen kopieren, Daten und Vorlieben ändern und mit einem Klick neu erstellen.",
     "empty": "Noch keine Pläne in der Galerie.",
     "clone": "In meine Reisen kopieren",
     "cloning": "Wird kopiert...",
@@ -814,7 +820,7 @@
       "search": "Land suchen",
       "searchPlaceholder": "Land auf Englisch, Hebräisch oder in der Landessprache suchen",
       "noResults": "Kein Land gefunden",
-      "showingTop": "Die ersten {count} Länder werden angezeigt. Tippen Sie, um zu suchen.",
+      "showingTop": "Beliebte Reiseziele. Nicht dabei? Tippen Sie den Ländernamen.",
       "selected": "Ihre Ziele",
       "remove": "{name} entfernen",
       "maxReached": "Sie können bis zu 3 Länder wählen",
@@ -1174,6 +1180,10 @@
       "destinations": "Reiseziele",
       "addDestination": "{name} als Reiseziel hinzufügen",
       "destinationAdded": "{name} wurde für einen Tag (Tagesausflug) hinzugefügt. Die Tage lassen sich im Schritt „Daten“ ändern."
+    },
+    "quick": {
+      "hint": "Die übrigen Fragen sind optional.",
+      "cta": "Reise jetzt erstellen"
     }
   },
   "trip": {
@@ -1203,7 +1213,8 @@
       "fallbackTitle": "Ihre Reise",
       "days": "{count, plural, one {# Tag} other {# Tage}}",
       "travellers": "{count, plural, one {# Reisende/r} other {# Reisende}}"
-    }
+    },
+    "noTripsBody": "Ein paar kurze Fragen und Sie erhalten eine komplette Route Tag für Tag. Oder starten Sie mit einem fertigen Plan."
   },
   "tools": {
     "title": "Reisewerkzeuge",
@@ -1489,7 +1500,7 @@
     "intro": "Wir möchten, dass alle mit TripZazu eine Reise planen können, auch Menschen mit Behinderungen. Die Website folgt der israelischen Norm 5568, die auf WCAG 2.1 Stufe AA basiert.",
     "done": {
       "title": "Was wir getan haben",
-      "menu": "Mit dem Barrierefreiheit-Button in der Bildschirmecke kannst du Text vergrößern, den Kontrast erhöhen, Links unterstreichen und Animationen stoppen.",
+      "menu": "Mit dem Barrierefreiheit-Button oben auf jeder Seite kannst du Text vergrößern, den Kontrast erhöhen, Links unterstreichen und Animationen stoppen.",
       "keyboard": "Die gesamte Website lässt sich allein mit der Tastatur bedienen, mit einer gut sichtbaren Fokusanzeige und einem Link „Zum Inhalt springen“ oben auf jeder Seite.",
       "screenReader": "Die Website ist für Screenreader ausgelegt: geordnete Überschriften, eine Beschriftung für jede Schaltfläche und jedes Feld sowie Beschreibungen für Bilder.",
       "contrast": "Der Farbkontrast erfüllt Stufe AA, auch im dunklen Modus.",

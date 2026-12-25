@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useCalendarFormat } from "@/lib/i18n/use-calendar-format";
-import { Plus, Trash2 } from "lucide-react";
+import { MapPlus, Plus, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { CountryFlag } from "@/components/country-flag";
@@ -16,6 +16,8 @@ type Props = { countries: CountryLite[] };
 export function GuestTripList({ countries }: Props) {
   const t = useTranslations("trip");
   const td = useTranslations("wizard.dates");
+  const tw = useTranslations("wizard.summary");
+  const tn = useTranslations("nav");
   const fmtDate = useCalendarFormat();
   const [trips, setTrips] = useState<GuestTrip[] | undefined>(undefined);
   const byCode = new Map(countries.map((c) => [c.code, c]));
@@ -38,12 +40,15 @@ export function GuestTripList({ countries }: Props) {
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">{t("myTrips")}</h1>
-        <Button asChild>
-          <Link href="/plan/destination">
-            <Plus aria-hidden />
-            {t("newTrip")}
-          </Link>
-        </Button>
+        {/* With no trips yet, the empty state below carries the call to action. */}
+        {trips && trips.length > 0 && (
+          <Button asChild>
+            <Link href="/plan/destination">
+              <Plus aria-hidden />
+              {t("newTrip")}
+            </Link>
+          </Button>
+        )}
       </div>
 
       {trips === undefined ? (
@@ -52,7 +57,24 @@ export function GuestTripList({ countries }: Props) {
           <Skeleton className="h-20 w-full rounded-md" />
         </div>
       ) : trips.length === 0 ? (
-        <p className="mt-10 text-center text-muted-foreground">{t("noTrips")}</p>
+        <div className="mt-8 flex flex-col items-center rounded-2xl border border-dashed bg-sunset/5 px-6 py-12 text-center">
+          <span className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+            <MapPlus className="size-7" aria-hidden />
+          </span>
+          <p className="mt-4 text-xl font-bold">{t("noTrips")}</p>
+          <p className="mt-2 max-w-sm text-muted-foreground">{t("noTripsBody")}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <Button asChild size="lg">
+              <Link href="/plan">
+                <Plus aria-hidden />
+                {tw("build")}
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/gallery">{tn("gallery")}</Link>
+            </Button>
+          </div>
+        </div>
       ) : (
         <ul className="mt-6 space-y-3">
           {trips.map((trip) => {

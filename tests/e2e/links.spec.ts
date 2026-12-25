@@ -31,7 +31,6 @@ async function buildRomeTripWithCar(page: Page) {
   await expect(page).toHaveURL(/\/plan\/summary$/);
   await page.getByRole("button", { name: "בנה לי טיול" }).click();
   await expect(page).toHaveURL(/\/he\/trip\/g_/, { timeout: 90_000 });
-  await page.getByRole("button", { name: "בנה תוכנית" }).click();
   await expect(page.getByRole("tab", { name: "ציר זמן" })).toBeVisible({ timeout: 150_000 });
 }
 
@@ -55,7 +54,7 @@ test("booking links deep-link to the city, car rental shows for drivers, Google 
   expect(carUrl).toContain("location=Rome");
 
   // Every partner has an explanation, with a link to the disclosure page.
-  await page.getByText("מה האתרים האלה?").first().click();
+  await page.locator("#book").getByText("מה האתרים האלה?").first().click();
   await expect(page.getByText(/אתר ההזמנות הגדול בעולם/)).toBeVisible();
   await expect(page.getByRole("link", { name: "עוד על הקישורים ועל תוכניות השותפים" })).toBeVisible();
 

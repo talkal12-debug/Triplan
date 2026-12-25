@@ -19,14 +19,15 @@ test("non-demo country needs a city from the OSM search", async ({ page }) => {
   await page.getByPlaceholder(/חפש מדינה/).fill("צרפת");
   await page.getByRole("checkbox", { name: /^צרפת / }).click();
 
-  // Selected, but no city yet: blocked with an explanation.
-  await expect(next).toBeDisabled();
+  // Selected, but no city yet: "continue" stays on the step and explains why.
+  await next.click();
+  await expect(page).toHaveURL(/\/plan\/destination$/);
   await expect(page.getByText("בחרו לפחות עיר אחת במדינה הזאת")).toBeVisible();
 
   await page.getByPlaceholder(/הקלידו שם עיר/).fill("Par");
   await page.getByRole("button", { name: /פריז/ }).click();
   await expect(page.getByRole("checkbox", { name: /הסר את פריז/ })).toBeVisible();
-  await expect(next).toBeEnabled();
+  await expect(page.getByText("בחרו לפחות עיר אחת במדינה הזאת")).toHaveCount(0);
 
   // The pick survives a reload (draft in localStorage) and shows in the summary.
   await page.reload();

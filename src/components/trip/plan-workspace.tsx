@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AlertTriangle, CalendarDays, List, Map as MapIcon, Navigation, Undo2, Rows3 } from "lucide-react";
+import { AlertTriangle, BedDouble, CalendarDays, List, Map as MapIcon, Navigation, Undo2, Rows3 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -136,80 +136,23 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
 
   return (
     <div className="space-y-4">
-      {plan.extras?.seasonal && plan.extras.seasonal.length > 0 && <SeasonalHighlights items={plan.extras.seasonal} />}
-      <EventsHighlights plan={plan} />
-      {!readOnly && (
-        <SleepZones
-          plan={plan}
-          cityName={city}
-          onShowMap={(stayId) => {
-            const first = plan.itinerary.days.find((d) => d.stayId === stayId);
-            if (first) setDayIndex(first.index);
-            setZonesOnMap(true);
-            setView("map");
-          }}
-        />
-      )}
+      {/* The plan comes first: a one-card summary, then the days. Booking and the fine print follow it. */}
       <div className="rounded-md border bg-card p-4 text-sm">
-        <p className="font-medium">
-          {t("tripStats", { distance: distance(plan.itinerary.stats.totalWalkKm), places: plan.itinerary.stats.places, verified: Math.round(plan.itinerary.stats.verifiedShare * 100) })}
-        </p>
-        <p className="mt-1 text-muted-foreground">{t("generatedNote")}</p>
-        <div className="mt-2 space-y-2">
-          <Badge variant="secondary">{t(`baseMode.${plan.itinerary.baseMode}`)}</Badge>
-          {plan.itinerary.stays.map((s) => {
-            const hotel = plan.extras?.links.hotels.find((h) => h.stayId === s.id);
-            return (
-              <div key={s.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-muted-foreground">{t("stayLabel", { city: city(s.citySlug), from: s.fromDay + 1, to: s.toDay + 1 })}</span>
-                {hotel && <AffiliateLinks links={hotel.links} size="xs" />}
-              </div>
-            );
-          })}
-          {plan.extras && plan.extras.links.flights.length > 0 && <AffiliateLinks links={plan.extras.links.flights} label={t("links.flights")} size="xs" />}
-          {plan.extras && (plan.extras.links.cars?.length ?? 0) > 0 && <AffiliateLinks links={plan.extras.links.cars ?? []} label={t("links.car")} size="xs" />}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-medium">{t("tripSummary", { distance: distance(plan.itinerary.stats.totalWalkKm), places: plan.itinerary.stats.places })}</p>
           {plan.extras && (
-            <AffiliateAbout links={[...plan.extras.links.hotels.flatMap((h) => h.links), ...plan.extras.links.flights, ...(plan.extras.links.cars ?? [])]} className="mt-1" />
-          )}
-          {plan.extras?.rates && (() => {
-            const quote = Object.keys(plan.extras.rates.rates)[0];
-            const value = quote ? plan.extras.rates.rates[quote] : undefined;
-            return quote && value ? (
-              <p className="text-xs text-muted-foreground">
-                {t("rates", { base: plan.extras.rates.base, value: value.toFixed(2), quote })} {plan.extras.rates.source === "demo" && t("ratesDemo")}
-              </p>
-            ) : null;
-          })()}
-          {plan.extras?.seniors && plan.extras.seniors.countries.length > 0 && (
-            <div className="rounded-md bg-muted/60 p-3 text-xs" data-testid="seniors">
-              <p className="font-medium text-foreground">{t("seniors.title")}</p>
-              {plan.extras.seniors.countries.map((c) => (
-                <p key={c.countryCode} className="mt-1 text-muted-foreground">
-                  {seniorText(c.note, locale)}{" "}
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
-                    {t("seniors.source")}
-                  </a>
-                </p>
-              ))}
-              <p className="mt-1 text-muted-foreground">{t("seniors.verify")}</p>
-            </div>
-          )}
-          {plan.extras && plan.extras.holidays.length > 0 && (
-            <p className="text-xs text-muted-foreground">
-              <span className="font-medium">{t("holidaysTitle")}: </span>
-              {plan.extras.holidays.map((h) => `${h.date.slice(8, 10)}/${h.date.slice(5, 7)} ${h.localName}`).join(" · ")}
-            </p>
-          )}
-          {plan.extras && (
-            <p className="text-xs text-muted-foreground">
-              {t("sources", {
-                routing: plan.extras.providers.routing === "osrm" ? t("routingReal") : t("routingEstimate"),
-                weather: plan.extras.weatherSource ?? "—",
-                holidays: plan.extras.providers.holidays ?? "—",
-              })}
-            </p>
+            <a href="#book" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary outline-none hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50">
+              <BedDouble className="size-3.5" aria-hidden />
+              {t("bookJump")}
+            </a>
           )}
         </div>
+        {plan.extras && plan.extras.holidays.length > 0 && (
+          <p className="mt-2 text-xs text-muted-foreground">
+            <span className="font-medium">{t("holidaysTitle")}: </span>
+            {plan.extras.holidays.map((h) => `${h.date.slice(8, 10)}/${h.date.slice(5, 7)} ${h.localName}`).join(" · ")}
+          </p>
+        )}
         {tripWarnings.length > 0 && (
           <ul className="mt-3 space-y-1">
             {tripWarnings.map((w, i) => (
@@ -277,6 +220,84 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
       {view === "calendar" && <PlanCalendar plan={plan} dayIndex={dayIndex} onSelect={(i) => { setDayIndex(i); setView("timeline"); }} />}
       {view === "list" && <PlanList plan={plan} selectedId={selectedId} onSelect={setSelectedId} actions={actions} />}
       </div>
+
+      {plan.extras?.seasonal && plan.extras.seasonal.length > 0 && <SeasonalHighlights items={plan.extras.seasonal} />}
+      <EventsHighlights plan={plan} />
+
+      <section id="book" aria-labelledby="book-title" className="scroll-mt-24 space-y-3 rounded-md border bg-card p-4 text-sm">
+        <h2 id="book-title" className="text-lg font-bold">
+          {t("bookTitle")}
+        </h2>
+        <div className="space-y-2">
+          {plan.itinerary.stays.map((s) => {
+            const hotel = plan.extras?.links.hotels.find((h) => h.stayId === s.id);
+            return (
+              <div key={s.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-muted-foreground">{t("stayLabel", { city: city(s.citySlug), from: s.fromDay + 1, to: s.toDay + 1 })}</span>
+                {hotel && <AffiliateLinks links={hotel.links} size="xs" />}
+              </div>
+            );
+          })}
+          {plan.extras && plan.extras.links.flights.length > 0 && <AffiliateLinks links={plan.extras.links.flights} label={t("links.flights")} size="xs" />}
+          {plan.extras && (plan.extras.links.cars?.length ?? 0) > 0 && <AffiliateLinks links={plan.extras.links.cars ?? []} label={t("links.car")} size="xs" />}
+          {plan.extras && (
+            <AffiliateAbout links={[...plan.extras.links.hotels.flatMap((h) => h.links), ...plan.extras.links.flights, ...(plan.extras.links.cars ?? [])]} className="mt-1" />
+          )}
+        </div>
+      {!readOnly && (
+        <SleepZones
+          plan={plan}
+          cityName={city}
+          onShowMap={(stayId) => {
+            const first = plan.itinerary.days.find((d) => d.stayId === stayId);
+            if (first) setDayIndex(first.index);
+            setZonesOnMap(true);
+            setView("map");
+          }}
+        />
+      )}
+          {plan.extras?.seniors && plan.extras.seniors.countries.length > 0 && (
+            <div className="rounded-md bg-muted/60 p-3 text-xs" data-testid="seniors">
+              <p className="font-medium text-foreground">{t("seniors.title")}</p>
+              {plan.extras.seniors.countries.map((c) => (
+                <p key={c.countryCode} className="mt-1 text-muted-foreground">
+                  {seniorText(c.note, locale)}{" "}
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+                    {t("seniors.source")}
+                  </a>
+                </p>
+              ))}
+              <p className="mt-1 text-muted-foreground">{t("seniors.verify")}</p>
+            </div>
+          )}
+      </section>
+
+      <details className="rounded-md border bg-card p-4 text-sm">
+        <summary className="cursor-pointer font-medium text-muted-foreground">{t("details")}</summary>
+        <div className="mt-2 space-y-2">
+          <p className="text-muted-foreground">{t("tripStats", { distance: distance(plan.itinerary.stats.totalWalkKm), places: plan.itinerary.stats.places, verified: Math.round(plan.itinerary.stats.verifiedShare * 100) })}</p>
+          <p className="text-muted-foreground">{t("generatedNote")}</p>
+          <Badge variant="secondary">{t(`baseMode.${plan.itinerary.baseMode}`)}</Badge>
+          {plan.extras?.rates && (() => {
+            const quote = Object.keys(plan.extras.rates.rates)[0];
+            const value = quote ? plan.extras.rates.rates[quote] : undefined;
+            return quote && value ? (
+              <p className="text-xs text-muted-foreground">
+                {t("rates", { base: plan.extras.rates.base, value: value.toFixed(2), quote })} {plan.extras.rates.source === "demo" && t("ratesDemo")}
+              </p>
+            ) : null;
+          })()}
+          {plan.extras && (
+            <p className="text-xs text-muted-foreground">
+              {t("sources", {
+                routing: plan.extras.providers.routing === "osrm" ? t("routingReal") : t("routingEstimate"),
+                weather: plan.extras.weatherSource ?? "—",
+                holidays: plan.extras.providers.holidays ?? "—",
+              })}
+            </p>
+          )}
+        </div>
+      </details>
 
       {nowHref && (
         <Button asChild className="fixed bottom-20 end-4 z-30 h-12 rounded-full px-5 shadow-lg md:hidden">

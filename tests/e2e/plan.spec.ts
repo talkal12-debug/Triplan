@@ -17,7 +17,6 @@ async function buildRomeTrip(page: Page) {
   await expect(page).toHaveURL(/\/plan\/summary$/);
   await page.getByRole("button", { name: "בנה לי טיול" }).click();
   await expect(page).toHaveURL(/\/he\/trip\/g_/, { timeout: 90_000 });
-  await page.getByRole("button", { name: "בנה תוכנית" }).click();
   await expect(page.getByRole("tab", { name: "ציר זמן" })).toBeVisible({ timeout: 150_000 });
 }
 

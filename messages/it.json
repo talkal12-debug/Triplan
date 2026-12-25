@@ -25,7 +25,8 @@
     "knowBefore": "Da sapere prima di partire",
     "myTrips": "I miei viaggi",
     "privacy": "Informativa sulla privacy",
-    "accessibility": "Dichiarazione di accessibilità"
+    "accessibility": "Dichiarazione di accessibilità",
+    "cta": "Pianifica il viaggio"
   },
   "theme": {
     "toggle": "Cambia tema colore",
@@ -305,8 +306,8 @@
     "tripStats": "Totale {distance} a piedi, {places} attrazioni, {verified}% con orari verificati",
     "dataQuality": {
       "verified": "Verificato",
-      "partial": "Parziale",
-      "unverified": "Non verificato"
+      "partial": "Le informazioni su questo luogo sono parziali",
+      "unverified": "Le informazioni su questo luogo non sono verificate"
     },
     "stays": "Pernottamenti",
     "stayLabel": "{city}: giorni {from}–{to}",
@@ -632,11 +633,16 @@
       "there": "Via più veloce per andare",
       "back": "Ritorno in hotel",
       "byCar": "In auto"
-    }
+    },
+    "buildingHint": "Stiamo creando il percorso giorno per giorno. Ci vuole qualche secondo.",
+    "tripSummary": "{places} attrazioni · {distance} a piedi in totale",
+    "bookJump": "Alloggi e voli",
+    "bookTitle": "Prenota il viaggio",
+    "details": "Dettagli e fonti dei dati"
   },
   "gallery": {
     "title": "Piani pronti",
-    "intro": "Piani costruiti dal motore di TripZazu per le destinazioni demo. Copiane uno nei tuoi viaggi, cambia date e preferenze e ricrealo.",
+    "intro": "Piani completi giorno per giorno. Copiali nei tuoi viaggi, cambia date e preferenze e ricrea con un clic.",
     "empty": "Nessun piano in galleria per ora.",
     "clone": "Copia nei miei viaggi",
     "cloning": "Copia in corso...",
@@ -814,7 +820,7 @@
       "search": "Cerca paese",
       "searchPlaceholder": "Cerca un paese in inglese, ebraico o nella lingua locale",
       "noResults": "Nessun paese trovato",
-      "showingTop": "Mostrati i primi {count} paesi. Scrivi per cercare.",
+      "showingTop": "Mete popolari. Non c’è? Scrivi il nome del paese.",
       "selected": "Le tue destinazioni",
       "remove": "Rimuovi {name}",
       "maxReached": "Puoi scegliere fino a 3 paesi",
@@ -1174,6 +1180,10 @@
       "destinations": "Destinazioni",
       "addDestination": "Aggiungi {name} al viaggio come destinazione",
       "destinationAdded": "{name} aggiunto per un giorno (gita). Potete cambiare i giorni nel passo delle date."
+    },
+    "quick": {
+      "hint": "Le altre domande sono facoltative.",
+      "cta": "Crea ora il mio viaggio"
     }
   },
   "trip": {
@@ -1203,7 +1213,8 @@
       "fallbackTitle": "Il tuo viaggio",
       "days": "{count, plural, one {# giorno} other {# giorni}}",
       "travellers": "{count, plural, one {# viaggiatore} other {# viaggiatori}}"
-    }
+    },
+    "noTripsBody": "Poche domande e ottieni un percorso completo giorno per giorno. Oppure parti da un piano pronto."
   },
   "tools": {
     "title": "Strumenti di viaggio",
@@ -1489,7 +1500,7 @@
     "intro": "Vogliamo che tutti possano pianificare un viaggio con TripZazu, comprese le persone con disabilità. Il sito segue lo standard israeliano 5568, basato sulle WCAG 2.1 livello AA.",
     "done": {
       "title": "Cosa abbiamo fatto",
-      "menu": "Il pulsante di accessibilità nell’angolo dello schermo ti permette di ingrandire il testo, aumentare il contrasto, sottolineare i link e fermare le animazioni.",
+      "menu": "Il pulsante di accessibilità in alto in ogni pagina ti permette di ingrandire il testo, aumentare il contrasto, sottolineare i link e fermare le animazioni.",
       "keyboard": "L'intero sito funziona con la sola tastiera, con un indicatore di focus ben visibile e un link «Vai al contenuto» in cima a ogni pagina.",
       "screenReader": "Il sito è pensato per gli screen reader: titoli ordinati, un'etichetta per ogni pulsante e campo, e descrizioni per le immagini.",
       "contrast": "Il contrasto dei colori rispetta il livello AA, anche in modalità scura.",

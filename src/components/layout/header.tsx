@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, PlaneTakeoff } from "lucide-react";
+import { Menu, PlaneTakeoff, Sparkles } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { navItems, isActivePath } from "./nav-items";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
+import { AccessibilityMenu } from "./accessibility-menu";
 import { UserMenu } from "@/components/auth/user-menu";
 
 export function Header() {
@@ -85,9 +86,22 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1">
+          {/* The one thing the site is for, one click away on every page (the wizard itself excepted). */}
+          {!pathname.startsWith("/plan") && (
+            <Button asChild size="sm" className="bg-golden me-1 hidden h-9 rounded-full px-4 text-white shadow-sm hover:opacity-90 lg:inline-flex">
+              <Link href="/plan">
+                <Sparkles aria-hidden />
+                {t("cta")}
+              </Link>
+            </Button>
+          )}
+          <AccessibilityMenu />
           <UserMenu />
           <LocaleSwitcher />
-          <ThemeToggle />
+          {/* On phones the theme switch sits in the menu, to leave room for the accessibility button. */}
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
@@ -130,6 +144,9 @@ export function Header() {
                 >
                   {t("disclosure")}
                 </Link>
+                <div className="mt-2 px-1">
+                  <ThemeToggle />
+                </div>
               </nav>
             </SheetContent>
           </Sheet>

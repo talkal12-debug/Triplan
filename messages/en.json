@@ -25,7 +25,8 @@
     "knowBefore": "Know before you go",
     "myTrips": "My trips",
     "privacy": "Privacy policy",
-    "accessibility": "Accessibility statement"
+    "accessibility": "Accessibility statement",
+    "cta": "Plan my trip"
   },
   "theme": {
     "toggle": "Toggle color theme",
@@ -305,8 +306,8 @@
     "tripStats": "Total {distance} walking, {places} attractions, {verified}% with verified opening hours",
     "dataQuality": {
       "verified": "Verified",
-      "partial": "Partial",
-      "unverified": "Unverified"
+      "partial": "Information about this place is partial",
+      "unverified": "Information about this place is not verified"
     },
     "stays": "Stays",
     "stayLabel": "{city}: days {from}–{to}",
@@ -632,11 +633,16 @@
       "there": "Fastest way there",
       "back": "Way back to the hotel",
       "byCar": "By car"
-    }
+    },
+    "buildingHint": "Building your day-by-day route. This takes a few seconds.",
+    "tripSummary": "{places} attractions · {distance} of walking in total",
+    "bookJump": "Stays & flights",
+    "bookTitle": "Book your trip",
+    "details": "Details and data sources"
   },
   "gallery": {
     "title": "Ready plans",
-    "intro": "Plans built with the TripZazu engine for the demo destinations. Copy one to your trips, change dates and preferences, and rebuild.",
+    "intro": "Complete day-by-day plans. Copy one to your trips, change the dates and preferences, and rebuild in one click.",
     "empty": "No plans in the gallery yet.",
     "clone": "Copy to my trips",
     "cloning": "Copying...",
@@ -814,7 +820,7 @@
       "search": "Search country",
       "searchPlaceholder": "Search a country in English, Hebrew or its local name",
       "noResults": "No country found",
-      "showingTop": "Showing the first {count} countries. Type to search.",
+      "showingTop": "Popular destinations. Not here? Type the country’s name.",
       "selected": "Your destinations",
       "remove": "Remove {name}",
       "maxReached": "You can pick up to 3 countries",
@@ -1174,6 +1180,10 @@
       "destinations": "Destinations",
       "addDestination": "Add {name} to the trip as a destination",
       "destinationAdded": "{name} was added for one day (a day trip). You can change the days in the dates step."
+    },
+    "quick": {
+      "hint": "The rest of the questions are optional.",
+      "cta": "Build my trip now"
     }
   },
   "trip": {
@@ -1203,7 +1213,8 @@
       "fallbackTitle": "Your trip",
       "days": "{count, plural, one {# day} other {# days}}",
       "travellers": "{count, plural, one {# traveller} other {# travellers}}"
-    }
+    },
+    "noTripsBody": "A few short questions and you get a full day-by-day route. Or start from a ready-made plan."
   },
   "tools": {
     "title": "Trip tools",
@@ -1489,7 +1500,7 @@
     "intro": "We want everyone to be able to plan a trip with TripZazu, including people with disabilities. The site follows Israeli Standard 5568, which is based on WCAG 2.1 level AA.",
     "done": {
       "title": "What we did",
-      "menu": "The accessibility button in the corner of the screen lets you enlarge text, raise contrast, underline links and stop animations.",
+      "menu": "The accessibility button at the top of every page lets you enlarge text, raise contrast, underline links and stop animations.",
       "keyboard": "The whole site works with a keyboard alone, with a clear focus indicator and a \"Skip to content\" link at the top of every page.",
       "screenReader": "The site is built for screen readers: ordered headings, a label on every button and field, and descriptions for images.",
       "contrast": "Colour contrast meets level AA, in dark mode too.",

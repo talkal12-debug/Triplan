@@ -11,14 +11,16 @@ test("guest can complete the wizard and land on a saved trip", async ({ page }) 
 
   // Step 1: destination is required, then pick Portugal + Lisbon.
   const next = page.getByRole("button", { name: "המשך" });
-  await expect(next).toBeDisabled();
+  // Nothing in red until the traveller tries to move on; then the step says what is missing.
+  await expect(page.getByText("בחרו לפחות מדינה אחת כדי להמשיך")).toHaveCount(0);
+  await next.click();
+  await expect(page).toHaveURL(/\/plan\/destination$/);
+  await expect(page.getByText("בחרו לפחות מדינה אחת כדי להמשיך")).toBeVisible();
   await page.getByRole("checkbox", { name: /^פורטוגל / }).click();
   await page.getByRole("checkbox", { name: /ליסבון/ }).click();
-  // Countries without a curated seed are selectable too (OpenStreetMap), just labelled.
+  // Countries without a curated seed are selectable too.
   await page.getByPlaceholder(/חפש מדינה/).fill("גרמניה");
   await expect(page.getByRole("checkbox", { name: /^גרמניה / })).toBeEnabled();
-  await expect(page.getByRole("checkbox", { name: /^גרמניה / })).toContainText("OpenStreetMap");
-  await expect(next).toBeEnabled();
   await next.click();
 
   // Step 2: wishlist is optional.

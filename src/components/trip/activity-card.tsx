@@ -28,6 +28,9 @@ import { seniorText } from "@/lib/data/senior-discounts";
 import { placeImage } from "@/lib/images";
 import { Photo } from "@/components/photo";
 
+/** Reasons that are caveats about the data, not reasons to go: shown under "why?" only. */
+const CAVEATS = new Set(["unverified_hours"]);
+
 const transitIcons = { walk: Footprints, transit: Bus, car: Car, bike: Bike } as const;
 
 export type ActivityActions = {
@@ -119,11 +122,6 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
                 {t("locked")}
               </Badge>
             )}
-            {a.dataQuality && a.dataQuality !== "verified" && (
-              <Badge variant="outline" className="text-[10px]">
-                {t(`dataQuality.${a.dataQuality}`)}
-              </Badge>
-            )}
           </div>
           {isVisit && !compact && a.placeId && plan.extras?.seniors?.places[a.placeId] && (
             <p className="mt-1 text-xs" data-testid="senior-discount">
@@ -158,12 +156,12 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
           )}
           {(isVisit || isLeisure) && !compact && a.reasons.length > 0 && (
             <ul className="mt-1 flex flex-wrap items-center gap-1">
-              {a.reasons.slice(0, 3).map((r, i) => (
+              {/* Two reasons on the card; the data caveats (hours, source) live under "why?". */}
+              {a.reasons.filter((r) => !CAVEATS.has(r.code)).slice(0, 2).map((r, i) => (
                 <li key={i} className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                   {reasonText(r)}
                 </li>
               ))}
-              {place?.source === "osm" && <li className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{t("unverifiedPlace")}</li>}
               <li>
                 <button
                   type="button"
@@ -187,6 +185,8 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
                 {a.reasons.map((r, i) => (
                   <li key={i}>{reasonText(r)}</li>
                 ))}
+                {place?.source === "osm" && <li>{t("unverifiedPlace")}</li>}
+                {a.dataQuality && a.dataQuality !== "verified" && <li>{t(`dataQuality.${a.dataQuality}`)}</li>}
               </ul>
             </div>
           )}

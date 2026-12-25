@@ -25,7 +25,8 @@
     "knowBefore": "出发前须知",
     "myTrips": "我的旅行",
     "privacy": "隐私政策",
-    "accessibility": "无障碍声明"
+    "accessibility": "无障碍声明",
+    "cta": "规划我的行程"
   },
   "theme": {
     "toggle": "切换配色主题",
@@ -305,8 +306,8 @@
     "tripStats": "共步行 {distance}，{places} 个景点，{verified}% 的开放时间已核实",
     "dataQuality": {
       "verified": "已核实",
-      "partial": "部分核实",
-      "unverified": "未核实"
+      "partial": "该地点的信息不完整",
+      "unverified": "该地点的信息未经核实"
     },
     "stays": "住宿",
     "stayLabel": "{city}：第 {from}–{to} 天",
@@ -632,11 +633,16 @@
       "there": "最快的去程",
       "back": "返回酒店",
       "byCar": "自驾"
-    }
+    },
+    "buildingHint": "正在生成逐日路线，需要几秒钟。",
+    "tripSummary": "{places} 个景点 · 步行共 {distance}",
+    "bookJump": "住宿和机票",
+    "bookTitle": "预订行程",
+    "details": "详情和数据来源"
   },
   "gallery": {
     "title": "现成计划",
-    "intro": "由 TripZazu 引擎为演示目的地生成的计划。复制到您的旅行，修改日期和偏好，然后重新生成。",
+    "intro": "完整的逐日方案。复制到你的行程，修改日期和偏好，一键重新生成。",
     "empty": "画廊中还没有计划。",
     "clone": "复制到我的旅行",
     "cloning": "正在复制...",
@@ -814,7 +820,7 @@
       "search": "搜索国家",
       "searchPlaceholder": "用英文、希伯来文或当地名称搜索国家",
       "noResults": "未找到国家",
-      "showingTop": "显示前 {count} 个国家。输入以搜索。",
+      "showingTop": "热门目的地。没找到？请输入国家名称。",
       "selected": "您的目的地",
       "remove": "移除 {name}",
       "maxReached": "最多可选择 3 个国家",
@@ -1174,6 +1180,10 @@
       "destinations": "目的地",
       "addDestination": "将{name}作为目的地加入行程",
       "destinationAdded": "已将{name}添加为一天（一日游）。可在日期步骤中更改天数。"
+    },
+    "quick": {
+      "hint": "其余问题可以跳过。",
+      "cta": "立即生成行程"
     }
   },
   "trip": {
@@ -1203,7 +1213,8 @@
       "fallbackTitle": "你的旅行",
       "days": "{count} 天",
       "travellers": "{count} 位旅客"
-    }
+    },
+    "noTripsBody": "回答几个简短问题，即可获得完整的逐日路线。也可以从现成方案开始。"
   },
   "tools": {
     "title": "旅行工具",
@@ -1489,7 +1500,7 @@
     "intro": "我们希望每个人都能使用 TripZazu 规划行程，包括残障人士。本网站遵循以色列标准 5568，该标准基于 WCAG 2.1 AA 级。",
     "done": {
       "title": "我们做了什么",
-      "menu": "屏幕角落的无障碍按钮可以放大文字、提高对比度、为链接加下划线并停止动画。",
+      "menu": "每个页面顶部的无障碍按钮可以放大文字、提高对比度、为链接加下划线并停止动画。",
       "keyboard": "整个网站仅用键盘即可操作，焦点指示清晰，且每个页面顶部都有“跳到主要内容”链接。",
       "screenReader": "本网站适配屏幕阅读器：标题层级有序，每个按钮和输入框都有标签，图片配有描述。",
       "contrast": "颜色对比度达到 AA 级，深色模式下同样如此。",

@@ -56,10 +56,9 @@ test("wishlist places are planned first, meals get restaurants, evenings get ven
   await expect(page.getByText(/Cervejaria Ramiro/)).toBeVisible();
   await page.getByRole("button", { name: "בנה לי טיול" }).click();
   await expect(page).toHaveURL(/\/he\/trip\/g_/, { timeout: 90_000 });
-  await page.getByRole("button", { name: "בנה תוכנית" }).click();
   await expect(page.getByRole("tab", { name: "ציר זמן" })).toBeVisible({ timeout: 150_000 });
 
-  // Seasonal highlights and 65+ discounts sit above the plan.
+  // Seasonal highlights and 65+ discounts are on the trip page.
   await expect(page.getByTestId("seasonal")).toContainText("מה קורה בתקופה שלכם");
   await expect(page.getByTestId("seasonal")).toContainText("סנטו אנטוניו");
   await expect(page.getByTestId("seniors")).toContainText("הנחות לגיל 65+");

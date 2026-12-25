@@ -87,14 +87,16 @@ export function AccessibilityMenu() {
   const pressed = "border-primary bg-primary/10 font-semibold";
 
   return (
-    <div className="fixed bottom-[5.5rem] start-3 z-[60] md:bottom-4 md:start-4 print:hidden">
+    // Lives in the header, on every page: a floating button covered the wizard's and the trip's own
+    // buttons on phones. The panel drops down under the header.
+    <div className="relative print:hidden">
       {open && (
         <div
           ref={panelRef}
           id={panelId}
           role="dialog"
           aria-labelledby={titleId}
-          className="absolute bottom-14 start-0 max-h-[calc(100dvh-11rem)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border bg-background p-4 shadow-lift"
+          className="fixed inset-x-3 top-[4.25rem] z-[60] max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-2xl border bg-background p-4 text-foreground shadow-lift md:absolute md:inset-x-auto md:top-12 md:end-0 md:w-72"
         >
           <div className="flex items-center justify-between">
             <h2 id={titleId} className="font-semibold">
@@ -161,9 +163,12 @@ export function AccessibilityMenu() {
         aria-controls={open ? panelId : undefined}
         aria-label={t("open")}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-12 place-items-center rounded-full bg-[oklch(0.42_0.16_255)] text-white shadow-lift outline-none transition-transform hover:scale-105 focus-visible:ring-4 focus-visible:ring-ring/60"
+        className="grid size-11 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <Accessibility className="size-6" aria-hidden />
+        {/* The usual blue accessibility mark, so it is found at a glance. */}
+        <span className="grid size-8 place-items-center rounded-full bg-[oklch(0.42_0.16_255)] text-white shadow-sm transition-transform hover:scale-105">
+          <Accessibility className="size-5" aria-hidden />
+        </span>
       </button>
     </div>
   );

@@ -17,6 +17,16 @@ export type CountryLite = {
 
 export type CityLite = { slug: string; name: string; local: string | null; image?: { url: string; page: string | null } | null };
 
+/**
+ * The list a visitor sees before typing: the countries people travel to most, not the alphabet
+ * (which opened with Uganda and the Åland Islands). Every other country is one search away.
+ */
+const POPULAR = ["IT", "GR", "ES", "FR", "PT", "GB", "US", "TH", "JP", "IL", "CY", "GE", "NL", "DE", "AT", "CZ", "HU", "HR", "TR", "AE", "MX", "VN", "ID", "MA", "CH", "IE", "NO", "IS", "NZ", "AU"];
+const rank = (code: string) => {
+  const i = POPULAR.indexOf(code);
+  return i < 0 ? POPULAR.length : i;
+};
+
 export function getCountriesLite(locale: Locale): CountryLite[] {
   const collator = new Intl.Collator(locale);
   return countries
@@ -32,7 +42,7 @@ export function getCountriesLite(locale: Locale): CountryLite[] {
         en: c.names.en !== name ? c.names.en : null,
       };
     })
-    .sort((a, b) => Number(b.demo) - Number(a.demo) || collator.compare(a.name, b.name));
+    .sort((a, b) => rank(a.code) - rank(b.code) || collator.compare(a.name, b.name));
 }
 
 /** Cities/areas of the seeded (demo) countries, keyed by country code. */

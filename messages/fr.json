@@ -25,7 +25,8 @@
     "knowBefore": "À savoir avant de partir",
     "myTrips": "Mes voyages",
     "privacy": "Politique de confidentialité",
-    "accessibility": "Déclaration d'accessibilité"
+    "accessibility": "Déclaration d'accessibilité",
+    "cta": "Planifier mon voyage"
   },
   "theme": {
     "toggle": "Changer le thème de couleur",
@@ -305,8 +306,8 @@
     "tripStats": "Total {distance} à pied, {places} attractions, {verified} % avec horaires vérifiés",
     "dataQuality": {
       "verified": "Vérifié",
-      "partial": "Partiel",
-      "unverified": "Non vérifié"
+      "partial": "Les informations sur ce lieu sont partielles",
+      "unverified": "Les informations sur ce lieu ne sont pas vérifiées"
     },
     "stays": "Hébergements",
     "stayLabel": "{city} : jours {from}–{to}",
@@ -632,11 +633,16 @@
       "there": "Le plus rapide pour y aller",
       "back": "Retour à l'hôtel",
       "byCar": "En voiture"
-    }
+    },
+    "buildingHint": "Nous construisons votre itinéraire jour par jour. Cela prend quelques secondes.",
+    "tripSummary": "{places} sites · {distance} de marche au total",
+    "bookJump": "Hébergement et vols",
+    "bookTitle": "Réservez votre voyage",
+    "details": "Détails et sources des données"
   },
   "gallery": {
     "title": "Plans prêts",
-    "intro": "Des plans construits par le moteur TripZazu pour les destinations de démonstration. Copiez-en un dans vos voyages, changez les dates et les préférences, puis reconstruisez.",
+    "intro": "Des plans complets jour par jour. Copiez-en un dans vos voyages, changez dates et préférences, et régénérez en un clic.",
     "empty": "Pas encore de plans dans la galerie.",
     "clone": "Copier dans mes voyages",
     "cloning": "Copie en cours...",
@@ -814,7 +820,7 @@
       "search": "Rechercher un pays",
       "searchPlaceholder": "Recherchez un pays en français, en anglais ou par son nom local",
       "noResults": "Aucun pays trouvé",
-      "showingTop": "Affichage des {count} premiers pays. Tapez pour rechercher.",
+      "showingTop": "Destinations populaires. Pas dans la liste ? Tapez le nom du pays.",
       "selected": "Vos destinations",
       "remove": "Retirer {name}",
       "maxReached": "Vous pouvez choisir jusqu'à 3 pays",
@@ -1174,6 +1180,10 @@
       "destinations": "Destinations",
       "addDestination": "Ajouter {name} au voyage comme destination",
       "destinationAdded": "{name} a été ajouté pour une journée (excursion). Vous pouvez changer les jours à l'étape des dates."
+    },
+    "quick": {
+      "hint": "Les autres questions sont facultatives.",
+      "cta": "Créer mon voyage maintenant"
     }
   },
   "trip": {
@@ -1203,7 +1213,8 @@
       "fallbackTitle": "Votre voyage",
       "days": "{count, plural, one {# jour} other {# jours}}",
       "travellers": "{count, plural, one {# voyageur} other {# voyageurs}}"
-    }
+    },
+    "noTripsBody": "Quelques questions et vous obtenez un itinéraire complet jour par jour. Ou partez d’un plan tout prêt."
   },
   "tools": {
     "title": "Outils du voyage",
@@ -1489,7 +1500,7 @@
     "intro": "Nous voulons que tout le monde puisse planifier un voyage avec TripZazu, y compris les personnes en situation de handicap. Le site respecte la norme israélienne 5568, fondée sur les WCAG 2.1 niveau AA.",
     "done": {
       "title": "Ce que nous avons fait",
-      "menu": "Le bouton d’accessibilité dans le coin de l’écran permet d’agrandir le texte, d’augmenter le contraste, de souligner les liens et d’arrêter les animations.",
+      "menu": "Le bouton d’accessibilité en haut de chaque page permet d’agrandir le texte, d’augmenter le contraste, de souligner les liens et d’arrêter les animations.",
       "keyboard": "L'ensemble du site fonctionne au clavier seul, avec un indicateur de focus bien visible et un lien « Aller au contenu » en haut de chaque page.",
       "screenReader": "Le site est conçu pour les lecteurs d'écran : titres hiérarchisés, une étiquette pour chaque bouton et chaque champ, et des descriptions pour les images.",
       "contrast": "Le contraste des couleurs atteint le niveau AA, y compris en mode sombre.",

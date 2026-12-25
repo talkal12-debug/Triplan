@@ -31,7 +31,8 @@ export function PreferencesSummary({ prefs, ctx, editable = false }: Props) {
     .sort((a, b) => b[1] - a[1])
     .map(([m]) => t(`transport.modes.${m}`));
 
-  const travelerParts = prefs.travelers.map((tr) => {
+  // Unnamed travellers with nothing special about them only repeat the head count ("adult and adult · 2 adults").
+  const travelerParts = prefs.travelers.filter((tr) => tr.name || tr.needs.length > 0).map((tr) => {
     const label = tr.name || tp(`kinds.${tr.kind}`);
     const details = [tr.kind === "child" && tr.age != null ? String(tr.age) : null, ...tr.needs.map((n) => tp(`needs.${n}`))].filter(Boolean);
     return details.length ? `${label} (${details.join(", ")})` : label;

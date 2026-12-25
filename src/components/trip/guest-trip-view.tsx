@@ -121,6 +121,16 @@ export function GuestTripView({ id, ctx }: Props) {
     // No cancellation: the result is merged into whatever is stored by then.
   }, [trip, ctx.locale]);
 
+  // A trip fresh from the wizard has no plan yet: build it right away instead of asking for a
+  // second "build" click on a page that says "no plan yet". Once per page visit, never for a viewer.
+  const autoBuilt = useRef(false);
+  useEffect(() => {
+    if (!trip || trip.plan || readOnly || autoBuilt.current) return;
+    autoBuilt.current = true;
+    void build();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- build reads the current trip
+  }, [trip?.id, Boolean(trip?.plan), readOnly]);
+
   function editPreferences() {
     if (!trip) return;
     useWizardStore.setState({ prefs: trip.preferences, reached: "summary", done: [] });
@@ -197,7 +207,8 @@ export function GuestTripView({ id, ctx }: Props) {
       <p className="sr-only">{t("title")}</p>
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <Button type="button" onClick={build} disabled={building}>
+        {/* With a plan on screen, rebuilding is a secondary action (it replaces the plan). */}
+        <Button type="button" variant={trip.plan ? "outline" : "default"} onClick={build} disabled={building || readOnly}>
           <Sparkles aria-hidden />
           {building ? tp("building") : trip.plan ? tp("rebuild") : tp("build")}
         </Button>
@@ -228,6 +239,19 @@ export function GuestTripView({ id, ctx }: Props) {
         <section className="mt-8" aria-label={t("planLabel")}>
           <PlanWorkspace trip={trip as GuestTrip & { plan: NonNullable<GuestTrip["plan"]> }} onTripChange={setTrip} readOnly={readOnly} nowHref={`/trip/${trip.id}/now`} />
         </section>
+      ) : building || (!error && !readOnly) ? (
+        <div className="mt-8 space-y-3" aria-busy="true" role="status">
+          <div className="flex items-center gap-3 rounded-md border bg-sunset/10 p-4">
+            <Sparkles className="size-5 shrink-0 animate-pulse text-sunset" aria-hidden />
+            <div>
+              <p className="font-semibold">{tp("building")}</p>
+              <p className="text-sm text-muted-foreground">{tp("buildingHint")}</p>
+            </div>
+          </div>
+          <Skeleton className="h-16 w-full rounded-md" />
+          <Skeleton className="h-28 w-full rounded-md" />
+          <Skeleton className="h-28 w-full rounded-md" />
+        </div>
       ) : (
         <div className="mt-6 flex items-start gap-3 rounded-md border border-dashed bg-sunset/10 p-4 text-sm">
           <Sparkles className="mt-0.5 size-5 shrink-0 text-sunset" aria-hidden />

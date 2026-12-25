@@ -2,9 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { FlaskConical } from "lucide-react";
 import { isDemoMode } from "@/lib/env";
 
-/** Shown whenever the app runs without any external API key. */
+/**
+ * A note for the developer running the app locally without API keys. Visitors of the live site
+ * never see it: to them it read as "this site is not real yet" on every page.
+ */
 export async function DemoBanner() {
-  if (!isDemoMode()) return null;
+  if (process.env.NODE_ENV === "production" || !isDemoMode()) return null;
   const t = await getTranslations("common");
   return (
     <div

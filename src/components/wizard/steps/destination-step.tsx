@@ -4,7 +4,6 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Globe, Search, X } from "lucide-react";
 import { CountryFlag } from "@/components/country-flag";
-import { Badge } from "@/components/ui/badge";
 import { Chip, inputClass } from "../controls";
 import { Photo } from "@/components/photo";
 import type { StepProps } from "../step-props";
@@ -40,6 +39,9 @@ export function DestinationStep({ prefs, set, ctx, errors }: StepProps) {
       );
     } else if (!full) {
       set("destinations", [...prefs.destinations, { countryCode: code, cities: [] }]);
+      // The country is chosen: clear the search and bring its city picker (at the top) into view.
+      setQuery("");
+      requestAnimationFrame(() => document.getElementById("selected-title")?.scrollIntoView({ behavior: "smooth", block: "start" }));
     }
   }
 
@@ -171,8 +173,7 @@ export function DestinationStep({ prefs, set, ctx, errors }: StepProps) {
             className={cn(inputClass, "ps-11")}
           />
         </label>
-        <p className="mt-2 text-xs text-muted-foreground">{t("osmHint")}</p>
-        {!deferred && <p className="mt-1 text-xs text-muted-foreground">{t("showingTop", { count: TOP_COUNT })}</p>}
+        {!deferred && <p className="mt-2 text-sm font-medium">{t("showingTop", { count: TOP_COUNT })}</p>}
         {results.length === 0 && <p className="mt-4 text-sm text-muted-foreground">{t("noResults")}</p>}
         <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {results.map((c) => {
@@ -202,16 +203,8 @@ export function DestinationStep({ prefs, set, ctx, errors }: StepProps) {
                       </span>
                     )}
                   </span>
-                  {selected ? (
-                    <Check className="size-5 text-primary" aria-hidden />
-                  ) : c.demo ? (
-                    <Badge variant="secondary">{t("demoBadge")}</Badge>
-                  ) : (
-                    <Badge variant="outline" className="gap-1">
-                      <Globe className="size-3" aria-hidden />
-                      {t("osmBadge")}
-                    </Badge>
-                  )}
+                  {/* Where the data comes from is shown on the plan itself; here it was only jargon. */}
+                  {selected && <Check className="size-5 text-primary" aria-hidden />}
                 </button>
               </li>
             );

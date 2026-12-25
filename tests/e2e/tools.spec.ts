@@ -20,7 +20,6 @@ async function buildLisbonTrip(page: Page) {
   await page.getByRole("button", { name: "בנה לי טיול" }).click();
   // First navigation to the trip route compiles it in dev: allow for that.
   await expect(page).toHaveURL(/\/he\/trip\/g_/, { timeout: 90_000 });
-  await page.getByRole("button", { name: "בנה תוכנית" }).click();
   await expect(page.getByRole("tab", { name: "ציר זמן" })).toBeVisible({ timeout: 150_000 });
 }
 

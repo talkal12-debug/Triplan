@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, RotateCcw, Sparkles, Zap } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -45,6 +45,9 @@ export function WizardShell({ step, ctx }: Props) {
   const router = useRouter();
   const store = useWizardStore();
   const [building, setBuilding] = useState(false);
+  // Errors show once the traveller tries to move on, not as a red line on a step they just opened.
+  const [attempted, setAttempted] = useState(false);
+  useEffect(() => setAttempted(false), [step]);
   const lastIndex = useRef(stepIndex(step));
   const direction = stepIndex(step) >= lastIndex.current ? 1 : -1;
   // The first step a visitor lands on paints without the slide-in (it would only delay the LCP);
@@ -76,8 +79,10 @@ export function WizardShell({ step, ctx }: Props) {
   }, []);
 
   const index = stepIndex(step);
-  const total = wizardSteps.length;
+  // The summary is not a question: "question 3 of 10", then "summary".
+  const total = wizardSteps.length - 1;
   const errors = stepErrors(step, store.prefs);
+  const shownErrors = attempted ? errors : [];
   const next = nextStep(step);
   const prev = prevStep(step);
   const isSummary = step === "summary";
@@ -88,7 +93,13 @@ export function WizardShell({ step, ctx }: Props) {
   const slide = 24 * direction * (rtl ? -1 : 1);
 
   function goNext() {
-    if (!next || errors.length) return;
+    if (!next) return;
+    if (errors.length) {
+      setAttempted(true);
+      // Bring the message into view (it sits under the step, often below the fold on a phone).
+      requestAnimationFrame(() => document.querySelector("[data-wizard-step] [role=alert]")?.scrollIntoView({ behavior: "smooth", block: "center" }));
+      return;
+    }
     store.markDone(step, next);
     router.push(`/plan/${next}`);
   }
@@ -100,8 +111,17 @@ export function WizardShell({ step, ctx }: Props) {
     router.push(`/plan/${next}`);
   }
 
+  /** Shortcut: the questions not answered yet keep their defaults, and the trip is built now. */
+  function buildNow() {
+    if (Object.keys(allErrors(store.prefs)).length > 0) {
+      router.push("/plan/summary");
+      return;
+    }
+    build();
+  }
+
   function build() {
-    if (summaryBlocked) return;
+    if (Object.keys(allErrors(store.prefs)).length > 0) return;
     setBuilding(true);
     const trip = createGuestTrip(store.prefs);
     store.markDone("summary", "summary");
@@ -119,7 +139,7 @@ export function WizardShell({ step, ctx }: Props) {
     <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
       <header>
         <div className="flex items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">{t("stepOf", { current: index + 1, total })}</p>
+          <p className="text-sm text-muted-foreground">{isSummary ? t("steps.summary") : t("stepOf", { current: index + 1, total })}</p>
           <button
             type="button"
             onClick={startOver}
@@ -160,6 +180,21 @@ export function WizardShell({ step, ctx }: Props) {
         </ol>
         <h1 className="mt-4 text-2xl font-bold sm:text-3xl">{t(`${step}.title`)}</h1>
         <p className="mt-1 text-muted-foreground">{t(`${step}.subtitle`)}</p>
+        {/* Once there is somewhere to go, the rest of the questions are optional: say so, and offer the shortcut. */}
+        {!isSummary && step !== "destination" && store.prefs.destinations.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-sunset/10 px-3 py-2 text-sm">
+            <Zap className="size-4 shrink-0 text-sunset" aria-hidden />
+            <span className="text-muted-foreground">{t("quick.hint")}</span>
+            <button
+              type="button"
+              onClick={buildNow}
+              disabled={building || !store.hydrated}
+              className="font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 rounded"
+            >
+              {building ? t("summary.building") : t("quick.cta")}
+            </button>
+          </div>
+        )}
       </header>
 
       {/*
@@ -169,8 +204,8 @@ export function WizardShell({ step, ctx }: Props) {
       */}
       <div className="mt-6 min-h-64" aria-busy={!store.hydrated} aria-label={store.hydrated ? undefined : t("loading")}>
         {/* Keyed on the step so the CSS enter animation (globals.css) replays; direction-aware via a custom property. */}
-        <div key={step} className={cn(animate && "wizard-step-enter", !store.hydrated && "pointer-events-none")} style={{ "--wizard-slide": `${slide}px` } as React.CSSProperties}>
-          <Step prefs={store.prefs} set={store.set} update={store.update} ctx={ctx} errors={errors} />
+        <div key={step} data-wizard-step className={cn(animate && "wizard-step-enter", !store.hydrated && "pointer-events-none")} style={{ "--wizard-slide": `${slide}px` } as React.CSSProperties}>
+          <Step prefs={store.prefs} set={store.set} update={store.update} ctx={ctx} errors={shownErrors} />
         </div>
       </div>
 
@@ -198,13 +233,13 @@ export function WizardShell({ step, ctx }: Props) {
               {building ? t("summary.building") : t("summary.build")}
             </Button>
           ) : (
-            <Button type="button" className="h-11 px-5" onClick={goNext} disabled={errors.length > 0 || !store.hydrated}>
+            <Button type="button" className="h-11 px-5" onClick={goNext} disabled={!store.hydrated}>
               {t("next")}
               {next === "summary" ? <Check aria-hidden /> : <ArrowRight className="rtl:-scale-x-100" aria-hidden />}
             </Button>
           )}
         </div>
-        <p className="mt-2 text-center text-xs text-muted-foreground">{t("draftSaved")} · {t("guestNote")}</p>
+        <p className="mt-2 hidden text-center text-xs text-muted-foreground sm:block">{t("draftSaved")} · {t("guestNote")}</p>
       </footer>
     </div>
   );
