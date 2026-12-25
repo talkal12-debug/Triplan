@@ -1,4 +1,4 @@
-import { clustersAdjacent, type Cluster } from "./clustering";
+import { clusterWorth, clustersAdjacent, isIcon, type Cluster } from "./clustering";
 import { haversineKm, tourOrder } from "./geo";
 import { kindCounter } from "./kinds";
 import type { DayBudget } from "./budgets";
@@ -26,6 +26,9 @@ const INTRA_CLUSTER_MIN = 12;
 const ADJACENT_KM = 2.5;
 /** Nearby clusters a day may draw from besides its main one. */
 const MAX_NEIGHBOURS = 3;
+const ICON_HOP_KM = 5;
+/** How far a half-empty day may reach for more places. */
+const FILL_KM = 6;
 
 export function addDays(iso: string, n: number): string {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -173,7 +176,7 @@ export function assignClusters(
         }
       }
       cluster.members = keep;
-      cluster.value = keep.reduce((s, m) => s + m.score, 0);
+      cluster.value = clusterWorth(keep);
       cluster.visitMinutes = keep.reduce((s, m) => s + m.place.visitMinutes, 0);
     };
 
@@ -184,15 +187,37 @@ export function assignClusters(
     const first = cityClusters.find((c) => c.members.length > 0);
     if (first) {
       clusterIds.push(first.id);
+      // A lone icon a short hop away (the Statue of Liberty off Lower Manhattan) never wins a day of its own:
+      // it goes before the minor places of the day's own area.
+      for (const lone of cityClusters) {
+        if (lone === first || lone.members.length === 0 || lone.members.length > 2 || !lone.members.some(isIcon)) continue;
+        if (!clustersAdjacent(first, lone, ICON_HOP_KM)) continue;
+        clusterIds.push(lone.id);
+        take(lone);
+      }
       take(first);
       // Room for neighbours? (The per-kind limit leaves room that a nearby cluster of other kinds can fill.)
       for (let n = 0; n < MAX_NEIGHBOURS && capacity - used >= 75; n++) {
         const neighbour = cityClusters.find(
-          (c) => !clusterIds.includes(c.id) && c.members.length > 0 && clustersAdjacent(first, c, ADJACENT_KM),
+          (c) =>
+            !clusterIds.includes(c.id) &&
+            c.members.length > 0 &&
+            // An icon a little out of the way (the Statue of Liberty off Lower Manhattan) is worth a longer hop.
+            clustersAdjacent(first, c, c.members.some(isIcon) ? ICON_HOP_KM : ADJACENT_KM),
         );
         if (!neighbour) break;
         clusterIds.push(neighbour.id);
         take(neighbour);
+      }
+      // Still half empty (a dense city cut into small areas): fill from the nearest areas, closest first.
+      // (Not when the destination is small for the stay: what there is gets spread over the days instead.)
+      for (let n = 0; scale >= 1 && n < MAX_NEIGHBOURS && capacity - used >= 120; n++) {
+        const nearest = cityClusters
+          .filter((c) => !clusterIds.includes(c.id) && c.members.length > 0 && clustersAdjacent(first, c, FILL_KM))
+          .sort((a, b) => haversineKm(first.center, a.center) - haversineKm(first.center, b.center))[0];
+        if (!nearest) break;
+        clusterIds.push(nearest.id);
+        take(nearest);
       }
     }
 

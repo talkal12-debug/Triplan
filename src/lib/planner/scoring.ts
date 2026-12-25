@@ -51,6 +51,9 @@ export function scorePlace(place: PlannerPlace, prefs: TripPreferences): number 
   // A place famous enough to have articles in many languages interests almost anyone, even when its map tags
   // match none of the chosen interests (Villa del Balbianello is only "tourism=attraction" in OpenStreetMap).
   if (place.iconicity >= 0.7) interest = Math.max(interest, 0.6);
+  // The city's icons (Statue of Liberty, Central Park) belong in a first trip whatever the interests.
+  if (place.iconicity >= 0.9) interest = Math.max(interest, 0.85);
+  if (place.iconicity >= 0.97) interest = 1;
   score += 0.45 * interest;
 
   // First-timers want icons; third-timers want the opposite.

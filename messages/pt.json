@@ -677,6 +677,30 @@
       "lisbon-beach-7": {
         "title": "Férias de praia em Lisboa",
         "body": "7 dias de praia: Carcavelos e Guincho até meio da tarde, uma ou duas paragens antes da noite, um passeio de três em três dias."
+      },
+      "athens-santorini-7": {
+        "title": "Atenas e Santorini",
+        "body": "7 dias a dois: 3 em Atenas com a Acrópole, a Ágora Antiga e o Museu da Acrópole, depois 4 em Santorini com Oia, a Praia Vermelha e Akrotiri."
+      },
+      "bangkok-5": {
+        "title": "5 dias em Banguecoque",
+        "body": "A dois: o Grande Palácio, Wat Pho e Wat Arun, Chinatown e Khao San Road, templos, mercados e noites fora."
+      },
+      "tbilisi-4": {
+        "title": "Um fim de semana prolongado em Tbilisi",
+        "body": "4 dias a dois com orçamento moderado: a cidade velha, a fortaleza de Narikala, os banhos sulfurosos, a Grande Sinagoga, museus, comida e vinho georgianos."
+      },
+      "new-york-first-6": {
+        "title": "Nova Iorque pela primeira vez",
+        "body": "6 dias a dois: Central Park e o Met, o Empire State e Times Square, a Estátua da Liberdade e o Memorial do 11 de Setembro, Greenwich Village e o MoMA."
+      },
+      "london-family-5": {
+        "title": "Londres com crianças",
+        "body": "5 dias com duas crianças: o British Museum, o Museu de História Natural, o London Eye, a Torre e a Tower Bridge, o Palácio de Buckingham."
+      },
+      "paris-couple-4": {
+        "title": "Paris a dois",
+        "body": "4 dias: a Torre Eiffel, o Arco do Triunfo e os Campos Elísios, o Louvre e o Orsay, Notre-Dame e o Bairro Latino."
       }
     }
   },

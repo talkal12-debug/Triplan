@@ -677,6 +677,30 @@
       "lisbon-beach-7": {
         "title": "Beach holiday in Lisbon",
         "body": "7 days of beach: Carcavelos and Guincho until mid-afternoon, a stop or two before the evening, and one outing in three."
+      },
+      "athens-santorini-7": {
+        "title": "Athens and Santorini",
+        "body": "7 days for a couple: 3 in Athens with the Acropolis, the Ancient Agora and the Acropolis Museum, then 4 on Santorini with Oia, Red Beach and Akrotiri."
+      },
+      "bangkok-5": {
+        "title": "5 days in Bangkok",
+        "body": "For a couple: the Grand Palace, Wat Pho and Wat Arun, Chinatown and Khao San Road, temples, markets and evenings out."
+      },
+      "tbilisi-4": {
+        "title": "A long weekend in Tbilisi",
+        "body": "4 days for a couple on a modest budget: the old town, Narikala fortress, the sulphur baths, the Great Synagogue, museums, Georgian food and wine."
+      },
+      "new-york-first-6": {
+        "title": "New York for the first time",
+        "body": "6 days for a couple: Central Park and the Met, the Empire State and Times Square, the Statue of Liberty and the 9/11 Memorial, Greenwich Village and MoMA."
+      },
+      "london-family-5": {
+        "title": "London with kids",
+        "body": "5 days with two children: the British Museum, the Natural History Museum, the London Eye, the Tower and Tower Bridge, Buckingham Palace."
+      },
+      "paris-couple-4": {
+        "title": "Paris for two",
+        "body": "4 days: the Eiffel Tower, the Arc de Triomphe and the Champs-Élysées, the Louvre and the Orsay, Notre-Dame and the Latin Quarter."
       }
     }
   },

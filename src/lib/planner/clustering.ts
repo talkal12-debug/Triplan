@@ -9,7 +9,7 @@ export type Cluster = {
   radiusKm: number;
   /** Members sorted by score desc. */
   members: ScoredPlace[];
-  /** Sum of member scores: how much a day here is "worth". */
+  /** How much a day here is worth (clusterWorth). */
   value: number;
   /** Total visit minutes of members. */
   visitMinutes: number;
@@ -65,7 +65,13 @@ export function clusterPlaces(items: ScoredPlace[], citySlug: string, epsKm: num
     groups.set(label, [...(groups.get(label) ?? []), items[i]]);
   });
 
-  return [...groups.entries()]
+  // A dense city chains into one huge cluster (all of Manhattan, all of central Paris): a day drawn from it
+  // would mix both ends of town. Cut such a cluster into day-sized pieces by area.
+  const pieces: ScoredPlace[][] = [];
+  for (const members of groups.values()) pieces.push(...splitOversized(members, epsKm));
+
+  return pieces
+    .map((members, index) => [index + 1, members] as const)
     .map(([label, members]) => {
       members.sort((a, b) => b.score - a.score || a.place.id.localeCompare(b.place.id));
       const center = centroid(members.map((m) => m.place));
@@ -76,12 +82,82 @@ export function clusterPlaces(items: ScoredPlace[], citySlug: string, epsKm: num
         center,
         radiusKm,
         members,
-        value: members.reduce((s, m) => s + m.score, 0),
+        value: clusterWorth(members),
         visitMinutes: members.reduce((s, m) => s + m.place.visitMinutes, 0),
         indoorShare: members.filter((m) => m.place.indoor).length / members.length,
       };
     })
     .sort((a, b) => b.value - a.value || a.id.localeCompare(b.id));
+}
+
+/** Places one day can hold, roughly: a cluster is worth its best few, not its length. */
+const WORTH_TOP = 5;
+/** A city icon (Eiffel Tower, Statue of Liberty) makes its area worth a day on its own. */
+const ICON_BONUS = 0.5;
+
+export function isIcon(m: ScoredPlace): boolean {
+  return m.place.iconicity >= 0.97;
+}
+
+/**
+ * How much a day in this cluster is worth: its best few places plus a bonus per icon.
+ * A plain sum would let a long list of minor museums outrank the area of the Eiffel Tower.
+ */
+export function clusterWorth(members: ScoredPlace[]): number {
+  const top = members
+    .map((m) => m.score)
+    .sort((a, b) => b - a)
+    .slice(0, WORTH_TOP)
+    .reduce((s, v) => s + v, 0);
+  return top + ICON_BONUS * members.filter(isIcon).length;
+}
+
+/** About a day of visits: a piece bigger than this is cut further. */
+const DAY_MINUTES = 420;
+
+/**
+ * Splits a cluster that spans more than about two walking radii into k pieces (k-means on coordinates,
+ * seeded deterministically: the best place first, then the place farthest from the seeds so far).
+ */
+export function splitOversized(members: ScoredPlace[], epsKm: number): ScoredPlace[][] {
+  if (members.length < 6) return [members];
+  const center = centroid(members.map((m) => m.place));
+  const radius = Math.max(...members.map((m) => haversineKm(center, m.place)));
+  const minutes = members.reduce((s, m) => s + m.place.visitMinutes, 0);
+  if (radius <= 2 * epsKm) return [members];
+  const k = Math.min(Math.floor(members.length / 2), Math.max(2, Math.ceil(minutes / DAY_MINUTES)));
+  if (k < 2) return [members];
+  const sorted = [...members].sort((a, b) => b.score - a.score || a.place.id.localeCompare(b.place.id));
+  const seeds: LatLng[] = [{ lat: sorted[0].place.lat, lng: sorted[0].place.lng }];
+  while (seeds.length < k) {
+    let best = sorted[0];
+    let bestD = -1;
+    for (const m of sorted) {
+      const d = Math.min(...seeds.map((s) => haversineKm(s, m.place)));
+      if (d > bestD) [best, bestD] = [m, d];
+    }
+    seeds.push({ lat: best.place.lat, lng: best.place.lng });
+  }
+  let assign = new Array<number>(sorted.length).fill(0);
+  for (let iter = 0; iter < 20; iter++) {
+    const next = sorted.map((m) => {
+      let bi = 0;
+      let bd = Infinity;
+      seeds.forEach((s, i) => {
+        const d = haversineKm(s, m.place);
+        if (d < bd) [bi, bd] = [i, d];
+      });
+      return bi;
+    });
+    const changed = next.some((v, i) => v !== assign[i]);
+    assign = next;
+    for (let i = 0; i < k; i++) {
+      const pts = sorted.filter((_, j) => assign[j] === i).map((m) => m.place);
+      if (pts.length) seeds[i] = centroid(pts);
+    }
+    if (!changed && iter > 0) break;
+  }
+  return seeds.map((_, i) => sorted.filter((_, j) => assign[j] === i)).filter((g) => g.length > 0);
 }
 
 /** Two clusters can share a day when their centres are close. */

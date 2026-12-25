@@ -677,6 +677,30 @@
       "lisbon-beach-7": {
         "title": "Strandurlaub in Lissabon",
         "body": "7 Tage Strand: Carcavelos und Guincho bis zum Nachmittag, ein bis zwei Stopps vor dem Abend, jeden dritten Tag ein Ausflug."
+      },
+      "athens-santorini-7": {
+        "title": "Athen und Santorin",
+        "body": "7 Tage zu zweit: 3 in Athen mit Akropolis, antiker Agora und Akropolismuseum, dann 4 auf Santorin mit Oia, dem Roten Strand und Akrotiri."
+      },
+      "bangkok-5": {
+        "title": "5 Tage Bangkok",
+        "body": "Zu zweit: der Große Palast, Wat Pho und Wat Arun, Chinatown und die Khao San Road, Tempel, Märkte und Abende in der Stadt."
+      },
+      "tbilisi-4": {
+        "title": "Ein langes Wochenende in Tiflis",
+        "body": "4 Tage zu zweit mit kleinem Budget: Altstadt, Festung Narikala, Schwefelbäder, die Große Synagoge, Museen, georgisches Essen und Wein."
+      },
+      "new-york-first-6": {
+        "title": "New York zum ersten Mal",
+        "body": "6 Tage zu zweit: Central Park und das Met, Empire State und Times Square, Freiheitsstatue und 9/11-Gedenkstätte, Greenwich Village und das MoMA."
+      },
+      "london-family-5": {
+        "title": "London mit Kindern",
+        "body": "5 Tage mit zwei Kindern: British Museum, Natural History Museum, London Eye, Tower und Tower Bridge, Buckingham Palace."
+      },
+      "paris-couple-4": {
+        "title": "Paris zu zweit",
+        "body": "4 Tage: Eiffelturm, Triumphbogen und Champs-Élysées, Louvre und Orsay, Notre-Dame und das Quartier Latin."
       }
     }
   },

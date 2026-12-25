@@ -373,8 +373,14 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
       start += budget.restMinutes;
     }
 
-    // Bars and night markets only make sense in the evening.
+    // Bars and night markets only make sense in the evening: keep them for the end of the day
+    // instead of jumping the clock to 17:00 and losing the afternoon.
+    const wantedStart = start;
     if (place.category === "nightlife") start = Math.max(start, 17 * 60);
+    if (start > wantedStart + 75 && allowDefer && !locked) {
+      deferred.push(cand);
+      return true; // handled later
+    }
 
     const latestStart = dayEnd - place.visitMinutes;
     if (start > latestStart && !locked) return false;

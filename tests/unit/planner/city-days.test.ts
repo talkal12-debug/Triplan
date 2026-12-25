@@ -77,3 +77,21 @@ describe("a typed wish that names a destination", () => {
     expect(promoteDestinationWishes(prefs)).toBe(prefs);
   });
 });
+
+describe("every city's days fixed", () => {
+  it("plans the trip when the traveller set the days of each city (no city left to share the rest)", () => {
+    const data = loadMany(["PT"]);
+    // The second split leaves two days over: they go to the first city.
+    for (const [cityDays, porto] of [[{ porto: 3, lisbon: 4 }, 3], [{ porto: 2, lisbon: 3 }, 4]] as const) {
+      const prefs = prefsFor({
+        destinations: [{ countryCode: "PT", cities: ["porto", "lisbon"], cityDays }],
+        dates: { start: "2026-10-17", days: 7, arrivalTime: null, departureTime: null },
+        hotel: { type: "3star", locationPref: "center", baseMode: "multi" },
+      });
+      const { itinerary } = generateItinerary({ prefs, places: data.places, cities: data.cities });
+      expect(itinerary.days).toHaveLength(7);
+      expect(itinerary.days.filter((d) => d.citySlug === "porto").length).toBe(porto);
+      expect(itinerary.days.filter((d) => d.citySlug === "lisbon").length).toBe(cityDays.lisbon);
+    }
+  });
+});

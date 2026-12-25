@@ -72,6 +72,7 @@ function cityInfos(prefs: TripPreferences, cities: PlannerCity[], clustersByCity
 /** Split `total` days across items proportionally to value, each getting at least `min`. */
 function allocate(values: number[], total: number, min: number): number[] {
   const n = values.length;
+  if (n === 0) return [];
   const base = new Array(n).fill(min);
   let left = total - min * n;
   if (left <= 0) return base;
@@ -174,9 +175,11 @@ export function planStays(
       // the rest is shared by value.
       const free = keptRouted.filter((i) => i.requested === null);
       let fixedLeft = groupDays - free.length;
+      let fixedAfter = keptRouted.filter((x) => x.requested !== null).length;
       const fixed = keptRouted.map((i) => {
         if (i.requested === null) return null;
-        const d = Math.max(1, Math.min(i.requested, fixedLeft - (keptRouted.filter((x) => x.requested !== null).length - 1)));
+        fixedAfter -= 1; // fixed cities still to come, a day kept for each
+        const d = Math.max(1, Math.min(i.requested, fixedLeft - fixedAfter));
         fixedLeft -= d;
         return d;
       });
@@ -187,6 +190,9 @@ export function planStays(
       // (only when nobody fixed the split).
       const primaryInfo = baseOf(keptRouted);
       const primary = keptRouted.findIndex((r) => r.city.slug === primaryInfo.city.slug);
+      // Every city's days fixed, and they add up to less than the trip: the rest goes to the first city.
+      const short = groupDays - perCity.reduce((s, d) => s + d, 0);
+      if (short > 0) perCity[Math.max(0, primary)] += short;
       const most = perCity.reduce((m, d, i) => (d > perCity[m] ? i : m), 0);
       if (fixed.every((d) => d === null) && primary >= 0 && primaryInfo.order !== Infinity && perCity[primary] < perCity[most]) {
         [perCity[primary], perCity[most]] = [perCity[most], perCity[primary]];

@@ -677,6 +677,30 @@
       "lisbon-beach-7": {
         "title": "Vacaciones de playa en Lisboa",
         "body": "7 días de playa: Carcavelos y Guincho hasta media tarde, una o dos paradas antes de la noche y una excursión cada tres días."
+      },
+      "athens-santorini-7": {
+        "title": "Atenas y Santorini",
+        "body": "7 días en pareja: 3 en Atenas con la Acrópolis, el Ágora antigua y el Museo de la Acrópolis, y 4 en Santorini con Oia, la Playa Roja y Akrotiri."
+      },
+      "bangkok-5": {
+        "title": "5 días en Bangkok",
+        "body": "En pareja: el Gran Palacio, Wat Pho y Wat Arun, Chinatown y Khao San Road, templos, mercados y noches de salida."
+      },
+      "tbilisi-4": {
+        "title": "Un fin de semana largo en Tiflis",
+        "body": "4 días en pareja con presupuesto ajustado: el casco antiguo, la fortaleza de Narikala, los baños de azufre, la Gran Sinagoga, museos, comida y vino georgianos."
+      },
+      "new-york-first-6": {
+        "title": "Nueva York por primera vez",
+        "body": "6 días en pareja: Central Park y el Met, el Empire State y Times Square, la Estatua de la Libertad y el Memorial del 11-S, Greenwich Village y el MoMA."
+      },
+      "london-family-5": {
+        "title": "Londres con niños",
+        "body": "5 días con dos niños: el Museo Británico, el Museo de Historia Natural, el London Eye, la Torre y el Tower Bridge, el Palacio de Buckingham."
+      },
+      "paris-couple-4": {
+        "title": "París en pareja",
+        "body": "4 días: la Torre Eiffel, el Arco del Triunfo y los Campos Elíseos, el Louvre y el Orsay, Notre Dame y el Barrio Latino."
       }
     }
   },

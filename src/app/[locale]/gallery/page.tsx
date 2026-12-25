@@ -9,6 +9,7 @@ import { CloneTemplateButton } from "@/components/gallery/clone-template-button"
 import { getCountriesLite } from "@/lib/data/countries-lite";
 import { listTemplateSummaries } from "@/lib/templates/server";
 import { getSeedCities } from "@/lib/data/pois";
+import { getWorldCities } from "@/lib/data/world";
 import { Photo } from "@/components/photo";
 import { PageMessages } from "@/i18n/page-messages";
 
@@ -33,7 +34,8 @@ export default async function GalleryPage({ params }: Props) {
   const tc = await getTranslations("common");
   // Cover photo: the template's first city that has one (its own order, so "Porto and Lisbon" shows Porto).
   const cover = (tpl: (typeof templates)[number]) => {
-    const seed = tpl.countries.flatMap((code) => getSeedCities(code));
+    // Demo countries have their own seed; the rest come from the world catalogue.
+    const seed = tpl.countries.flatMap((code) => [...getSeedCities(code), ...getWorldCities(code)]);
     for (const slug of tpl.cities) {
       const city = seed.find((c) => c.slug === slug);
       if (city?.image) return { image: city.image, name: city.names[uiLocale] ?? city.names.en };
