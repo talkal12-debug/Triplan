@@ -39,7 +39,7 @@ describe("evening links", () => {
     expect(culture.map((l) => l.provider)).toContain("ticketmaster");
     expect(culture.find((l) => l.provider === "eventbrite")?.url).toBe("https://www.eventbrite.com/d/portugal--lisbon/events/?start_date=2026-10-17&end_date=2026-10-17");
     const night = eveningLinks({ city: "Lisbon", countryCode: "PT", date: "2026-10-17", style: "nightlife" });
-    expect(night.find((l) => l.provider === "residentadvisor")?.url).toBe("https://ra.co/events/pt/lisbon");
+    expect(night.find((l) => l.provider === "residentadvisor")?.url).toBe("https://ra.co/events/pt/lisbon?startDate=2026-10-17&endDate=2026-10-17");
     expect(eveningLinks({ city: "Lisbon", countryCode: "PT", date: "2026-10-17", style: "none" })).toEqual([]);
     for (const l of [...quiet, ...culture, ...night]) expect(l.kind).toBe("event");
   });

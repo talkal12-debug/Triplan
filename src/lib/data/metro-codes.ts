@@ -29,8 +29,8 @@ export function metroCode(iata: string): string {
   return metro[iata.toUpperCase()] ?? iata.toUpperCase();
 }
 
-/** The main hub of each multi-airport city: the nearest airport to a centre is often the small one (Ciampino, Linate). */
-const hub: Record<string, string> = { LON: "LHR", PAR: "CDG", ROM: "FCO", MIL: "MXP", TYO: "HND", OSA: "KIX", NYC: "JFK", CHI: "ORD", WAS: "IAD", MOW: "SVO", STO: "ARN", SAO: "GRU", BUE: "EZE", RIO: "GIG", SEL: "ICN", SHA: "PVG", BJS: "PEK" };
+/** The main hub of each multi-airport city: the nearest airport to a centre is often the small one (Ciampino, Linate, Don Mueang). */
+const hub: Record<string, string> = { LON: "LHR", PAR: "CDG", ROM: "FCO", MIL: "MXP", TYO: "HND", OSA: "KIX", NYC: "JFK", CHI: "ORD", WAS: "IAD", MOW: "SVO", STO: "ARN", SAO: "GRU", BUE: "EZE", RIO: "GIG", SEL: "ICN", SHA: "PVG", BJS: "PEK", BKK: "BKK", IST: "IST", TPE: "TPE", DXB: "DXB" };
 export function hubFor(iata: string): string | null {
   return hub[metroCode(iata)] ?? null;
 }

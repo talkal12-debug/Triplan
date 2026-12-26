@@ -69,6 +69,10 @@ export type HotelQuery = {
   adults: number;
   childrenAges: number[];
   type?: string;
+  /** Agoda's numeric city id (data/agoda-cities.json): only its search page takes dates, and only with this id. */
+  agodaCityId?: number;
+  /** Catalogue slug ("london"): Agoda's city pages follow it, while English names can be "Greater London". */
+  citySlug?: string;
 };
 
 export type TicketQuery = {
@@ -80,6 +84,8 @@ export type TicketQuery = {
 export type FlightQuery = {
   /** Where the traveller flies from (city name); empty = let the site ask */
   originCity: string;
+  /** Kiwi names places "city-country" ("tel-aviv-israel"): a bare city name lands on its home page. */
+  originCountryName?: string;
   destinationCity: string;
   destinationCountryName?: string;
   /** Airport codes, when known (see src/lib/data/airports.ts). Skyscanner only works with codes. */
@@ -88,7 +94,10 @@ export type FlightQuery = {
   departDate: string;
   returnDate: string;
   adults: number;
-  children: number;
+  /** Ages 2-17 (Skyscanner and Kayak price children by age). */
+  childrenAges: number[];
+  /** Under 2, on a parent's lap. */
+  infants: number;
 };
 
 export type CarQuery = {
@@ -97,6 +106,9 @@ export type CarQuery = {
   countryName?: string;
   pickUpDate: string;
   dropOffDate: string;
+  /** City centres: Rentalcars searches by coordinates (a place name alone shows an error page). */
+  pickUpPoint?: { lat: number; lng: number };
+  dropOffPoint?: { lat: number; lng: number };
   /** Driver age matters for most rental sites; adults' default is fine. */
   driverAge?: number;
 };
@@ -123,8 +135,11 @@ function withTracking(url: string, provider: AffiliateProvider, ids: AffiliateId
 export function hotelLinks(q: HotelQuery, ids: AffiliateIds = {}): AffiliateLink[] {
   const dest = compact(q.countryName ? `${q.city}, ${q.countryName}` : q.city);
   const ages = q.childrenAges.map((a) => `&age=${a}`).join("");
+  // Hostelworld's search needs its own place ids (a name answers 404), so hostels and campsites are the
+  // Booking.com search filtered to that property type (ht_id 203 = hostels, 214 = campsites).
+  const propertyFilter = q.type === "hostel" || q.type === "camping" ? `&nflt=${enc(`ht_id=${q.type === "hostel" ? 203 : 214}`)}` : "";
   const booking = withTracking(
-    `https://www.booking.com/searchresults.html?ss=${enc(dest)}&checkin=${q.checkIn}&checkout=${q.checkOut}&group_adults=${q.adults}&group_children=${q.childrenAges.length}${ages}&no_rooms=1`,
+    `https://www.booking.com/searchresults.html?ss=${enc(dest)}&checkin=${q.checkIn}&checkout=${q.checkOut}&group_adults=${q.adults}&group_children=${q.childrenAges.length}${ages}&no_rooms=1${propertyFilter}`,
     "booking",
     ids,
     ids.bookingAid ? `aid=${enc(ids.bookingAid)}` : undefined,
@@ -134,26 +149,18 @@ export function hotelLinks(q: HotelQuery, ids: AffiliateIds = {}): AffiliateLink
     "hotelscom",
     ids,
   );
-  // Agoda's text search redirects to its home page; its city pages (city/<name>-<cc>.html) take the dates.
-  const agodaPath = q.countryCode ? `city/${slug(q.city)}-${q.countryCode.toLowerCase()}.html` : "search";
-  const agoda = withTracking(
-    `https://www.agoda.com/${agodaPath}?checkIn=${q.checkIn}&checkOut=${q.checkOut}&adults=${q.adults}&children=${q.childrenAges.length}&rooms=1`,
-    "agoda",
-    ids,
-  );
+  // Agoda's search takes dates and party only with its city id; without one, the city page (which asks for dates).
+  const nights = Math.max(1, Math.round((Date.parse(q.checkOut) - Date.parse(q.checkIn)) / 86_400_000));
+  const agodaParty = `adults=${q.adults}&children=${q.childrenAges.length}${q.childrenAges.length ? `&childAges=${q.childrenAges.join(",")}` : ""}&rooms=1`;
+  const agodaUrl = q.agodaCityId
+    ? `https://www.agoda.com/search?city=${q.agodaCityId}&checkIn=${q.checkIn}&los=${nights}&${agodaParty}`
+    : `https://www.agoda.com/${q.countryCode ? `city/${q.citySlug ?? slug(q.city)}-${q.countryCode.toLowerCase()}.html` : "search"}?checkIn=${q.checkIn}&los=${nights}&${agodaParty}`;
+  const agoda = withTracking(agodaUrl, "agoda", ids);
   const links: AffiliateLink[] = [
     { provider: "booking", kind: "hotel", ...booking },
     { provider: "hotelscom", kind: "hotel", ...hotelscom },
     { provider: "agoda", kind: "hotel", ...agoda },
   ];
-  if (q.type === "hostel" || q.type === "camping") {
-    const hostelworld = withTracking(
-      `https://www.hostelworld.com/search?search_keywords=${enc(dest)}&date_from=${q.checkIn}&date_to=${q.checkOut}&number_of_guests=${q.adults + q.childrenAges.length}`,
-      "hostelworld",
-      ids,
-    );
-    links.unshift({ provider: "hostelworld", kind: "hotel", ...hostelworld });
-  }
   return links;
 }
 
@@ -167,20 +174,25 @@ export function ticketLinks(q: TicketQuery, ids: AffiliateIds = {}): AffiliateLi
   );
   const tiqets = withTracking(`https://www.tiqets.com/en/search?q=${enc(query)}`, "tiqets", ids, ids.tiqetsPartner ? `partner=${enc(ids.tiqetsPartner)}` : undefined);
   const viator = withTracking(`https://www.viator.com/searchResults/all?text=${enc(query)}`, "viator", ids, ids.viatorPid ? `pid=${enc(ids.viatorPid)}&mcid=42383&medium=link` : undefined);
-  const klook = withTracking(`https://www.klook.com/search/?query=${enc(query)}`, "klook", ids, ids.klookAid ? `aid=${enc(ids.klookAid)}` : undefined);
+  const klook = withTracking(`https://www.klook.com/search/result/?query=${enc(query)}&date_range=${q.date}`, "klook", ids, ids.klookAid ? `aid=${enc(ids.klookAid)}` : undefined);
+  // GetYourGuide and Klook open on the day; Tiqets and Viator keep dates out of their URLs, so they come last.
   return [
     { provider: "getyourguide", kind: "ticket", ...gyg },
+    { provider: "klook", kind: "ticket", ...klook },
     { provider: "tiqets", kind: "ticket", ...tiqets },
     { provider: "viator", kind: "ticket", ...viator },
-    { provider: "klook", kind: "ticket", ...klook },
   ];
 }
 
+/** Skyscanner's childrenv2: every child's age, infants as 0 ("7-0"). */
+const childAges = (q: FlightQuery) => [...q.childrenAges, ...Array.from({ length: q.infants }, () => 0)].join("-");
+
 export function flightLinks(q: FlightQuery, ids: AffiliateIds = {}): AffiliateLink[] {
-  const from = q.originCity ? slug(q.originCity) : "anywhere";
+  const children = q.childrenAges.length;
+  const from = q.originCity ? slug(q.originCountryName ? `${q.originCity} ${q.originCountryName}` : q.originCity) : "anywhere";
   const to = slug(q.destinationCountryName ? `${q.destinationCity} ${q.destinationCountryName}` : q.destinationCity);
   const kiwi = withTracking(
-    `https://www.kiwi.com/en/search/results/${from}/${to}/${q.departDate}/${q.returnDate}?adults=${q.adults}&children=${q.children}`,
+    `https://www.kiwi.com/en/search/results/${from}/${to}/${q.departDate}/${q.returnDate}?adults=${q.adults}&children=${children}${q.infants ? `&infants=${q.infants}` : ""}`,
     "kiwi",
     ids,
     ids.kiwiAffilId ? `affilid=${enc(ids.kiwiAffilId)}` : undefined,
@@ -190,7 +202,8 @@ export function flightLinks(q: FlightQuery, ids: AffiliateIds = {}): AffiliateLi
   if (q.originIata && q.destinationIata) {
     const yymmdd = (d: string) => d.slice(2).replaceAll("-", "");
     const skyscanner = withTracking(
-      `https://www.skyscanner.net/transport/flights/${q.originIata.toLowerCase()}/${q.destinationIata.toLowerCase()}/${yymmdd(q.departDate)}/${yymmdd(q.returnDate)}/?adults=${q.adults}&children=${q.children}&rtn=1`,
+      // adults/children are ignored (1 adult is shown); the v2 names take a count and the children's ages.
+      `https://www.skyscanner.net/transport/flights/${q.originIata.toLowerCase()}/${q.destinationIata.toLowerCase()}/${yymmdd(q.departDate)}/${yymmdd(q.returnDate)}/?adultsv2=${q.adults}${childAges(q) ? `&childrenv2=${enc(childAges(q).replaceAll("-", "|"))}` : ""}&rtn=1`,
       "skyscanner",
       ids,
     );
@@ -204,14 +217,16 @@ export function flightLinks(q: FlightQuery, ids: AffiliateIds = {}): AffiliateLi
   );
   links.push({ provider: "googleflights", kind: "flight", ...google });
   if (q.originIata && q.destinationIata) {
-    // Kayak and Momondo share one URL form (/ORIG-DEST/date/date/<n>adults) and take city codes, so every
-    // airport of the city is searched; children are added on the site.
+    // Kayak and Momondo share one URL form (/ORIG-DEST/date/date/<n>adults/children-<ages>) and take city
+    // codes, so every airport of the city is searched. A lap infant is "1L".
     const pair = `${metroCode(q.originIata)}-${metroCode(q.destinationIata)}`;
-    const kayak = withTracking(`https://www.kayak.com/flights/${pair}/${q.departDate}/${q.returnDate}/${q.adults}adults?sort=bestflight_a`, "kayak", ids);
-    const momondo = withTracking(`https://www.momondo.com/flight-search/${pair}/${q.departDate}/${q.returnDate}/${q.adults}adults?sort=bestflight_a`, "momondo", ids);
+    const kids = [...q.childrenAges.map(String), ...Array.from({ length: q.infants }, () => "1L")];
+    const party = `${q.adults}adults${kids.length ? `/children-${kids.join("-")}` : ""}`;
+    const kayak = withTracking(`https://www.kayak.com/flights/${pair}/${q.departDate}/${q.returnDate}/${party}?sort=bestflight_a`, "kayak", ids);
+    const momondo = withTracking(`https://www.momondo.com/flight-search/${pair}/${q.departDate}/${q.returnDate}/${party}?sort=bestflight_a`, "momondo", ids);
     // Trip.com searches by city code (LON, not LHR) and, in English, lowercase.
     const tripcom = withTracking(
-      `https://www.trip.com/flights/showfarefirst?dcity=${metroCode(q.originIata).toLowerCase()}&acity=${metroCode(q.destinationIata).toLowerCase()}&ddate=${q.departDate}&rdate=${q.returnDate}&triptype=rt&class=y&quantity=${q.adults}`,
+      `https://www.trip.com/flights/showfarefirst?dcity=${metroCode(q.originIata).toLowerCase()}&acity=${metroCode(q.destinationIata).toLowerCase()}&ddate=${q.departDate}&rdate=${q.returnDate}&triptype=rt&class=y&quantity=${q.adults}${children ? `&childqty=${children}` : ""}${q.infants ? `&babyqty=${q.infants}` : ""}`,
       "tripcom",
       ids,
     );
@@ -224,8 +239,13 @@ export function carLinks(q: CarQuery, ids: AffiliateIds = {}): AffiliateLink[] {
   const pick = compact(q.countryName ? `${q.pickUpCity}, ${q.countryName}` : q.pickUpCity);
   const drop = compact(q.countryName ? `${q.dropOffCity}, ${q.countryName}` : q.dropOffCity);
   const age = q.driverAge ?? 35;
+  // Rentalcars shows "something went wrong" for a place name; with coordinates it lists the cars.
+  const at = (p: { lat: number; lng: number }) => enc(`${p.lat.toFixed(4)},${p.lng.toFixed(4)}`);
+  const where = q.pickUpPoint
+    ? `coordinates=${at(q.pickUpPoint)}${q.dropOffPoint ? `&dropCoordinates=${at(q.dropOffPoint)}` : ""}`
+    : `location=${enc(pick)}&dropLocation=${enc(drop)}`;
   const rentalcars = withTracking(
-    `https://www.rentalcars.com/search-results?location=${enc(pick)}&dropLocation=${enc(drop)}&puDay=${Number(q.pickUpDate.slice(8))}&puMonth=${Number(q.pickUpDate.slice(5, 7))}&puYear=${q.pickUpDate.slice(0, 4)}&puHour=10&puMinute=0&doDay=${Number(q.dropOffDate.slice(8))}&doMonth=${Number(q.dropOffDate.slice(5, 7))}&doYear=${q.dropOffDate.slice(0, 4)}&doHour=10&doMinute=0&driversAge=${age}`,
+    `https://www.rentalcars.com/search-results?${where}&puDay=${Number(q.pickUpDate.slice(8))}&puMonth=${Number(q.pickUpDate.slice(5, 7))}&puYear=${q.pickUpDate.slice(0, 4)}&puHour=10&puMinute=0&doDay=${Number(q.dropOffDate.slice(8))}&doMonth=${Number(q.dropOffDate.slice(5, 7))}&doYear=${q.dropOffDate.slice(0, 4)}&doHour=10&doMinute=0&driversAge=${age}`,
     "rentalcars",
     ids,
   );
@@ -275,10 +295,10 @@ export function eveningLinks(q: EveningQuery, ids: AffiliateIds = {}): Affiliate
     out.push({ provider: "songkick", kind: "event", ...withTracking(`https://www.songkick.com/search?utf8=%E2%9C%93&type=upcoming&query=${enc(q.city)}`, "songkick", ids) });
   }
   if (q.style === "culture") {
-    out.push({ provider: "ticketmaster", kind: "event", ...withTracking(`https://www.ticketmaster.com/search?q=${enc(q.city)}`, "ticketmaster", ids) });
+    out.push({ provider: "ticketmaster", kind: "event", ...withTracking(`https://www.ticketmaster.com/search?q=${enc(q.city)}&startDate=${q.date}&endDate=${q.date}`, "ticketmaster", ids) });
   }
   if (q.style === "nightlife") {
-    out.push({ provider: "residentadvisor", kind: "event", ...withTracking(`https://ra.co/events/${q.countryCode.toLowerCase()}/${slug(q.city)}`, "residentadvisor", ids) });
+    out.push({ provider: "residentadvisor", kind: "event", ...withTracking(`https://ra.co/events/${q.countryCode.toLowerCase()}/${slug(q.city)}?startDate=${q.date}&endDate=${q.date}`, "residentadvisor", ids) });
   }
   const viator = withTracking(`https://www.viator.com/searchResults/all?text=${enc(tourQuery)}`, "viator", ids, ids.viatorPid ? `pid=${enc(ids.viatorPid)}&mcid=42383&medium=link` : undefined);
   out.push({ provider: "viator", kind: "event", ...viator });

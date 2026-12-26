@@ -29,9 +29,11 @@ describe("affiliate links", () => {
 
   it("builds plain hotel links without ids and marks them as non-affiliate", () => {
     const links = hotelLinks(q);
-    expect(links.map((l) => l.provider)).toEqual(["hostelworld", "booking", "hotelscom", "agoda"]);
+    // Hostelworld needs its own place ids, so hostels are a Booking.com search filtered to hostels.
+    expect(links.map((l) => l.provider)).toEqual(["booking", "hotelscom", "agoda"]);
+    expect(links[0].url).toContain("nflt=ht_id%3D203");
     expect(links.every((l) => !l.affiliate)).toBe(true);
-    const booking = links.find((l) => l.provider === "booking")!;
+    const booking = links[0];
     expect(booking.url).toContain("checkin=2026-10-16");
     expect(booking.url).toContain("group_children=1");
     expect(booking.url).toContain("age=5");
@@ -50,25 +52,29 @@ describe("affiliate links", () => {
   });
 
   it("builds flight links from the traveller's city with dates and passengers", () => {
-    const [kiwi, skyscanner, google, kayak, momondo, tripcom] = flightLinks({ originCity: "Tel Aviv", originIata: "TLV", destinationCity: "Tokyo", destinationCountryName: "Japan", destinationIata: "HND", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 2, children: 1 });
-    expect(kiwi.url).toContain("/tel-aviv/tokyo-japan/2026-10-16/2026-10-23");
-    expect(kiwi.url).toContain("children=1");
+    const [kiwi, skyscanner, google, kayak, momondo, tripcom] = flightLinks({ originCity: "Tel Aviv", originCountryName: "Israel", originIata: "TLV", destinationCity: "Tokyo", destinationCountryName: "Japan", destinationIata: "HND", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 2, childrenAges: [7], infants: 1 });
+    // Kiwi needs "city-country" on both ends: "tel-aviv" alone lands on its home page.
+    expect(kiwi.url).toContain("/tel-aviv-israel/tokyo-japan/2026-10-16/2026-10-23");
+    expect(kiwi.url).toContain("children=1&infants=1");
     expect(skyscanner.url).toContain("/tlv/hnd/261016/261023/");
+    expect(skyscanner.url).toContain("adultsv2=2&childrenv2=7%7C0");
     expect(google.url).toContain("Flights%20from%20TLV%20to%20HND%20on%202026-10-16%20through%202026-10-23");
-    expect(kayak.url).toBe("https://www.kayak.com/flights/TLV-TYO/2026-10-16/2026-10-23/2adults?sort=bestflight_a");
-    expect(momondo.url).toBe("https://www.momondo.com/flight-search/TLV-TYO/2026-10-16/2026-10-23/2adults?sort=bestflight_a");
+    expect(kayak.url).toBe("https://www.kayak.com/flights/TLV-TYO/2026-10-16/2026-10-23/2adults/children-7-1L?sort=bestflight_a");
+    expect(momondo.url).toBe("https://www.momondo.com/flight-search/TLV-TYO/2026-10-16/2026-10-23/2adults/children-7-1L?sort=bestflight_a");
     // Trip.com wants the city code: Haneda is "Tokyo" (TYO), Ben Gurion is its own city code.
     expect(tripcom.url).toContain("dcity=tlv&acity=tyo&ddate=2026-10-16&rdate=2026-10-23");
+    expect(tripcom.url).toContain("quantity=2&childqty=1&babyqty=1");
     // Skyscanner needs airport codes: without them only Kiwi (which understands names) is offered.
-    const noCodes = flightLinks({ originCity: "", destinationCity: "Tokyo", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 1, children: 0 });
+    const noCodes = flightLinks({ originCity: "", destinationCity: "Tokyo", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 1, childrenAges: [], infants: 0 });
     expect(noCodes.map((l) => l.provider)).toEqual(["kiwi", "googleflights"]);
     expect(noCodes[1].url).toContain("q=Flights%20to%20Tokyo%20on%202026-10-16");
     expect(noCodes[0].url).toContain("/anywhere/tokyo/");
   });
 
   it("builds car rental links for the trip dates and applies raw tracking queries", () => {
-    const [rentalcars, discover] = carLinks({ pickUpCity: "Rome", dropOffCity: "Rome", countryName: "Italy", pickUpDate: "2026-10-16", dropOffDate: "2026-10-20" }, { query: { discovercars: "a_aid=triplan" } });
-    expect(rentalcars.url).toContain("location=Rome%2C%20Italy");
+    const [rentalcars, discover] = carLinks({ pickUpCity: "Rome", dropOffCity: "Rome", countryName: "Italy", pickUpDate: "2026-10-16", dropOffDate: "2026-10-20", pickUpPoint: { lat: 41.89, lng: 12.49 } }, { query: { discovercars: "a_aid=triplan" } });
+    // Rentalcars searches by coordinates: a place name shows an error page.
+    expect(rentalcars.url).toContain("coordinates=41.8900%2C12.4900");
     expect(rentalcars.url).toContain("puYear=2026");
     expect(rentalcars.affiliate).toBe(false);
     expect(discover.url).toContain("/italy/rome?pickupDate=2026-10-16");
@@ -80,7 +86,10 @@ describe("affiliate links", () => {
     const ids = affiliateIdsFromEnv({ AFFILIATE_QUERY_AGODA: "cid=777", AFFILIATE_BOOKING_AID: "1" } as unknown as NodeJS.ProcessEnv);
     expect(ids.query?.agoda).toBe("cid=777");
     const agoda = hotelLinks({ city: "Tokyo", countryCode: "JP", checkIn: "2026-10-16", checkOut: "2026-10-20", adults: 2, childrenAges: [] }, ids).find((l) => l.provider === "agoda");
-    expect(agoda?.url).toContain("agoda.com/city/tokyo-jp.html?checkIn=2026-10-16");
+    expect(agoda?.url).toContain("agoda.com/city/tokyo-jp.html?checkIn=2026-10-16&los=4");
+    // With Agoda's city id the search page opens on the dates and party.
+    const withId = hotelLinks({ city: "Koh Samui", countryCode: "TH", checkIn: "2027-02-10", checkOut: "2027-02-14", adults: 2, childrenAges: [7], agodaCityId: 17198 }).find((l) => l.provider === "agoda");
+    expect(withId?.url).toBe("https://www.agoda.com/search?city=17198&checkIn=2027-02-10&los=4&adults=2&children=1&childAges=7&rooms=1");
     expect(agoda?.url).toContain("&cid=777");
     expect(agoda?.affiliate).toBe(true);
   });

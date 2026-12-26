@@ -7,6 +7,7 @@ import type { Itinerary, PlannerCity } from "@/lib/planner/itinerary";
 import { refineTravel } from "@/lib/planner/refine";
 import { getCurrency, getHolidays, getRouting, getWeather, placesForCity, tryProvider } from "@/lib/providers/registry";
 import type { DailyWeather, PublicHoliday, Rates } from "@/lib/providers/types";
+import { agodaCityId } from "@/lib/data/agoda";
 import { affiliateIdsFromEnv, carLinks, flightLinks, hotelLinks, ticketLinks, type AffiliateLink } from "@/lib/providers/affiliate";
 import { tripEndDate } from "@/lib/planner/types";
 import type { Locale } from "@/lib/i18n/locales";
@@ -196,6 +197,8 @@ export async function buildPlanLinks(prefs: TripPreferences, itinerary: Itinerar
         adults: prefs.party.adults,
         childrenAges: prefs.party.childrenAges,
         type: prefs.hotel.type,
+        agodaCityId: agodaCityId(s.citySlug),
+        ...(s.citySlug.startsWith("osm-") ? {} : { citySlug: s.citySlug }),
       },
       ids,
     ),
@@ -244,6 +247,7 @@ export async function buildPlanLinks(prefs: TripPreferences, itinerary: Itinerar
     ? flightLinks(
         {
           originCity: originAp?.city ?? origin,
+          originCountryName: originAp ? countryEn(originAp.country) : undefined,
           originIata: originAp?.iata ?? null,
           destinationCity: first.names.en,
           destinationCountryName: countryEn(first.countryCode),
@@ -251,7 +255,8 @@ export async function buildPlanLinks(prefs: TripPreferences, itinerary: Itinerar
           departDate: prefs.dates.start,
           returnDate: endDate,
           adults: prefs.party.adults,
-          children: prefs.party.childrenAges.length + prefs.party.infants,
+          childrenAges: prefs.party.childrenAges,
+          infants: prefs.party.infants,
         },
         ids,
       )
@@ -266,6 +271,8 @@ export async function buildPlanLinks(prefs: TripPreferences, itinerary: Itinerar
             countryName: countryEn(first.countryCode),
             pickUpDate: prefs.dates.start,
             dropOffDate: endDate,
+            pickUpPoint: first.center,
+            dropOffPoint: (last ?? first).center,
           },
           ids,
         )
