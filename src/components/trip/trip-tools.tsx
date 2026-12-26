@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { BookOpen, Bot, Calculator, ClipboardCheck, Luggage, Share2, Users } from "lucide-react";
+import { BookOpen, Bot, Calculator, ClipboardCheck, Luggage, Share2, Users, UsersRound } from "lucide-react";
 import { JournalPanel } from "./tools/journal-panel";
 import { CollabPanel } from "./tools/collab-panel";
 import { ChatPanel } from "./tools/chat-panel";
@@ -13,6 +13,7 @@ import { BudgetPanel } from "./tools/budget-panel";
 import { PackingPanel } from "./tools/packing-panel";
 import { ChecklistPanel } from "./tools/checklist-panel";
 import { SharePanel } from "./tools/share-panel";
+import { PartnersPanel } from "./tools/partners-panel";
 
 type Props = { trip: GuestTrip; ctx: WizardContext; onTripChange: (trip: GuestTrip) => void; readOnly?: boolean };
 
@@ -27,6 +28,7 @@ export function TripTools({ trip, ctx, onTripChange, readOnly = false }: Props) 
     { id: "share", icon: Share2 },
     { id: "journal", icon: BookOpen },
     { id: "collab", icon: Users },
+    { id: "partners", icon: UsersRound },
     { id: "chat", icon: Bot },
   ] as const;
   return (
@@ -58,6 +60,9 @@ export function TripTools({ trip, ctx, onTripChange, readOnly = false }: Props) 
         </TabsContent>
         <TabsContent value="collab" className="mt-3">
           <CollabPanel trip={trip} />
+        </TabsContent>
+        <TabsContent value="partners" className="mt-3">
+          <PartnersPanel trip={trip} />
         </TabsContent>
         <TabsContent value="chat" className="mt-3">
           <ChatPanel trip={trip} onTripChange={onTripChange} readOnly={readOnly} />

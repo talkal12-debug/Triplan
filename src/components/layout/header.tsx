@@ -18,6 +18,7 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { UserMenu } from "@/components/auth/user-menu";
+import { PartnersUnreadBadge } from "@/components/partners/unread-badge";
 
 export function Header() {
   const t = useTranslations("nav");
@@ -80,6 +81,7 @@ export function Header() {
                 )}
               >
                 {t(key)}
+                {key === "partners" && <PartnersUnreadBadge />}
               </Link>
             );
           })}
@@ -134,6 +136,7 @@ export function Header() {
                     >
                       <Icon className="size-5" aria-hidden />
                       {t(key)}
+                      {key === "partners" && <PartnersUnreadBadge />}
                     </Link>
                   );
                 })}

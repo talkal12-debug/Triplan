@@ -26,7 +26,9 @@
     "myTrips": "My trips",
     "privacy": "Privacy policy",
     "accessibility": "Accessibility statement",
-    "cta": "Plan my trip"
+    "cta": "Plan my trip",
+    "partners": "Travel partners",
+    "unread": "{count, plural, one {# new message} other {# new messages}}"
   },
   "theme": {
     "toggle": "Toggle color theme",
@@ -1287,7 +1289,8 @@
       "share": "Export & share",
       "journal": "Journal",
       "collab": "Travel partners",
-      "chat": "AI assistant"
+      "chat": "AI assistant",
+      "partners": "Partners"
     },
     "budget": {
       "title": "Estimated budget",
@@ -1408,6 +1411,22 @@
       "offlineUnsupported": "This browser does not support offline saving (or the app runs in development mode)",
       "offlineError": "Download failed: {message}",
       "installHint": "Tip: install TripZazu on your home screen from the browser menu to open the plan with one tap, even without a network."
+    },
+    "partners": {
+      "noPlan": "Once the itinerary is built you can look for travel partners here.",
+      "intro": "Looking for someone to travel with? Post for the whole trip, one city, one activity, sharing a car, or an evening or Shabbat. The post opens filled in with your trip's details, and you can change them before publishing.",
+      "count": "{count, plural, one {There is # open post} other {There are # open posts}} from travellers at this destination on your dates.",
+      "seeBoard": "Go to the partner board",
+      "wholeTrip": "Partner for the whole trip",
+      "car": "Share a car and costs",
+      "byCity": "By city",
+      "leg": "Partner for this leg",
+      "evening": "Evening meetup",
+      "shabbat": "Shabbat",
+      "byActivity": "For one activity",
+      "chooseActivity": "Choose an activity from the itinerary",
+      "activity": "Find a partner for it",
+      "privacy": "Other travellers see only the destination, dates, what you wrote and your display name and age. Your itinerary and email are not shown."
     }
   },
   "print": {
@@ -1554,6 +1573,10 @@
     "changes": {
       "title": "Changes to this policy",
       "body": "If this policy changes, we will update it here along with the date at the top."
+    },
+    "partners": {
+      "title": "Travel partners",
+      "body": "If you open a partner profile we keep a display name, birth year (to check you are 18 or over and to show your age), gender, languages and a few words about you. Other signed-in travellers see only the name, age, gender, languages and text, never your email. We also keep posts, requests, conversation messages, reports and blocks. Reports are read only by the site's administrators. A post whose dates have passed leaves the board. Deleting a post deletes its conversations, and deleting your account deletes all of this."
     }
   },
   "accessibility": {
@@ -1604,5 +1627,306 @@
     "reset": "Reset",
     "statement": "Accessibility statement",
     "close": "Close"
+  },
+  "partners": {
+    "title": "Travel partners",
+    "intro": "Find travellers who will be in the same place on the same days: for the whole trip, part of it, an activity, sharing costs, an evening or Shabbat.",
+    "loading": "Loading…",
+    "backToBoard": "Partner board",
+    "footerSafety": "Meeting people you don't know? Start in a public place, and always tell someone close where you're going.",
+    "safetyLink": "Community rules and safety",
+    "editProfile": "My profile",
+    "newPost": "New post",
+    "suspended": "Your profile is on hold until we review reports we received. Your posts are hidden meanwhile.",
+    "byYou": "Your post",
+    "byline": "{name}, {age}",
+    "pendingCount": "{count, plural, one {# request waiting} other {# requests waiting}}",
+    "guest": {
+      "body": "The partner board is open to signed-in travellers only, so everyone who posts or writes has an account.",
+      "point1": "Find travellers at the same destination on the same dates, even for one day or one activity.",
+      "point2": "Share a car, a driver or a tour, or find company for an evening or Shabbat.",
+      "point3": "Conversations stay inside the site. Your email is never shown to anyone.",
+      "signIn": "Sign in"
+    },
+    "tabs": {
+      "matches": "Matches for my trips",
+      "search": "Search",
+      "mine": "My posts",
+      "inbox": "Conversations"
+    },
+    "matches": {
+      "noTrips": "You have no trip saved to your account yet. Once you build one, travellers in the same places on the same days show up here.",
+      "plan": "Plan a trip",
+      "hint": "Posts in the same country on days that overlap your trips. The same city comes first.",
+      "empty": "No posts match your trips yet. You can publish your own and wait for people to write."
+    },
+    "search": {
+      "empty": "No posts match this search. Try wider dates or another city."
+    },
+    "mine": {
+      "empty": "You haven't published any posts yet."
+    },
+    "inbox": {
+      "empty": "No conversations yet. When someone answers your post, or you answer someone's, the conversation appears here.",
+      "youAsked": "You wrote to them",
+      "theyAsked": "They wrote to you"
+    },
+    "filters": {
+      "country": "Country",
+      "any": "Any",
+      "city": "City",
+      "anyCity": "All cities",
+      "kind": "Kind of partnership",
+      "from": "From",
+      "to": "To",
+      "gender": "Poster's gender"
+    },
+    "kinds": {
+      "trip": {
+        "short": "Whole trip",
+        "title": "Partner for the whole trip",
+        "desc": "Travel together from start to finish."
+      },
+      "leg": {
+        "short": "Part of the trip",
+        "title": "Partner for a city or a few days",
+        "desc": "Only part of the trip, such as the days in one city."
+      },
+      "activity": {
+        "short": "Activity",
+        "title": "Partner for one activity",
+        "desc": "A trek, a tour, a dive, a show, a day at a park."
+      },
+      "costs": {
+        "short": "Cost sharing",
+        "title": "Share a car, driver or tour",
+        "desc": "Split the price of a car, a driver, a taxi, a private tour or a room."
+      },
+      "meetup": {
+        "short": "Evening meetup",
+        "title": "An evening meetup",
+        "desc": "Dinner, a bar, a night market or just hanging out."
+      },
+      "shabbat": {
+        "short": "Shabbat",
+        "title": "Shabbat or holiday meal",
+        "desc": "Kiddush and a shared meal with other travellers."
+      },
+      "family": {
+        "short": "Families",
+        "title": "Family looking for a family",
+        "desc": "Families with children of similar ages, for days out together."
+      },
+      "ask": {
+        "short": "Ask someone there",
+        "title": "Ask someone who is or was there",
+        "desc": "Ask a traveller already at the destination for a tip."
+      }
+    },
+    "costItems": {
+      "car": "Rental car",
+      "driver": "Driver",
+      "taxi": "Taxi",
+      "tour": "Private tour",
+      "room": "Room"
+    },
+    "status": {
+      "open": "Open",
+      "closed": "Closed",
+      "hidden": "Hidden for review",
+      "removed": "Removed"
+    },
+    "requestStatus": {
+      "pending": "Waiting for an answer",
+      "accepted": "Accepted, you can talk",
+      "declined": "Not accepted",
+      "withdrawn": "Withdrawn",
+      "closed": "Conversation ended"
+    },
+    "genders": {
+      "female": "Woman",
+      "male": "Man",
+      "other": "Other",
+      "undisclosed": "Prefer not to say"
+    },
+    "langs": {
+      "he": "Hebrew",
+      "en": "English",
+      "ar": "Arabic",
+      "ru": "Russian",
+      "es": "Spanish",
+      "fr": "French",
+      "de": "German",
+      "it": "Italian",
+      "pt": "Portuguese",
+      "ja": "Japanese",
+      "zh": "Chinese",
+      "hi": "Hindi"
+    },
+    "profile": {
+      "firstTitle": "Before you start: your partner profile",
+      "title": "Partner profile",
+      "intro": "This is what other travellers see about you. Your email is never shown.",
+      "displayName": "Display name",
+      "displayNameHint": "A first name or nickname. No surname, phone or links.",
+      "birthYear": "Birth year",
+      "birthYearHint": "The board is open from age 18. Others see only your age.",
+      "tooYoung": "The partner board is for ages 18 and over only.",
+      "gender": "Gender",
+      "genderHint": "Posters can ask for partners of a certain gender. If you don't say, you won't see such posts.",
+      "languages": "Languages I speak",
+      "bio": "A few words about me",
+      "bioPlaceholder": "For example: love treks and early mornings, don't drink, take lots of photos.",
+      "bioHint": "No phone, email or links. You can swap details in the conversation once you feel comfortable.",
+      "acceptRules": "I have read and agree to the <link>community rules and safety guidelines</link>, and I am 18 or over.",
+      "saving": "Saving…",
+      "save": "Save",
+      "saved": "Saved",
+      "error": "Saving failed. Please try again."
+    },
+    "form": {
+      "title": "New post: looking for a partner",
+      "intro": "A few details, and travellers at the same destination on the same days can write to you.",
+      "kind": "What kind of partner are you looking for?",
+      "country": "Country",
+      "choose": "Choose…",
+      "city": "City",
+      "wholeCountry": "The whole country",
+      "activity": "Activity",
+      "activityPlaceholder": "For example: a sunrise trek, snorkelling at Phi Phi",
+      "costItem": "What are you sharing?",
+      "kids": "Children's ages",
+      "kidsPlaceholder": "For example: 5, 8",
+      "date": "Date",
+      "from": "From",
+      "to": "To",
+      "text": "What should people know?",
+      "placeholders": {
+        "trip": "For example: a couple in our 30s, relaxed pace, lots of nature and street food. Looking for a couple or a traveller to share a car and stays.",
+        "leg": "For example: I'll be in the city for 4 days and would like company for sightseeing by day and food in the evening.",
+        "activity": "For example: I want to do the trek in the morning and am looking for 1-2 more people so I don't go alone.",
+        "costs": "For example: renting a car for 3 days around the island, room for 2 more. We split fuel and rental.",
+        "meetup": "For example: looking for company for dinner and a bar afterwards.",
+        "shabbat": "For example: happy to join a Shabbat dinner or host kiddush at our apartment.",
+        "family": "For example: family with two kids aged 5 and 8, looking for a family for the pool and the zoo.",
+        "ask": "For example: anyone in the area? A question about getting from the airport and the best area to stay."
+      },
+      "textHint": "No phone, email or links. Anyone interested sends a request, and you decide whether to accept.",
+      "wants": "Who are you looking for? (optional)",
+      "wantsHint": "With nothing chosen, everyone can see and write. With a choice, the post is shown only to those who fit.",
+      "ages": "Ages",
+      "ageMin": "Minimum age",
+      "ageMax": "Maximum age",
+      "privacy": "Shown: the destination, dates, text, your display name and age. Not shown: your email, your full itinerary.",
+      "publishing": "Publishing…",
+      "publish": "Publish the post",
+      "error": "Publishing failed. Please check the details and try again.",
+      "limit": "You can have up to 10 open posts. Close an old one first."
+    },
+    "detail": {
+      "title": "Partner post",
+      "missing": "Post not found. It may have been closed or deleted, or it isn't meant for your profile.",
+      "back": "Back to the board",
+      "kids": "Children's ages: {ages}",
+      "lookingFor": "Looking for:",
+      "about": "Who posted",
+      "openChat": "Open the conversation",
+      "withdraw": "Withdraw the request",
+      "requestLabel": "A few words to the poster",
+      "requestPlaceholder": "For example: I'm there on the same days, love treks, would be glad to join.",
+      "requestHint": "Once the request is accepted, a conversation opens inside the site. Your email is not revealed.",
+      "sendRequest": "Ask to join",
+      "error": "Sending failed. Please try again.",
+      "requests": "Requests to join",
+      "noRequests": "No requests yet. Travellers who see the post can write to you.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "close": "Close the post",
+      "reopen": "Reopen",
+      "deleteConfirm": "Delete the post and all its conversations? This cannot be undone.",
+      "delete": "Delete"
+    },
+    "safety": {
+      "report": "Report",
+      "block": "Block",
+      "blockConfirm": "Block? You will no longer see each other, and your conversations will close.",
+      "reason": "What happened?",
+      "reasons": {
+        "harassment": "Harassment or threatening behaviour",
+        "fake": "Fake or misleading profile",
+        "commercial": "Advertising or selling",
+        "inappropriate": "Inappropriate content",
+        "safety": "Safety concern",
+        "other": "Other"
+      },
+      "note": "Details",
+      "notePlaceholder": "Details that would help us review (optional)",
+      "reportHint": "Reports go only to the site's administrators. A post reported by two people is hidden until we review it.",
+      "send": "Send report",
+      "reported": "Thank you. We received the report and will review it.",
+      "blocked": "Blocked. You will no longer see each other."
+    },
+    "chat": {
+      "title": "Conversation",
+      "missing": "Conversation not found.",
+      "back": "To conversations",
+      "waiting": "Your request was sent. The conversation opens when the poster accepts.",
+      "theyAsk": "Asks to join:",
+      "accept": "Accept and open the conversation",
+      "decline": "Decline",
+      "tip": "Tip: don't send money in advance to someone you haven't met, and meet for the first time in a public place.",
+      "youWrote": "You wrote in your request:",
+      "theyWrote": "{name} wrote in the request:",
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "closed": "The conversation has ended.",
+      "error": "The message wasn't sent. Please try again.",
+      "limit": "Many messages in a short time. You can continue in a few minutes.",
+      "end": "End the conversation",
+      "endConfirm": "End the conversation? No more messages can be sent in it."
+    },
+    "admin": {
+      "title": "Reports to review",
+      "forbidden": "This page is for the site's administrators only.",
+      "empty": "No open reports.",
+      "suspended": "On hold",
+      "since": "Member since {date}",
+      "reports": "{count, plural, one {# report} other {# reports}}",
+      "posts": "Recent posts",
+      "restore": "Reports unfounded: restore",
+      "remove": "Remove the posts and keep on hold",
+      "removeConfirm": "Remove all of this traveller's posts and keep the profile on hold?"
+    },
+    "rules": {
+      "title": "Community rules and safety",
+      "intro": "The partner board connects travellers who don't know each other. These rules keep it pleasant and safe.",
+      "rules": {
+        "title": "Community rules",
+        "adults": "The board is for ages 18 and over only.",
+        "honest": "Write honestly about yourself and your plans. No fake profiles.",
+        "respect": "Respect everyone. No harassment, no pressure and no unwanted sexual messages. \"No\" is an answer.",
+        "noCommercial": "No ads, sales or recruiting for paid groups. Sharing costs between travellers is fine.",
+        "noPersonal": "No phone numbers, emails or links in posts. Swap details in the conversation, only when you feel comfortable.",
+        "report": "See something wrong? Report it. You can also block anyone with one click."
+      },
+      "tips": {
+        "title": "Safety tips",
+        "public": "Meet the first time in a public, well-lit place, in daylight if possible.",
+        "tell": "Tell someone close who you are meeting, where and when.",
+        "own": "Keep your passport, money and phone with you, and plan how to get back on your own.",
+        "money": "Don't transfer money in advance to someone you haven't met. Split costs on the spot, as they come.",
+        "trust": "Trust your instincts. If something feels wrong, you may cancel, even at the last minute.",
+        "leave": "In an emergency, call the local police and your embassy."
+      },
+      "how": {
+        "title": "How it works",
+        "visible": "Only signed-in travellers see the board. They see a display name, age, gender, languages and the text, never your email.",
+        "hidden": "Posters can choose to show a post only to a certain gender or age range.",
+        "reports": "A post reported by two different people is hidden at once. A traveller reported by three people, or by two from a conversation, is put on hold with all their posts. The site's administrators review and decide whether to restore or remove.",
+        "delete": "You can close or delete a post at any time. Deleting your account deletes your profile, posts and conversations."
+      },
+      "disclaimer": "TripZazu does not know its users and does not verify their identity. Who you travel and meet with is your decision and your responsibility."
+    },
+    "contact": "No phone numbers, emails or links here. You can swap details in the conversation once the request is accepted."
   }
 }

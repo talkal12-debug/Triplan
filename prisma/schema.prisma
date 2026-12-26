@@ -36,6 +36,15 @@ model User {
   sessions    Session[]
   comments    Comment[]
   votes       Vote[]
+
+  partnerProfile  PartnerProfile?
+  partnerPosts    PartnerPost[]
+  partnerRequests PartnerRequest[]
+  partnerMessages PartnerMessage[]
+  reportsMade     PartnerReport[]  @relation("reporter")
+  reportsAbout    PartnerReport[]  @relation("reported")
+  blocksMade      PartnerBlock[]   @relation("blocker")
+  blockedBy       PartnerBlock[]   @relation("blocked")
 }
 
 // --- Auth.js (milestone 8b). Shapes required by @auth/prisma-adapter. ---
@@ -185,8 +194,8 @@ model Activity {
 
 /// Point of interest. Seeded from data/pois/*.json, later also fetched from OSM / Google.
 model Place {
-  id                     String  @id // stable slug, e.g. "pt-lisbon-torre-de-belem"
-  externalId             String? @unique // "osm:way:123" | "google:ChIJ..."
+  id                     String   @id // stable slug, e.g. "pt-lisbon-torre-de-belem"
+  externalId             String?  @unique // "osm:way:123" | "google:ChIJ..."
   countryCode            String
   city                   String? // slug: lisbon | porto | rome | tokyo
   nameLocal              String
@@ -206,11 +215,11 @@ model Place {
   priceLevel             Int? // 0..4
   website                String?
   ticketUrl              String?
-  requiresAdvanceBooking Boolean @default(false)
-  dataQuality            String  @default("unverified") // verified | partial | unverified
+  requiresAdvanceBooking Boolean  @default(false)
+  dataQuality            String   @default("unverified") // verified | partial | unverified
   source                 String // seed | osm | google | user
   /// Bumped when the OSM import logic changes, so stale cache rows are refetched.
-  sourceVersion          Int     @default(1)
+  sourceVersion          Int      @default(1)
   wikidata               String?
   summary                String? /// JSON:Record<lang, { text, url }>
   updatedAt              DateTime @updatedAt
@@ -259,7 +268,7 @@ model VisitedPlace {
 
 /// Snapshot of REST Countries + Wikidata Hebrew labels (data/countries.json).
 model Country {
-  code        String @id // ISO 3166-1 alpha-2
+  code        String  @id // ISO 3166-1 alpha-2
   code3       String
   names       String /// JSON:Record<locale, string> plus "local"
   flag        String // emoji
@@ -274,4 +283,123 @@ model Country {
   region      String
   subregion   String?
   demo        Boolean @default(false) // one of the fully-seeded demo destinations
+}
+
+// --- Travel partners (2026-12-26). Signed-in adults only; see src/lib/partners. ---
+
+/// The public face of a traveller on the partner board: a display name, never the email.
+model PartnerProfile {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName     String
+  birthYear       Int
+  gender          String // female | male | other | undisclosed
+  languages       String /// JSON:string[] (ISO 639-1)
+  bio             String    @default("")
+  rulesAcceptedAt DateTime
+  /// Set when reports hide the traveller; cleared by the admin.
+  suspendedAt     DateTime?
+  /// Last time the inbox was opened, for the unread badge and digest mails.
+  inboxSeenAt     DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+/// "Looking for a partner": the whole trip, one city, one activity, shared costs, an evening or Shabbat, families, or a question.
+model PartnerPost {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind        String // trip | leg | activity | costs | meetup | shabbat | family | ask
+  /// The trip it was made from, if any (not exposed to others).
+  tripId      String?
+  countryCode String
+  /// Catalogue slug, or null for the whole country
+  citySlug    String?
+  /// Display names of the place: JSON:Record<locale,string> with "en"
+  cityNames   String
+  /// For activities: the catalogue place and its names
+  placeId     String?
+  placeNames  String? /// JSON:Record<locale,string>
+  /// costs: car | driver | taxi | tour | room
+  costItem    String?
+  startDate   DateTime
+  endDate     DateTime
+  text        String
+  /// Who the post is for: JSON:{ genders: string[], ageMin: number|null, ageMax: number|null, kidsAges: number[] }
+  wants       String
+  /// open | closed | hidden (reports) | removed (admin)
+  status      String   @default("open")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  requests PartnerRequest[]
+  reports  PartnerReport[]
+
+  @@index([countryCode, status, endDate])
+  @@index([userId])
+}
+
+/// A request to join a post; once accepted it is also the conversation.
+model PartnerRequest {
+  id              String      @id @default(cuid())
+  postId          String
+  post            PartnerPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  fromUserId      String
+  fromUser        User        @relation(fields: [fromUserId], references: [id], onDelete: Cascade)
+  message         String
+  status          String      @default("pending") // pending | accepted | declined | withdrawn | closed
+  /// Read marks for the unread counts: the post's author and the one who asked.
+  authorReadAt    DateTime?
+  requesterReadAt DateTime    @default(now())
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  messages PartnerMessage[]
+
+  @@unique([postId, fromUserId])
+  @@index([fromUserId])
+}
+
+model PartnerMessage {
+  id        String         @id @default(cuid())
+  requestId String
+  request   PartnerRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  senderId  String
+  sender    User           @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime       @default(now())
+
+  @@index([requestId, createdAt])
+}
+
+model PartnerReport {
+  id         String       @id @default(cuid())
+  reporterId String
+  reporter   User         @relation("reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  /// The traveller reported (always set: a post report is about its author too)
+  userId     String
+  user       User         @relation("reported", fields: [userId], references: [id], onDelete: Cascade)
+  postId     String?
+  post       PartnerPost? @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reason     String // harassment | fake | commercial | inappropriate | safety | other
+  note       String       @default("")
+  /// null until the admin looks at it
+  resolvedAt DateTime?
+  createdAt  DateTime     @default(now())
+
+  @@unique([reporterId, userId, postId])
+  @@index([resolvedAt])
+}
+
+model PartnerBlock {
+  id        String   @id @default(cuid())
+  blockerId String
+  blocker   User     @relation("blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User     @relation("blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
 }

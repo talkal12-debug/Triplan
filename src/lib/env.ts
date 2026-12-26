@@ -28,6 +28,8 @@ const envSchema = z.object({
   AUTH_EMAIL_FROM: z.string().optional(),
   /** Allow the on-screen magic link in production too (never on a public deployment). */
   AUTH_DEMO_LOGIN: z.enum(["true", "false"]).optional(),
+  /** Who may open the partner board's moderation page (comma-separated emails). Kept out of the code: the repo is public. */
+  ADMIN_EMAILS: z.string().optional(),
   NODE_ENV: z.enum(["development", "test", "production"]).optional(),
 });
 

@@ -26,7 +26,9 @@
     "myTrips": "Mis viajes",
     "privacy": "Política de privacidad",
     "accessibility": "Declaración de accesibilidad",
-    "cta": "Planear mi viaje"
+    "cta": "Planear mi viaje",
+    "partners": "Compañeros de viaje",
+    "unread": "{count, plural, one {# mensaje nuevo} other {# mensajes nuevos}}"
   },
   "theme": {
     "toggle": "Cambiar tema de color",
@@ -1287,7 +1289,8 @@
       "share": "Exportar y compartir",
       "journal": "Diario",
       "collab": "Compañeros",
-      "chat": "Asistente IA"
+      "chat": "Asistente IA",
+      "partners": "Compañeros"
     },
     "budget": {
       "title": "Presupuesto estimado",
@@ -1408,6 +1411,22 @@
       "offlineUnsupported": "Este navegador no permite guardar para usar sin conexión (o la app está en modo de desarrollo)",
       "offlineError": "La descarga falló: {message}",
       "installHint": "Consejo: instala TripZazu en la pantalla de inicio desde el menú del navegador para abrir el plan con un toque, incluso sin red."
+    },
+    "partners": {
+      "noPlan": "Cuando el itinerario esté listo, podrás buscar compañeros de viaje aquí.",
+      "intro": "¿Buscas a alguien con quien viajar? Publica para todo el viaje, una ciudad, una actividad, compartir coche, o una noche o Shabat. La publicación se abre con los datos de tu viaje ya rellenados, y puedes cambiarlos antes de publicar.",
+      "count": "{count, plural, one {Hay # publicación abierta} other {Hay # publicaciones abiertas}} de viajeros en este destino en tus fechas.",
+      "seeBoard": "Ir al tablón de compañeros",
+      "wholeTrip": "Compañero para todo el viaje",
+      "car": "Compartir coche y gastos",
+      "byCity": "Por ciudad",
+      "leg": "Compañero para este tramo",
+      "evening": "Quedada por la noche",
+      "shabbat": "Shabat",
+      "byActivity": "Para una actividad",
+      "chooseActivity": "Elige una actividad del itinerario",
+      "activity": "Buscar compañero para ella",
+      "privacy": "Los demás viajeros solo ven el destino, las fechas, lo que escribiste, tu nombre visible y tu edad. Tu itinerario y tu correo no se muestran."
     }
   },
   "print": {
@@ -1554,6 +1573,10 @@
     "changes": {
       "title": "Cambios en esta política",
       "body": "Si esta política cambia, la actualizaremos aquí junto con la fecha de arriba."
+    },
+    "partners": {
+      "title": "Compañeros de viaje",
+      "body": "Si abres un perfil de compañero, guardamos un nombre visible, el año de nacimiento (para comprobar que tienes 18 años o más y mostrar tu edad), el género, los idiomas y unas palabras sobre ti. Los demás viajeros con sesión iniciada solo ven el nombre, la edad, el género, los idiomas y el texto, nunca tu correo. También guardamos publicaciones, solicitudes, mensajes de las conversaciones, denuncias y bloqueos. Las denuncias solo las leen los administradores del sitio. Una publicación cuyas fechas ya pasaron sale del tablón. Al borrar una publicación se borran sus conversaciones, y al borrar tu cuenta se borra todo esto."
     }
   },
   "accessibility": {
@@ -1604,5 +1627,306 @@
     "reset": "Restablecer",
     "statement": "Declaración de accesibilidad",
     "close": "Cerrar"
+  },
+  "partners": {
+    "title": "Compañeros de viaje",
+    "intro": "Encuentra viajeros que estarán en el mismo lugar los mismos días: para todo el viaje, una parte, una actividad, compartir gastos, una noche o Shabat.",
+    "loading": "Cargando…",
+    "backToBoard": "Tablón de compañeros",
+    "footerSafety": "¿Vas a quedar con gente que no conoces? Empieza en un lugar público y avisa siempre a alguien cercano de adónde vas.",
+    "safetyLink": "Normas de la comunidad y seguridad",
+    "editProfile": "Mi perfil",
+    "newPost": "Nueva publicación",
+    "suspended": "Tu perfil está en pausa hasta que revisemos las denuncias recibidas. Mientras tanto, tus publicaciones están ocultas.",
+    "byYou": "Tu publicación",
+    "byline": "{name}, {age}",
+    "pendingCount": "{count, plural, one {# solicitud en espera} other {# solicitudes en espera}}",
+    "guest": {
+      "body": "El tablón de compañeros solo está abierto a viajeros con sesión iniciada, así que todo el que publica o escribe tiene una cuenta.",
+      "point1": "Encuentra viajeros en el mismo destino en las mismas fechas, aunque sea para un día o una actividad.",
+      "point2": "Comparte coche, conductor o tour, o encuentra compañía para una noche o Shabat.",
+      "point3": "Las conversaciones se quedan dentro del sitio. Tu correo nunca se muestra a nadie.",
+      "signIn": "Iniciar sesión"
+    },
+    "tabs": {
+      "matches": "Coincidencias con mis viajes",
+      "search": "Buscar",
+      "mine": "Mis publicaciones",
+      "inbox": "Conversaciones"
+    },
+    "matches": {
+      "noTrips": "Aún no tienes ningún viaje guardado en tu cuenta. Cuando crees uno, aquí aparecerán los viajeros que estén en los mismos lugares los mismos días.",
+      "plan": "Planificar un viaje",
+      "hint": "Publicaciones en el mismo país en días que coinciden con tus viajes. Primero aparecen las de la misma ciudad.",
+      "empty": "Todavía no hay publicaciones que coincidan con tus viajes. Puedes publicar la tuya y esperar a que te escriban."
+    },
+    "search": {
+      "empty": "Ninguna publicación coincide con esta búsqueda. Prueba con fechas más amplias u otra ciudad."
+    },
+    "mine": {
+      "empty": "Todavía no has publicado nada."
+    },
+    "inbox": {
+      "empty": "Aún no hay conversaciones. Cuando alguien responda a tu publicación, o tú respondas a la de otra persona, la conversación aparecerá aquí.",
+      "youAsked": "Le escribiste tú",
+      "theyAsked": "Te escribió"
+    },
+    "filters": {
+      "country": "País",
+      "any": "Cualquiera",
+      "city": "Ciudad",
+      "anyCity": "Todas las ciudades",
+      "kind": "Tipo de compañía",
+      "from": "Desde",
+      "to": "Hasta",
+      "gender": "Género de quien publica"
+    },
+    "kinds": {
+      "trip": {
+        "short": "Todo el viaje",
+        "title": "Compañero para todo el viaje",
+        "desc": "Viajar juntos de principio a fin."
+      },
+      "leg": {
+        "short": "Parte del viaje",
+        "title": "Compañero para una ciudad o unos días",
+        "desc": "Solo una parte del viaje, como los días en una ciudad."
+      },
+      "activity": {
+        "short": "Actividad",
+        "title": "Compañero para una actividad",
+        "desc": "Una caminata, un tour, una inmersión, un espectáculo, un día en un parque."
+      },
+      "costs": {
+        "short": "Gastos compartidos",
+        "title": "Compartir coche, conductor o tour",
+        "desc": "Divide el precio de un coche, un conductor, un taxi, un tour privado o una habitación."
+      },
+      "meetup": {
+        "short": "Quedada nocturna",
+        "title": "Una quedada por la noche",
+        "desc": "Cena, un bar, un mercado nocturno o simplemente pasar el rato."
+      },
+      "shabbat": {
+        "short": "Shabat",
+        "title": "Comida de Shabat o de fiesta",
+        "desc": "Kidush y una comida compartida con otros viajeros."
+      },
+      "family": {
+        "short": "Familias",
+        "title": "Familia busca familia",
+        "desc": "Familias con niños de edades parecidas, para salir juntos."
+      },
+      "ask": {
+        "short": "Pregunta a alguien allí",
+        "title": "Pregunta a alguien que está o estuvo allí",
+        "desc": "Pide un consejo a un viajero que ya está en el destino."
+      }
+    },
+    "costItems": {
+      "car": "Coche de alquiler",
+      "driver": "Conductor",
+      "taxi": "Taxi",
+      "tour": "Tour privado",
+      "room": "Habitación"
+    },
+    "status": {
+      "open": "Abierta",
+      "closed": "Cerrada",
+      "hidden": "Oculta para revisión",
+      "removed": "Eliminada"
+    },
+    "requestStatus": {
+      "pending": "Esperando respuesta",
+      "accepted": "Aceptada, ya podéis hablar",
+      "declined": "No aceptada",
+      "withdrawn": "Retirada",
+      "closed": "Conversación terminada"
+    },
+    "genders": {
+      "female": "Mujer",
+      "male": "Hombre",
+      "other": "Otro",
+      "undisclosed": "Prefiero no decirlo"
+    },
+    "langs": {
+      "he": "Hebreo",
+      "en": "Inglés",
+      "ar": "Árabe",
+      "ru": "Ruso",
+      "es": "Español",
+      "fr": "Francés",
+      "de": "Alemán",
+      "it": "Italiano",
+      "pt": "Portugués",
+      "ja": "Japonés",
+      "zh": "Chino",
+      "hi": "Hindi"
+    },
+    "profile": {
+      "firstTitle": "Antes de empezar: tu perfil de compañero",
+      "title": "Perfil de compañero",
+      "intro": "Esto es lo que ven de ti los demás viajeros. Tu correo nunca se muestra.",
+      "displayName": "Nombre visible",
+      "displayNameHint": "Un nombre o apodo. Sin apellido, teléfono ni enlaces.",
+      "birthYear": "Año de nacimiento",
+      "birthYearHint": "El tablón está abierto a partir de los 18 años. Los demás solo ven tu edad.",
+      "tooYoung": "El tablón de compañeros es solo para mayores de 18 años.",
+      "gender": "Género",
+      "genderHint": "Quien publica puede buscar compañeros de un género concreto. Si no lo indicas, no verás esas publicaciones.",
+      "languages": "Idiomas que hablo",
+      "bio": "Unas palabras sobre mí",
+      "bioPlaceholder": "Por ejemplo: me encantan las caminatas y madrugar, no bebo, hago muchas fotos.",
+      "bioHint": "Sin teléfono, correo ni enlaces. Puedes intercambiar datos en la conversación cuando te sientas con confianza.",
+      "acceptRules": "He leído y acepto las <link>normas de la comunidad y las pautas de seguridad</link>, y tengo 18 años o más.",
+      "saving": "Guardando…",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "error": "No se pudo guardar. Inténtalo de nuevo."
+    },
+    "form": {
+      "title": "Nueva publicación: busco compañero",
+      "intro": "Unos pocos datos, y los viajeros que estén en el mismo destino los mismos días podrán escribirte.",
+      "kind": "¿Qué tipo de compañero buscas?",
+      "country": "País",
+      "choose": "Elige…",
+      "city": "Ciudad",
+      "wholeCountry": "Todo el país",
+      "activity": "Actividad",
+      "activityPlaceholder": "Por ejemplo: una caminata al amanecer, snorkel en Phi Phi",
+      "costItem": "¿Qué compartes?",
+      "kids": "Edades de los niños",
+      "kidsPlaceholder": "Por ejemplo: 5, 8",
+      "date": "Fecha",
+      "from": "Desde",
+      "to": "Hasta",
+      "text": "¿Qué deberían saber los demás?",
+      "placeholders": {
+        "trip": "Por ejemplo: pareja de treintañeros, ritmo tranquilo, mucha naturaleza y comida callejera. Buscamos una pareja o un viajero para compartir coche y alojamiento.",
+        "leg": "Por ejemplo: estaré 4 días en la ciudad y me gustaría tener compañía para hacer turismo de día y salir a comer por la noche.",
+        "activity": "Por ejemplo: quiero hacer la caminata por la mañana y busco 1-2 personas más para no ir por mi cuenta.",
+        "costs": "Por ejemplo: alquilo un coche 3 días para recorrer la isla, hay sitio para 2 más. Dividimos gasolina y alquiler.",
+        "meetup": "Por ejemplo: busco compañía para cenar y luego ir a un bar.",
+        "shabbat": "Por ejemplo: me encantaría unirme a una cena de Shabat o recibir a gente para el kidush en nuestro apartamento.",
+        "family": "Por ejemplo: familia con dos niños de 5 y 8 años, buscamos otra familia para la piscina y el zoo.",
+        "ask": "Por ejemplo: ¿alguien por la zona? Tengo una pregunta sobre cómo llegar desde el aeropuerto y la mejor zona para alojarse."
+      },
+      "textHint": "Sin teléfono, correo ni enlaces. Quien esté interesado envía una solicitud, y tú decides si la aceptas.",
+      "wants": "¿A quién buscas? (opcional)",
+      "wantsHint": "Si no eliges nada, todos pueden verla y escribir. Si eliges, la publicación solo se muestra a quienes encajen.",
+      "ages": "Edades",
+      "ageMin": "Edad mínima",
+      "ageMax": "Edad máxima",
+      "privacy": "Se muestra: el destino, las fechas, el texto, tu nombre visible y tu edad. No se muestra: tu correo ni tu itinerario completo.",
+      "publishing": "Publicando…",
+      "publish": "Publicar",
+      "error": "No se pudo publicar. Revisa los datos e inténtalo de nuevo.",
+      "limit": "Puedes tener hasta 10 publicaciones abiertas. Cierra primero una antigua."
+    },
+    "detail": {
+      "title": "Publicación de compañero",
+      "missing": "No se encontró la publicación. Puede que se haya cerrado o eliminado, o que no esté dirigida a tu perfil.",
+      "back": "Volver al tablón",
+      "kids": "Edades de los niños: {ages}",
+      "lookingFor": "Busca:",
+      "about": "Quién publica",
+      "openChat": "Abrir la conversación",
+      "withdraw": "Retirar la solicitud",
+      "requestLabel": "Unas palabras para quien publicó",
+      "requestPlaceholder": "Por ejemplo: estoy allí los mismos días, me encantan las caminatas, me encantaría unirme.",
+      "requestHint": "Cuando se acepte la solicitud, se abrirá una conversación dentro del sitio. Tu correo no se revela.",
+      "sendRequest": "Pedir unirme",
+      "error": "No se pudo enviar. Inténtalo de nuevo.",
+      "requests": "Solicitudes para unirse",
+      "noRequests": "Aún no hay solicitudes. Los viajeros que vean la publicación pueden escribirte.",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "close": "Cerrar la publicación",
+      "reopen": "Reabrir",
+      "deleteConfirm": "¿Eliminar la publicación y todas sus conversaciones? No se puede deshacer.",
+      "delete": "Eliminar"
+    },
+    "safety": {
+      "report": "Denunciar",
+      "block": "Bloquear",
+      "blockConfirm": "¿Bloquear? Ya no os veréis, y vuestras conversaciones se cerrarán.",
+      "reason": "¿Qué ha pasado?",
+      "reasons": {
+        "harassment": "Acoso o comportamiento amenazante",
+        "fake": "Perfil falso o engañoso",
+        "commercial": "Publicidad o venta",
+        "inappropriate": "Contenido inapropiado",
+        "safety": "Problema de seguridad",
+        "other": "Otro"
+      },
+      "note": "Detalles",
+      "notePlaceholder": "Detalles que nos ayuden a revisarlo (opcional)",
+      "reportHint": "Las denuncias solo llegan a los administradores del sitio. Una publicación denunciada por dos personas se oculta hasta que la revisemos.",
+      "send": "Enviar denuncia",
+      "reported": "Gracias. Hemos recibido la denuncia y la revisaremos.",
+      "blocked": "Bloqueado. Ya no os veréis."
+    },
+    "chat": {
+      "title": "Conversación",
+      "missing": "No se encontró la conversación.",
+      "back": "A las conversaciones",
+      "waiting": "Tu solicitud se ha enviado. La conversación se abrirá cuando quien publicó la acepte.",
+      "theyAsk": "Pide unirse:",
+      "accept": "Aceptar y abrir la conversación",
+      "decline": "Rechazar",
+      "tip": "Consejo: no envíes dinero por adelantado a alguien que no conoces, y queda la primera vez en un lugar público.",
+      "youWrote": "Escribiste en tu solicitud:",
+      "theyWrote": "{name} escribió en la solicitud:",
+      "placeholder": "Escribe un mensaje…",
+      "send": "Enviar",
+      "closed": "La conversación ha terminado.",
+      "error": "El mensaje no se envió. Inténtalo de nuevo.",
+      "limit": "Muchos mensajes en poco tiempo. Podrás seguir en unos minutos.",
+      "end": "Terminar la conversación",
+      "endConfirm": "¿Terminar la conversación? Ya no se podrán enviar más mensajes en ella."
+    },
+    "admin": {
+      "title": "Denuncias por revisar",
+      "forbidden": "Esta página es solo para los administradores del sitio.",
+      "empty": "No hay denuncias abiertas.",
+      "suspended": "En pausa",
+      "since": "Miembro desde {date}",
+      "reports": "{count, plural, one {# denuncia} other {# denuncias}}",
+      "posts": "Publicaciones recientes",
+      "restore": "Denuncias infundadas: restaurar",
+      "remove": "Eliminar las publicaciones y mantener en pausa",
+      "removeConfirm": "¿Eliminar todas las publicaciones de este viajero y mantener el perfil en pausa?"
+    },
+    "rules": {
+      "title": "Normas de la comunidad y seguridad",
+      "intro": "El tablón de compañeros conecta a viajeros que no se conocen. Estas normas lo mantienen agradable y seguro.",
+      "rules": {
+        "title": "Normas de la comunidad",
+        "adults": "El tablón es solo para mayores de 18 años.",
+        "honest": "Escribe con sinceridad sobre ti y tus planes. Nada de perfiles falsos.",
+        "respect": "Respeta a todos. Nada de acoso, presiones ni mensajes sexuales no deseados. \"No\" es una respuesta.",
+        "noCommercial": "Nada de anuncios, ventas ni captación para grupos de pago. Compartir gastos entre viajeros está bien.",
+        "noPersonal": "Nada de teléfonos, correos ni enlaces en las publicaciones. Intercambia datos en la conversación, solo cuando te sientas con confianza.",
+        "report": "¿Ves algo que no está bien? Denúncialo. También puedes bloquear a cualquiera con un clic."
+      },
+      "tips": {
+        "title": "Consejos de seguridad",
+        "public": "La primera vez, queda en un lugar público y bien iluminado, de día si es posible.",
+        "tell": "Cuéntale a alguien cercano con quién vas a quedar, dónde y cuándo.",
+        "own": "Lleva contigo el pasaporte, el dinero y el móvil, y planifica cómo volver por tu cuenta.",
+        "money": "No transfieras dinero por adelantado a alguien que no conoces. Divide los gastos en el momento, según surjan.",
+        "trust": "Confía en tu instinto. Si algo no te cuadra, puedes cancelar, incluso en el último momento.",
+        "leave": "En caso de emergencia, llama a la policía local y a tu embajada."
+      },
+      "how": {
+        "title": "Cómo funciona",
+        "visible": "Solo los viajeros con sesión iniciada ven el tablón. Ven un nombre visible, la edad, el género, los idiomas y el texto, nunca tu correo.",
+        "hidden": "Quien publica puede elegir mostrar una publicación solo a un género o rango de edad concreto.",
+        "reports": "Un anuncio denunciado por dos personas distintas se oculta enseguida. Un viajero denunciado por tres personas, o por dos desde una conversación, queda en pausa con todos sus anuncios. Los administradores revisan y deciden si restaurar o eliminar.",
+        "delete": "Puedes cerrar o eliminar una publicación en cualquier momento. Al borrar tu cuenta se borran tu perfil, tus publicaciones y tus conversaciones."
+      },
+      "disclaimer": "TripZazu no conoce a sus usuarios ni verifica su identidad. Con quién viajas y quedas es tu decisión y tu responsabilidad."
+    },
+    "contact": "Aquí no se permiten teléfonos, correos ni enlaces. Podéis intercambiar datos en la conversación cuando se acepte la solicitud."
   }
 }

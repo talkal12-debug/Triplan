@@ -26,7 +26,9 @@
     "myTrips": "Meine Reisen",
     "privacy": "Datenschutzerklärung",
     "accessibility": "Erklärung zur Barrierefreiheit",
-    "cta": "Reise planen"
+    "cta": "Reise planen",
+    "partners": "Reisepartner",
+    "unread": "{count, plural, one {# neue Nachricht} other {# neue Nachrichten}}"
   },
   "theme": {
     "toggle": "Farbschema wechseln",
@@ -1287,7 +1289,8 @@
       "share": "Export & Teilen",
       "journal": "Tagebuch",
       "collab": "Mitreisende",
-      "chat": "KI-Assistent"
+      "chat": "KI-Assistent",
+      "partners": "Partner"
     },
     "budget": {
       "title": "Geschätztes Budget",
@@ -1408,6 +1411,22 @@
       "offlineUnsupported": "Dieser Browser unterstützt kein Offline-Speichern (oder die App läuft im Entwicklungsmodus)",
       "offlineError": "Download fehlgeschlagen: {message}",
       "installHint": "Tipp: Installieren Sie TripZazu über das Browsermenü auf dem Startbildschirm, um den Plan mit einem Tipp zu öffnen, auch ohne Netz."
+    },
+    "partners": {
+      "noPlan": "Sobald die Reiseroute steht, kannst du hier nach Reisepartnern suchen.",
+      "intro": "Suchst du jemanden zum Mitreisen? Poste für die ganze Reise, eine Stadt, eine Aktivität, eine Mitfahrgelegenheit, einen Abend oder Schabbat. Der Beitrag ist schon mit den Details deiner Reise ausgefüllt, und du kannst sie vor dem Veröffentlichen ändern.",
+      "count": "{count, plural, one {Es gibt # offenen Beitrag} other {Es gibt # offene Beiträge}} von Reisenden an diesem Reiseziel zu deinen Daten.",
+      "seeBoard": "Zur Partner-Pinnwand",
+      "wholeTrip": "Partner für die ganze Reise",
+      "car": "Auto und Kosten teilen",
+      "byCity": "Nach Stadt",
+      "leg": "Partner für diesen Abschnitt",
+      "evening": "Abendtreffen",
+      "shabbat": "Schabbat",
+      "byActivity": "Für eine Aktivität",
+      "chooseActivity": "Wähle eine Aktivität aus der Reiseroute",
+      "activity": "Partner dafür finden",
+      "privacy": "Andere Reisende sehen nur Reiseziel, Daten, deinen Text, deinen Anzeigenamen und dein Alter. Deine Reiseroute und deine E-Mail-Adresse werden nicht angezeigt."
     }
   },
   "print": {
@@ -1554,6 +1573,10 @@
     "changes": {
       "title": "Änderungen dieser Erklärung",
       "body": "Wenn sich diese Erklärung ändert, aktualisieren wir sie hier, zusammen mit dem Datum oben."
+    },
+    "partners": {
+      "title": "Reisepartner",
+      "body": "Wenn du ein Partnerprofil anlegst, speichern wir einen Anzeigenamen, dein Geburtsjahr (um zu prüfen, dass du mindestens 18 bist, und um dein Alter anzuzeigen), dein Geschlecht, deine Sprachen und ein paar Worte über dich. Andere angemeldete Reisende sehen nur Name, Alter, Geschlecht, Sprachen und Text, nie deine E-Mail-Adresse. Außerdem speichern wir Beiträge, Anfragen, Nachrichten aus Unterhaltungen, Meldungen und Blockierungen. Meldungen werden nur von den Administratoren der Website gelesen. Ein Beitrag, dessen Daten vorbei sind, verschwindet von der Pinnwand. Wenn du einen Beitrag löschst, werden seine Unterhaltungen gelöscht, und wenn du dein Konto löschst, wird all das gelöscht."
     }
   },
   "accessibility": {
@@ -1604,5 +1627,306 @@
     "reset": "Zurücksetzen",
     "statement": "Erklärung zur Barrierefreiheit",
     "close": "Schließen"
+  },
+  "partners": {
+    "title": "Reisepartner",
+    "intro": "Finde Reisende, die zur gleichen Zeit am gleichen Ort sind: für die ganze Reise, einen Teil davon, eine Aktivität, zum Kostenteilen, für einen Abend oder Schabbat.",
+    "loading": "Wird geladen…",
+    "backToBoard": "Partner-Pinnwand",
+    "footerSafety": "Du triffst Leute, die du nicht kennst? Fang an einem öffentlichen Ort an und sag immer einer nahestehenden Person, wohin du gehst.",
+    "safetyLink": "Community-Regeln und Sicherheit",
+    "editProfile": "Mein Profil",
+    "newPost": "Neuer Beitrag",
+    "suspended": "Dein Profil ist pausiert, bis wir eingegangene Meldungen geprüft haben. Deine Beiträge sind so lange ausgeblendet.",
+    "byYou": "Dein Beitrag",
+    "byline": "{name}, {age}",
+    "pendingCount": "{count, plural, one {# Anfrage wartet} other {# Anfragen warten}}",
+    "guest": {
+      "body": "Die Partner-Pinnwand steht nur angemeldeten Reisenden offen, also hat jeder, der postet oder schreibt, ein Konto.",
+      "point1": "Finde Reisende am gleichen Reiseziel zu den gleichen Daten, auch nur für einen Tag oder eine Aktivität.",
+      "point2": "Teile ein Auto, einen Fahrer oder eine Tour, oder finde Gesellschaft für einen Abend oder Schabbat.",
+      "point3": "Unterhaltungen bleiben auf der Website. Deine E-Mail-Adresse wird niemandem angezeigt.",
+      "signIn": "Anmelden"
+    },
+    "tabs": {
+      "matches": "Treffer für meine Reisen",
+      "search": "Suche",
+      "mine": "Meine Beiträge",
+      "inbox": "Unterhaltungen"
+    },
+    "matches": {
+      "noTrips": "In deinem Konto ist noch keine Reise gespeichert. Sobald du eine erstellst, erscheinen hier Reisende, die zur gleichen Zeit an den gleichen Orten sind.",
+      "plan": "Reise planen",
+      "hint": "Beiträge im gleichen Land an Tagen, die sich mit deinen Reisen überschneiden. Die gleiche Stadt kommt zuerst.",
+      "empty": "Noch keine Beiträge passen zu deinen Reisen. Du kannst selbst einen veröffentlichen und abwarten, bis dir jemand schreibt."
+    },
+    "search": {
+      "empty": "Keine Beiträge passen zu dieser Suche. Probier einen größeren Zeitraum oder eine andere Stadt."
+    },
+    "mine": {
+      "empty": "Du hast noch keine Beiträge veröffentlicht."
+    },
+    "inbox": {
+      "empty": "Noch keine Unterhaltungen. Wenn jemand auf deinen Beitrag antwortet oder du auf einen anderen, erscheint die Unterhaltung hier.",
+      "youAsked": "Du hast geschrieben",
+      "theyAsked": "Dir wurde geschrieben"
+    },
+    "filters": {
+      "country": "Land",
+      "any": "Alle",
+      "city": "Stadt",
+      "anyCity": "Alle Städte",
+      "kind": "Art der Partnerschaft",
+      "from": "Von",
+      "to": "Bis",
+      "gender": "Geschlecht der Person, die postet"
+    },
+    "kinds": {
+      "trip": {
+        "short": "Ganze Reise",
+        "title": "Partner für die ganze Reise",
+        "desc": "Von Anfang bis Ende zusammen reisen."
+      },
+      "leg": {
+        "short": "Teil der Reise",
+        "title": "Partner für eine Stadt oder ein paar Tage",
+        "desc": "Nur ein Teil der Reise, etwa die Tage in einer Stadt."
+      },
+      "activity": {
+        "short": "Aktivität",
+        "title": "Partner für eine Aktivität",
+        "desc": "Eine Wanderung, eine Tour, ein Tauchgang, eine Show, ein Tag im Park."
+      },
+      "costs": {
+        "short": "Kosten teilen",
+        "title": "Auto, Fahrer oder Tour teilen",
+        "desc": "Teilt euch den Preis für ein Auto, einen Fahrer, ein Taxi, eine Privattour oder ein Zimmer."
+      },
+      "meetup": {
+        "short": "Abendtreffen",
+        "title": "Ein Treffen am Abend",
+        "desc": "Abendessen, eine Bar, ein Nachtmarkt oder einfach zusammen abhängen."
+      },
+      "shabbat": {
+        "short": "Schabbat",
+        "title": "Schabbat- oder Feiertagsessen",
+        "desc": "Kiddusch und ein gemeinsames Essen mit anderen Reisenden."
+      },
+      "family": {
+        "short": "Familien",
+        "title": "Familie sucht Familie",
+        "desc": "Familien mit Kindern in ähnlichem Alter, für gemeinsame Ausflüge."
+      },
+      "ask": {
+        "short": "Jemanden vor Ort fragen",
+        "title": "Jemanden fragen, der dort ist oder war",
+        "desc": "Frag eine Person, die schon am Reiseziel ist, nach einem Tipp."
+      }
+    },
+    "costItems": {
+      "car": "Mietwagen",
+      "driver": "Fahrer",
+      "taxi": "Taxi",
+      "tour": "Privattour",
+      "room": "Zimmer"
+    },
+    "status": {
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "hidden": "Zur Prüfung ausgeblendet",
+      "removed": "Entfernt"
+    },
+    "requestStatus": {
+      "pending": "Wartet auf Antwort",
+      "accepted": "Angenommen, ihr könnt schreiben",
+      "declined": "Nicht angenommen",
+      "withdrawn": "Zurückgezogen",
+      "closed": "Unterhaltung beendet"
+    },
+    "genders": {
+      "female": "Frau",
+      "male": "Mann",
+      "other": "Divers",
+      "undisclosed": "Keine Angabe"
+    },
+    "langs": {
+      "he": "Hebräisch",
+      "en": "Englisch",
+      "ar": "Arabisch",
+      "ru": "Russisch",
+      "es": "Spanisch",
+      "fr": "Französisch",
+      "de": "Deutsch",
+      "it": "Italienisch",
+      "pt": "Portugiesisch",
+      "ja": "Japanisch",
+      "zh": "Chinesisch",
+      "hi": "Hindi"
+    },
+    "profile": {
+      "firstTitle": "Bevor es losgeht: dein Partnerprofil",
+      "title": "Partnerprofil",
+      "intro": "Das sehen andere Reisende von dir. Deine E-Mail-Adresse wird nie angezeigt.",
+      "displayName": "Anzeigename",
+      "displayNameHint": "Ein Vorname oder Spitzname. Kein Nachname, keine Telefonnummer, keine Links.",
+      "birthYear": "Geburtsjahr",
+      "birthYearHint": "Die Pinnwand ist ab 18 Jahren. Andere sehen nur dein Alter.",
+      "tooYoung": "Die Partner-Pinnwand ist nur für Personen ab 18 Jahren.",
+      "gender": "Geschlecht",
+      "genderHint": "Wer postet, kann Partner eines bestimmten Geschlechts suchen. Wenn du keine Angabe machst, siehst du solche Beiträge nicht.",
+      "languages": "Sprachen, die ich spreche",
+      "bio": "Ein paar Worte über mich",
+      "bioPlaceholder": "Zum Beispiel: liebe Wanderungen und frühe Morgen, trinke keinen Alkohol, mache viele Fotos.",
+      "bioHint": "Keine Telefonnummer, E-Mail-Adresse oder Links. Kontaktdaten kannst du in der Unterhaltung austauschen, sobald du dich wohlfühlst.",
+      "acceptRules": "Ich habe die <link>Community-Regeln und Sicherheitshinweise</link> gelesen und akzeptiere sie, und ich bin mindestens 18 Jahre alt.",
+      "saving": "Wird gespeichert…",
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "error": "Speichern fehlgeschlagen. Bitte versuch es noch einmal."
+    },
+    "form": {
+      "title": "Neuer Beitrag: Partner gesucht",
+      "intro": "Ein paar Angaben, und Reisende, die zur gleichen Zeit am gleichen Reiseziel sind, können dir schreiben.",
+      "kind": "Was für einen Partner suchst du?",
+      "country": "Land",
+      "choose": "Auswählen…",
+      "city": "Stadt",
+      "wholeCountry": "Das ganze Land",
+      "activity": "Aktivität",
+      "activityPlaceholder": "Zum Beispiel: eine Wanderung zum Sonnenaufgang, Schnorcheln auf Phi Phi",
+      "costItem": "Was möchtest du teilen?",
+      "kids": "Alter der Kinder",
+      "kidsPlaceholder": "Zum Beispiel: 5, 8",
+      "date": "Datum",
+      "from": "Von",
+      "to": "Bis",
+      "text": "Was sollten andere wissen?",
+      "placeholders": {
+        "trip": "Zum Beispiel: Paar in den 30ern, entspanntes Tempo, viel Natur und Streetfood. Wir suchen ein Paar oder eine Person, um Auto und Unterkünfte zu teilen.",
+        "leg": "Zum Beispiel: Ich bin 4 Tage in der Stadt und hätte gern Gesellschaft für Sightseeing tagsüber und Essen am Abend.",
+        "activity": "Zum Beispiel: Ich will die Wanderung morgens machen und suche 1-2 weitere Leute, damit ich nicht allein gehe.",
+        "costs": "Zum Beispiel: Ich miete für 3 Tage ein Auto für die Insel, Platz für 2 weitere. Benzin und Miete teilen wir.",
+        "meetup": "Zum Beispiel: Ich suche Gesellschaft zum Abendessen und danach für eine Bar.",
+        "shabbat": "Zum Beispiel: Wir kommen gern zu einem Schabbat-Essen oder laden zum Kiddusch in unsere Wohnung ein.",
+        "family": "Zum Beispiel: Familie mit zwei Kindern (5 und 8), wir suchen eine Familie für Pool und Zoo.",
+        "ask": "Zum Beispiel: Ist jemand in der Gegend? Eine Frage zum Weg vom Flughafen und zur besten Gegend zum Übernachten."
+      },
+      "textHint": "Keine Telefonnummer, E-Mail-Adresse oder Links. Wer Interesse hat, schickt eine Anfrage, und du entscheidest, ob du sie annimmst.",
+      "wants": "Wen suchst du? (optional)",
+      "wantsHint": "Ohne Auswahl können alle den Beitrag sehen und schreiben. Mit Auswahl wird er nur denen angezeigt, die passen.",
+      "ages": "Alter",
+      "ageMin": "Mindestalter",
+      "ageMax": "Höchstalter",
+      "privacy": "Angezeigt: Reiseziel, Daten, Text, dein Anzeigename und dein Alter. Nicht angezeigt: deine E-Mail-Adresse, deine vollständige Reiseroute.",
+      "publishing": "Wird veröffentlicht…",
+      "publish": "Beitrag veröffentlichen",
+      "error": "Veröffentlichen fehlgeschlagen. Bitte prüf die Angaben und versuch es noch einmal.",
+      "limit": "Du kannst bis zu 10 offene Beiträge haben. Schließ zuerst einen alten."
+    },
+    "detail": {
+      "title": "Partnerbeitrag",
+      "missing": "Beitrag nicht gefunden. Vielleicht wurde er geschlossen oder gelöscht, oder er ist nicht für dein Profil bestimmt.",
+      "back": "Zurück zur Pinnwand",
+      "kids": "Alter der Kinder: {ages}",
+      "lookingFor": "Gesucht:",
+      "about": "Wer gepostet hat",
+      "openChat": "Unterhaltung öffnen",
+      "withdraw": "Anfrage zurückziehen",
+      "requestLabel": "Ein paar Worte an die Person, die gepostet hat",
+      "requestPlaceholder": "Zum Beispiel: Ich bin an den gleichen Tagen dort, liebe Wanderungen und wäre gern dabei.",
+      "requestHint": "Sobald die Anfrage angenommen ist, öffnet sich eine Unterhaltung auf der Website. Deine E-Mail-Adresse wird nicht angezeigt.",
+      "sendRequest": "Mitmachen anfragen",
+      "error": "Senden fehlgeschlagen. Bitte versuch es noch einmal.",
+      "requests": "Anfragen zum Mitmachen",
+      "noRequests": "Noch keine Anfragen. Reisende, die den Beitrag sehen, können dir schreiben.",
+      "accept": "Annehmen",
+      "decline": "Ablehnen",
+      "close": "Beitrag schließen",
+      "reopen": "Wieder öffnen",
+      "deleteConfirm": "Beitrag und alle zugehörigen Unterhaltungen löschen? Das lässt sich nicht rückgängig machen.",
+      "delete": "Löschen"
+    },
+    "safety": {
+      "report": "Melden",
+      "block": "Blockieren",
+      "blockConfirm": "Blockieren? Ihr seht euch dann nicht mehr, und eure Unterhaltungen werden geschlossen.",
+      "reason": "Was ist passiert?",
+      "reasons": {
+        "harassment": "Belästigung oder bedrohliches Verhalten",
+        "fake": "Falsches oder irreführendes Profil",
+        "commercial": "Werbung oder Verkauf",
+        "inappropriate": "Unangemessene Inhalte",
+        "safety": "Sicherheitsbedenken",
+        "other": "Sonstiges"
+      },
+      "note": "Details",
+      "notePlaceholder": "Details, die uns bei der Prüfung helfen (optional)",
+      "reportHint": "Meldungen gehen nur an die Administratoren der Website. Ein Beitrag, der von zwei Personen gemeldet wird, wird bis zu unserer Prüfung ausgeblendet.",
+      "send": "Meldung senden",
+      "reported": "Danke. Wir haben die Meldung erhalten und prüfen sie.",
+      "blocked": "Blockiert. Ihr seht euch nicht mehr."
+    },
+    "chat": {
+      "title": "Unterhaltung",
+      "missing": "Unterhaltung nicht gefunden.",
+      "back": "Zu den Unterhaltungen",
+      "waiting": "Deine Anfrage wurde gesendet. Die Unterhaltung öffnet sich, sobald die Person, die gepostet hat, sie annimmt.",
+      "theyAsk": "Möchte mitmachen:",
+      "accept": "Annehmen und Unterhaltung öffnen",
+      "decline": "Ablehnen",
+      "tip": "Tipp: Schick niemandem, den du noch nicht getroffen hast, vorab Geld, und trefft euch beim ersten Mal an einem öffentlichen Ort.",
+      "youWrote": "Das hast du in deiner Anfrage geschrieben:",
+      "theyWrote": "{name} hat in der Anfrage geschrieben:",
+      "placeholder": "Nachricht schreiben…",
+      "send": "Senden",
+      "closed": "Die Unterhaltung ist beendet.",
+      "error": "Die Nachricht wurde nicht gesendet. Bitte versuch es noch einmal.",
+      "limit": "Viele Nachrichten in kurzer Zeit. In ein paar Minuten kannst du weiterschreiben.",
+      "end": "Unterhaltung beenden",
+      "endConfirm": "Unterhaltung beenden? Danach können keine Nachrichten mehr gesendet werden."
+    },
+    "admin": {
+      "title": "Zu prüfende Meldungen",
+      "forbidden": "Diese Seite ist nur für die Administratoren der Website.",
+      "empty": "Keine offenen Meldungen.",
+      "suspended": "Pausiert",
+      "since": "Mitglied seit {date}",
+      "reports": "{count, plural, one {# Meldung} other {# Meldungen}}",
+      "posts": "Neueste Beiträge",
+      "restore": "Meldungen unbegründet: wiederherstellen",
+      "remove": "Beiträge entfernen und pausiert lassen",
+      "removeConfirm": "Alle Beiträge dieser Person entfernen und das Profil pausiert lassen?"
+    },
+    "rules": {
+      "title": "Community-Regeln und Sicherheit",
+      "intro": "Die Partner-Pinnwand bringt Reisende zusammen, die sich nicht kennen. Diese Regeln sorgen dafür, dass es angenehm und sicher bleibt.",
+      "rules": {
+        "title": "Community-Regeln",
+        "adults": "Die Pinnwand ist nur für Personen ab 18 Jahren.",
+        "honest": "Schreib ehrlich über dich und deine Pläne. Keine Fake-Profile.",
+        "respect": "Respektiere alle. Keine Belästigung, kein Druck und keine unerwünschten sexuellen Nachrichten. \"Nein\" ist eine Antwort.",
+        "noCommercial": "Keine Werbung, kein Verkauf und keine Anwerbung für bezahlte Gruppen. Kosten unter Reisenden zu teilen ist in Ordnung.",
+        "noPersonal": "Keine Telefonnummern, E-Mail-Adressen oder Links in Beiträgen. Tausch Kontaktdaten in der Unterhaltung aus, und nur, wenn du dich wohlfühlst.",
+        "report": "Siehst du etwas, das nicht in Ordnung ist? Melde es. Du kannst außerdem jede Person mit einem Klick blockieren."
+      },
+      "tips": {
+        "title": "Sicherheitstipps",
+        "public": "Trefft euch beim ersten Mal an einem öffentlichen, gut beleuchteten Ort, möglichst bei Tageslicht.",
+        "tell": "Sag einer nahestehenden Person, wen du triffst, wo und wann.",
+        "own": "Behalte Reisepass, Geld und Handy bei dir und plane, wie du allein zurückkommst.",
+        "money": "Überweise niemandem, den du noch nicht getroffen hast, vorab Geld. Teilt die Kosten vor Ort, wenn sie anfallen.",
+        "trust": "Vertrau deinem Bauchgefühl. Wenn sich etwas falsch anfühlt, darfst du absagen, auch in letzter Minute.",
+        "leave": "Im Notfall ruf die örtliche Polizei und deine Botschaft an."
+      },
+      "how": {
+        "title": "So funktioniert es",
+        "visible": "Nur angemeldete Reisende sehen die Pinnwand. Sie sehen Anzeigename, Alter, Geschlecht, Sprachen und Text, nie deine E-Mail-Adresse.",
+        "hidden": "Wer postet, kann einen Beitrag nur einem bestimmten Geschlecht oder einer Altersgruppe anzeigen lassen.",
+        "reports": "Eine Anzeige, die zwei verschiedene Personen melden, wird sofort ausgeblendet. Wer von drei Personen gemeldet wird, oder von zweien aus einem Gespräch, wird mit allen Anzeigen pausiert. Die Administratoren prüfen und entscheiden, ob wiederhergestellt oder entfernt wird.",
+        "delete": "Du kannst einen Beitrag jederzeit schließen oder löschen. Wenn du dein Konto löschst, werden dein Profil, deine Beiträge und deine Unterhaltungen gelöscht."
+      },
+      "disclaimer": "TripZazu kennt seine Nutzer nicht und überprüft ihre Identität nicht. Mit wem du reist und dich triffst, ist deine Entscheidung und deine Verantwortung."
+    },
+    "contact": "Hier bitte keine Telefonnummern, E-Mails oder Links. Kontaktdaten könnt ihr im Gespräch austauschen, sobald die Anfrage angenommen ist."
   }
 }

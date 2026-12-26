@@ -11,4 +11,4 @@ export const SITE_CONTACT = {
 };
 
 /** Date the privacy policy and accessibility statement were last reviewed (ISO). */
-export const LEGAL_UPDATED = "2026-12-23";
+export const LEGAL_UPDATED = "2026-12-26";
