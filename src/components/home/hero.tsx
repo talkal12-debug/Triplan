@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, ArrowRight, Check, Clock, Footprints, MapPin, Sparkles, Sun } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Footprints, MapPin, Sparkles, Sun, UsersRound } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { wikiThumb } from "@/lib/images";
 import type { Showcase } from "@/lib/data/showcase";
@@ -15,6 +15,7 @@ const HOLD = 7;
 export async function Hero({ slides }: { slides: Showcase[] }) {
   const t = await getTranslations("home");
   const tc = await getTranslations("common");
+  const tn = await getTranslations("nav");
   const previewItems = ["1", "2", "3", "4"] as const;
 
   return (
@@ -55,7 +56,7 @@ export async function Hero({ slides }: { slides: Showcase[] }) {
             <span className="text-golden block pb-2">{t("heroTitleAccent")}</span>
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/85 sm:text-xl">{t("heroSubtitle")}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href="/plan"
               className="bg-golden group inline-flex h-14 items-center justify-center gap-2.5 rounded-full px-8 text-lg font-semibold text-white shadow-[0_10px_40px_-8px_oklch(0.65_0.2_35/0.8)] transition-all hover:scale-[1.03] hover:shadow-[0_14px_50px_-8px_oklch(0.7_0.2_40/0.95)] focus-visible:ring-4 focus-visible:ring-white/50 outline-none"
@@ -69,6 +70,13 @@ export async function Hero({ slides }: { slides: Showcase[] }) {
               className="glass inline-flex h-14 items-center justify-center rounded-full px-7 text-base font-medium text-white transition-colors hover:bg-white/20 focus-visible:ring-4 focus-visible:ring-white/50 outline-none"
             >
               {t("ctaSecondary")}
+            </Link>
+            <Link
+              href="/partners"
+              className="glass inline-flex h-14 items-center justify-center gap-2 rounded-full px-7 text-base font-medium text-white transition-colors hover:bg-white/20 focus-visible:ring-4 focus-visible:ring-white/50 outline-none"
+            >
+              <UsersRound className="size-5 text-sunset" aria-hidden />
+              {tn("partners")}
             </Link>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
