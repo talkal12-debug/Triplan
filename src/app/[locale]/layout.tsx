@@ -5,6 +5,7 @@ import { baseNamespaces, pickMessages } from "@/i18n/page-messages";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { localeDir } from "@/lib/i18n/locales";
+import { SITE_URL } from "@/lib/site";
 import { Providers } from "@/components/layout/providers";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -32,6 +33,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "common" });
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t("appName"), template: `%s · ${t("appName")}` },
     description: t("tagline"),
     applicationName: t("appName"),
