@@ -1212,7 +1212,36 @@
       "full": "Bis zu 20 Orte.",
       "destinations": "Reiseziele",
       "addDestination": "{name} als Reiseziel hinzufügen",
-      "destinationAdded": "{name} wurde für einen Tag (Tagesausflug) hinzugefügt. Die Tage lassen sich im Schritt „Daten“ ändern."
+      "destinationAdded": "{name} wurde für einen Tag (Tagesausflug) hinzugefügt. Die Tage lassen sich im Schritt „Daten“ ändern.",
+      "avoid": {
+        "title": "Gibt es etwas, das Sie auslassen möchten?",
+        "subtitle": "Wählen Sie Arten von Orten, die wegfallen sollen, oder nennen Sie einen bestimmten Ort. Der Plan enthält sie nicht, außer Orte auf Ihrer Muss-Liste oben.",
+        "kindsLabel": "Arten von Orten zum Auslassen",
+        "label": "Ein bestimmter Ort, den Sie nicht möchten",
+        "hint": "Namen eingeben und aus der Liste wählen oder als freien Text hinzufügen.",
+        "placeholder": "z. B. Eiffelturm",
+        "add": "Hinzufügen",
+        "suggestions": "Vorschläge",
+        "listLabel": "Aus dem Plan ausgelassene Orte",
+        "remove": "{name} entfernen",
+        "summary": "Ohne: {list}",
+        "kinds": {
+          "mosques": "Moscheen",
+          "churches": "Kirchen",
+          "synagogues": "Synagogen",
+          "temples": "Tempel",
+          "museums": "Museen",
+          "galleries": "Galerien",
+          "palaces": "Paläste und Burgen",
+          "markets": "Märkte",
+          "shopping": "Shopping und Einkaufszentren",
+          "zoos": "Zoos und Aquarien",
+          "theme_parks": "Freizeitparks",
+          "beaches": "Strände",
+          "hikes": "Wanderungen in der Natur",
+          "nightlife": "Nachtleben"
+        }
+      }
     },
     "quick": {
       "hint": "Die übrigen Fragen sind optional.",

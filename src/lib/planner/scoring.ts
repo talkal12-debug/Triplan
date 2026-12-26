@@ -1,10 +1,12 @@
 import type { TripPreferences } from "./types";
 import type { PlannerPlace } from "./itinerary";
 import { hasChildren } from "./budgets";
+import { isAvoided } from "./avoid";
 
 /** Why a place was excluded, for diagnostics. */
 export type ExclusionReason =
   | "already_seen"
+  | "avoided"
   | "min_age"
   | "wheelchair"
   | "stroller"
@@ -22,6 +24,7 @@ export function exclusionReason(place: PlannerPlace, prefs: TripPreferences): Ex
   // The traveller asked for it explicitly: no filter overrides that.
   if (isMustVisit(place, prefs)) return null;
   if (prefs.alreadySeen.includes(place.id)) return "already_seen";
+  if (isAvoided(place, prefs)) return "avoided";
   const youngest = Math.min(...prefs.party.childrenAges, prefs.party.infants > 0 ? 0 : 99);
   if (place.minAge !== null && youngest < place.minAge) return "min_age";
   if (prefs.accessibility.includes("wheelchair") && place.wheelchair === "no") return "wheelchair";

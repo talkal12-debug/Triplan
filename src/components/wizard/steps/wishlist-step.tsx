@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FieldLabel, inputClass } from "../controls";
 import type { StepProps } from "../step-props";
 import type { MustVisit } from "@/lib/planner/types";
+import { AvoidSection } from "./avoid-section";
 
 type Suggestion = { placeId: string | null; name: string; city: string; lat?: number; lng?: number };
 type DestinationSuggestion = {
@@ -188,6 +189,8 @@ export function WishlistStep({ prefs, set, ctx }: StepProps) {
         </ol>
       )}
       {full && <p className="text-xs text-muted-foreground">{t("full")}</p>}
+
+      <AvoidSection prefs={prefs} set={set} ctx={ctx} />
     </div>
   );
 }

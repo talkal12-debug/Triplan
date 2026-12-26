@@ -1212,7 +1212,36 @@
       "full": "Fino a 20 luoghi.",
       "destinations": "Destinazioni",
       "addDestination": "Aggiungi {name} al viaggio come destinazione",
-      "destinationAdded": "{name} aggiunto per un giorno (gita). Potete cambiare i giorni nel passo delle date."
+      "destinationAdded": "{name} aggiunto per un giorno (gita). Potete cambiare i giorni nel passo delle date.",
+      "avoid": {
+        "title": "C'è qualcosa che preferite saltare?",
+        "subtitle": "Segnate i tipi di luoghi da escludere o scrivete il nome di un luogo preciso. Il programma non li includerà, tranne quelli della vostra lista imperdibile qui sopra.",
+        "kindsLabel": "Tipi di luoghi da saltare",
+        "label": "Un luogo preciso da evitare",
+        "hint": "Scrivete un nome e sceglietelo dall'elenco, o aggiungetelo come testo libero.",
+        "placeholder": "es.: Torre Eiffel",
+        "add": "Aggiungi",
+        "suggestions": "Suggerimenti",
+        "listLabel": "Luoghi esclusi dal programma",
+        "remove": "Rimuovi {name}",
+        "summary": "Senza: {list}",
+        "kinds": {
+          "mosques": "Moschee",
+          "churches": "Chiese",
+          "synagogues": "Sinagoghe",
+          "temples": "Templi",
+          "museums": "Musei",
+          "galleries": "Gallerie",
+          "palaces": "Palazzi e castelli",
+          "markets": "Mercati",
+          "shopping": "Shopping e centri commerciali",
+          "zoos": "Zoo e acquari",
+          "theme_parks": "Parchi divertimento",
+          "beaches": "Spiagge",
+          "hikes": "Escursioni nella natura",
+          "nightlife": "Vita notturna"
+        }
+      }
     },
     "quick": {
       "hint": "Le altre domande sono facoltative.",

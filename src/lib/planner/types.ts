@@ -179,6 +179,32 @@ export const mustVisitSchema = z.object({
 });
 export type MustVisit = z.infer<typeof mustVisitSchema>;
 
+/** Kinds of places the traveller would rather skip (wishlist step); see planner/avoid.ts for what each covers. */
+export const avoidKinds = [
+  "mosques",
+  "churches",
+  "synagogues",
+  "temples",
+  "museums",
+  "galleries",
+  "palaces",
+  "markets",
+  "shopping",
+  "zoos",
+  "theme_parks",
+  "beaches",
+  "hikes",
+  "nightlife",
+] as const;
+export type AvoidKind = (typeof avoidKinds)[number];
+
+export const avoidSchema = z.object({
+  kinds: z.array(z.enum(avoidKinds)).max(avoidKinds.length).default([]),
+  /** Named places to skip: picked from the catalogue (placeId) or typed (matched by name). */
+  places: z.array(z.object({ name: z.string().trim().min(1).max(120), placeId: z.string().nullable() })).max(20).default([]),
+});
+export type Avoid = z.infer<typeof avoidSchema>;
+
 /** 0 = never, 1 = a little, 2 = normal, 3 = prefer */
 export const transportWeight = z.number().int().min(0).max(3);
 
@@ -214,6 +240,8 @@ export const tripPreferencesSchema = z.object({
   interests: z.array(z.enum(interests)).max(14),
   /** Places the traveller wants no matter what (wishlist step). Added in milestone 11; older drafts have none. */
   mustVisit: z.array(mustVisitSchema).max(20).default([]),
+  /** Places and kinds of places to leave out (wishlist step). Older drafts have none. */
+  avoid: avoidSchema.default({ kinds: [], places: [] }),
   /** Evening style (interests step). Added in milestone 11. */
   evening: z.enum(eveningStyles).default("quiet"),
   /** Preferred event kinds; preferred ones come first and are marked. Empty = all. Added with the Ticketmaster key. */
@@ -260,6 +288,7 @@ export function defaultTripPreferences(today = new Date()): TripPreferences {
     carOptions: { oppositeSideOk: true, avoidMountainRoads: false, avoidCityDriving: false },
     interests: ["city", "history", "food"],
     mustVisit: [],
+    avoid: { kinds: [], places: [] },
     evening: "quiet",
     eventTypes: [],
     budget: { level: "mid", dailyCap: null, currency: "ILS" },

@@ -1212,7 +1212,36 @@
       "full": "最大 20 か所。",
       "destinations": "目的地",
       "addDestination": "{name}を目的地として旅行に追加",
-      "destinationAdded": "{name}を1日（日帰り）で追加しました。日数は日程のステップで変更できます。"
+      "destinationAdded": "{name}を1日（日帰り）で追加しました。日数は日程のステップで変更できます。",
+      "avoid": {
+        "title": "行きたくない場所はありますか？",
+        "subtitle": "外したい場所の種類を選ぶか、特定の場所の名前を入力してください。上の「必ず行きたい場所」にあるもの以外はプランに入りません。",
+        "kindsLabel": "外す場所の種類",
+        "label": "行きたくない特定の場所",
+        "hint": "名前を入力してリストから選ぶか、そのまま追加してください。",
+        "placeholder": "例：エッフェル塔",
+        "add": "追加",
+        "suggestions": "候補",
+        "listLabel": "プランから外す場所",
+        "remove": "{name} を削除",
+        "summary": "除外：{list}",
+        "kinds": {
+          "mosques": "モスク",
+          "churches": "教会",
+          "synagogues": "シナゴーグ",
+          "temples": "寺院",
+          "museums": "博物館・美術館",
+          "galleries": "ギャラリー",
+          "palaces": "宮殿・城",
+          "markets": "市場",
+          "shopping": "ショッピング・モール",
+          "zoos": "動物園・水族館",
+          "theme_parks": "テーマパーク",
+          "beaches": "ビーチ",
+          "hikes": "自然の中のハイキング",
+          "nightlife": "ナイトライフ"
+        }
+      }
     },
     "quick": {
       "hint": "残りの質問は任意です。",

@@ -60,7 +60,7 @@ export function applyStepDefault(step: WizardStep, prefs: TripPreferences): Trip
   const d = defaultTripPreferences();
   switch (step) {
     case "wishlist":
-      return { ...prefs, mustVisit: d.mustVisit };
+      return { ...prefs, mustVisit: d.mustVisit, avoid: d.avoid };
     case "dates":
       return { ...prefs, dates: d.dates };
     case "party":

@@ -1212,7 +1212,36 @@
       "full": "Up to 20 places.",
       "destinations": "Destinations",
       "addDestination": "Add {name} to the trip as a destination",
-      "destinationAdded": "{name} was added for one day (a day trip). You can change the days in the dates step."
+      "destinationAdded": "{name} was added for one day (a day trip). You can change the days in the dates step.",
+      "avoid": {
+        "title": "Anything you'd rather skip?",
+        "subtitle": "Pick kinds of places to leave out, or name a specific place. The plan won't include them, except places on your must-see list above.",
+        "kindsLabel": "Kinds of places to skip",
+        "label": "A specific place to skip",
+        "hint": "Type a name and pick from the list, or add it as free text.",
+        "placeholder": "e.g. Eiffel Tower",
+        "add": "Add",
+        "suggestions": "Suggestions",
+        "listLabel": "Places left out of the plan",
+        "remove": "Remove {name}",
+        "summary": "Skipping: {list}",
+        "kinds": {
+          "mosques": "Mosques",
+          "churches": "Churches",
+          "synagogues": "Synagogues",
+          "temples": "Temples",
+          "museums": "Museums",
+          "galleries": "Galleries",
+          "palaces": "Palaces and castles",
+          "markets": "Markets",
+          "shopping": "Shopping and malls",
+          "zoos": "Zoos and aquariums",
+          "theme_parks": "Theme parks",
+          "beaches": "Beaches",
+          "hikes": "Nature hikes",
+          "nightlife": "Nightlife"
+        }
+      }
     },
     "quick": {
       "hint": "The rest of the questions are optional.",

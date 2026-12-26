@@ -1212,7 +1212,36 @@
       "full": "最多 20 个地点。",
       "destinations": "目的地",
       "addDestination": "将{name}作为目的地加入行程",
-      "destinationAdded": "已将{name}添加为一天（一日游）。可在日期步骤中更改天数。"
+      "destinationAdded": "已将{name}添加为一天（一日游）。可在日期步骤中更改天数。",
+      "avoid": {
+        "title": "有不想去的地方吗？",
+        "subtitle": "选择想跳过的地点类型，或输入某个具体地点。行程不会包含它们，上方必去清单中的地点除外。",
+        "kindsLabel": "要跳过的地点类型",
+        "label": "不想去的具体地点",
+        "hint": "输入名称并从列表中选择，或直接添加。",
+        "placeholder": "例如：埃菲尔铁塔",
+        "add": "添加",
+        "suggestions": "建议",
+        "listLabel": "不纳入行程的地点",
+        "remove": "删除 {name}",
+        "summary": "不去：{list}",
+        "kinds": {
+          "mosques": "清真寺",
+          "churches": "教堂",
+          "synagogues": "犹太会堂",
+          "temples": "寺庙",
+          "museums": "博物馆",
+          "galleries": "画廊",
+          "palaces": "宫殿和城堡",
+          "markets": "市场",
+          "shopping": "购物和商场",
+          "zoos": "动物园和水族馆",
+          "theme_parks": "主题公园",
+          "beaches": "海滩",
+          "hikes": "自然徒步",
+          "nightlife": "夜生活"
+        }
+      }
     },
     "quick": {
       "hint": "其余问题可以跳过。",

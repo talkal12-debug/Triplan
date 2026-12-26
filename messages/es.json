@@ -1212,7 +1212,36 @@
       "full": "Hasta 20 lugares.",
       "destinations": "Destinos",
       "addDestination": "Añadir {name} al viaje como destino",
-      "destinationAdded": "{name} se ha añadido para un día (excursión). Podéis cambiar los días en el paso de fechas."
+      "destinationAdded": "{name} se ha añadido para un día (excursión). Podéis cambiar los días en el paso de fechas.",
+      "avoid": {
+        "title": "¿Algo que prefieras evitar?",
+        "subtitle": "Marca tipos de lugares que quieras dejar fuera o escribe el nombre de un lugar concreto. El plan no los incluirá, salvo los de tu lista imprescindible de arriba.",
+        "kindsLabel": "Tipos de lugares a evitar",
+        "label": "Un lugar concreto que no quieres",
+        "hint": "Escribe un nombre y elige de la lista, o añádelo como texto libre.",
+        "placeholder": "p. ej.: Torre Eiffel",
+        "add": "Añadir",
+        "suggestions": "Sugerencias",
+        "listLabel": "Lugares fuera del plan",
+        "remove": "Quitar {name}",
+        "summary": "Sin: {list}",
+        "kinds": {
+          "mosques": "Mezquitas",
+          "churches": "Iglesias",
+          "synagogues": "Sinagogas",
+          "temples": "Templos",
+          "museums": "Museos",
+          "galleries": "Galerías",
+          "palaces": "Palacios y castillos",
+          "markets": "Mercados",
+          "shopping": "Compras y centros comerciales",
+          "zoos": "Zoológicos y acuarios",
+          "theme_parks": "Parques temáticos",
+          "beaches": "Playas",
+          "hikes": "Rutas por la naturaleza",
+          "nightlife": "Vida nocturna"
+        }
+      }
     },
     "quick": {
       "hint": "El resto de las preguntas es opcional.",

@@ -25,6 +25,7 @@ export function PreferencesSummary({ prefs, ctx, editable = false }: Props) {
 
   const countryByCode = new Map(ctx.countries.map((c) => [c.code, c]));
   const listFormat = new Intl.ListFormat(ctx.locale, { style: "long", type: "conjunction" });
+  const avoided = [...(prefs.avoid?.kinds ?? []).map((k) => t(`wishlist.avoid.kinds.${k}`)), ...(prefs.avoid?.places ?? []).map((p) => p.name)];
 
   const transportModes = (Object.entries(prefs.transport) as [keyof typeof prefs.transport, number][])
     .filter(([, w]) => w > 0)
@@ -97,7 +98,15 @@ export function PreferencesSummary({ prefs, ctx, editable = false }: Props) {
         </>
       ),
     },
-    { step: "wishlist", content: prefs.mustVisit.length ? listFormat.format(prefs.mustVisit.map((m) => m.name)) : ts("none") },
+    {
+      step: "wishlist",
+      content: (
+        <>
+          {prefs.mustVisit.length ? listFormat.format(prefs.mustVisit.map((m) => m.name)) : ts("none")}
+          {avoided.length > 0 && <span className="block text-muted-foreground">{t("wishlist.avoid.summary", { list: listFormat.format(avoided) })}</span>}
+        </>
+      ),
+    },
     { step: "transport", content: transportModes.length ? listFormat.format(transportModes) : ts("none") },
     {
       step: "interests",
