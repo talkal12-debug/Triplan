@@ -198,6 +198,35 @@ const specs: Spec[] = [
       hotel: { ...p.hotel, type: "boutique", locationPref: "center", baseMode: "single" },
     }),
   },
+  {
+    id: "thai-islands-gulf-12",
+    patch: (p) => ({
+      ...p,
+      destinations: [{ countryCode: "TH", cities: ["bangkok", "koh-phangan", "koh-samui"], cityDays: { bangkok: 3, "koh-phangan": 5, "koh-samui": 4 } }],
+      dates: { ...p.dates, start, days: 12 },
+      party: { adults: 2, childrenAges: [], infants: 0, stroller: false, seniors: 0 },
+      effort: "medium",
+      interests: ["beaches", "nature", "food", "nightlife", "religion"],
+      evening: "nightlife",
+      transport: { walk: 2, bike: 0, car: 1, transit: 3, tours: 2 },
+      budget: { ...p.budget, level: "mid" },
+      hotel: { ...p.hotel, type: "boutique", locationPref: "beach", baseMode: "multi" },
+    }),
+  },
+  {
+    id: "phuket-phi-phi-krabi-10",
+    patch: (p) => ({
+      ...p,
+      destinations: [{ countryCode: "TH", cities: ["phuket", "koh-phi-phi", "krabi"], cityDays: { phuket: 4, "koh-phi-phi": 2, krabi: 4 } }],
+      dates: { ...p.dates, start, days: 10 },
+      party: { adults: 2, childrenAges: [], infants: 0, stroller: false, seniors: 0 },
+      effort: "medium",
+      interests: ["beaches", "nature", "adventure", "food", "nightlife"],
+      transport: { walk: 2, bike: 0, car: 1, transit: 3, tours: 2 },
+      budget: { ...p.budget, level: "mid" },
+      hotel: { ...p.hotel, type: "4star", locationPref: "beach", baseMode: "multi" },
+    }),
+  },
 ];
 
 /** Outside the demo seed (PT/IT/JP) the planner needs the city records, as the wizard sends them. */

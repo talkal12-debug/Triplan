@@ -1,3 +1,4 @@
+import { haversineKm, type LatLng } from "./geo";
 import { effortKmPerDay, type TripPreferences } from "./types";
 
 /** Daily limits derived from who travels and how. Everything in minutes / km. */
@@ -95,4 +96,15 @@ export function computeBudgets(prefs: TripPreferences): DayBudget {
     halfDayShare: 0.5,
     bufferShare,
   };
+}
+
+type MoveCity = { kind?: string; island?: boolean; center: LatLng };
+/**
+ * A move that takes the morning: into or out of a safari park, onto or off an island (a ferry, or a flight
+ * and a transfer), or between cities far enough apart to fly.
+ */
+const FLIGHT_KM = 400;
+export function slowMove(from: MoveCity | undefined, to: MoveCity): boolean {
+  if (!from) return false;
+  return isPark(from) || isPark(to) || Boolean(from.island) || Boolean(to.island) || haversineKm(from.center, to.center) > FLIGHT_KM;
 }

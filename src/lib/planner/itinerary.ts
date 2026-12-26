@@ -76,6 +76,7 @@ export const warningSchema = z.object({
     "must_visit_unresolved",
     "park_transfer",
     "park_transfer_road",
+    "slow_move",
   ]),
   severity: z.enum(["info", "warning", "error"]),
   params: z.record(z.string(), z.union([z.string(), z.number()])).default({}),

@@ -1,4 +1,5 @@
 import { centroid, haversineKm, type LatLng } from "./geo";
+import { kindCounter } from "./kinds";
 import type { ScoredPlace } from "./scoring";
 import type { TripPreferences } from "./types";
 
@@ -100,15 +101,21 @@ export function isIcon(m: ScoredPlace): boolean {
 }
 
 /**
- * How much a day in this cluster is worth: its best few places plus a bonus per icon.
+ * How much a day in this cluster is worth: its best few places (as many of a kind as a day takes) plus a bonus per icon.
  * A plain sum would let a long list of minor museums outrank the area of the Eiffel Tower.
  */
 export function clusterWorth(members: ScoredPlace[]): number {
-  const top = members
-    .map((m) => m.score)
-    .sort((a, b) => b - a)
-    .slice(0, WORTH_TOP)
-    .reduce((s, v) => s + v, 0);
+  // Only what one day can hold counts: a coast of five beaches is worth one beach a day (kinds.ts).
+  const kinds = kindCounter();
+  let top = 0;
+  let taken = 0;
+  for (const m of [...members].sort((a, b) => b.score - a.score)) {
+    if (taken >= WORTH_TOP) break;
+    if (!kinds.fits(m.place.category)) continue;
+    kinds.add(m.place.category);
+    top += m.score;
+    taken += 1;
+  }
   return top + ICON_BONUS * members.filter(isIcon).length;
 }
 

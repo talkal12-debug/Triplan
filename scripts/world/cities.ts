@@ -8,16 +8,47 @@
  *
  * `q` overrides the Nominatim query when the English name is ambiguous.
  */
-export type WorldCitySpec = { cc: string; en: string; q?: string; area?: boolean };
+export type WorldCitySpec = {
+  cc: string;
+  en: string;
+  q?: string;
+  area?: boolean;
+  /** Hand-set [south, west, north, east]: an island or a beach area that no OSM box fits (Phuket is a town and an island). */
+  box?: [number, number, number, number];
+  /** Hand-set base for the stay, [lat, lng]: where most visitors sleep (Patong, not Phuket Town). */
+  at?: [number, number];
+  /** Hebrew name when Wikipedia's is missing or belongs to the query place (Ao Nang for Krabi). */
+  he?: string;
+  /** `q` is a different place inside the area (Ao Nang for Krabi): its names in other languages are not this area's. */
+  viaNearby?: boolean;
+};
+
+/**
+ * Islands and beach areas, set by hand (looked up on OpenStreetMap, 2026-12-26). Nominatim resolves "Phuket"
+ * to the town and "Krabi" to the province centre, so their boxes missed Patong, Kata, Ao Nang and Railay.
+ */
+export const BOXES: Record<string, Pick<WorldCitySpec, "box" | "at" | "q" | "he" | "viaNearby">> = {
+  Phuket: { box: [7.75, 98.25, 8.2, 98.45], at: [7.89, 98.3], he: "פוקט" },
+  Krabi: { q: "Ao Nang", box: [7.95, 98.74, 8.15, 98.95], at: [8.035, 98.82], he: "קראבי", viaNearby: true },
+  "Koh Samui": { box: [9.4, 99.91, 9.6, 100.1], at: [9.53, 100.04], he: "קוסמוי" },
+  "Koh Phangan": { q: "Ko Pha-ngan", box: [9.66, 99.94, 9.82, 100.1], at: [9.71, 100.0], he: "קופנגן" },
+  "Koh Tao": { q: "Ko Tao", box: [10.04, 99.79, 10.13, 99.87], at: [10.095, 99.83], he: "קו טאו" },
+  "Koh Phi Phi": { q: "Ko Phi Phi Don", box: [7.65, 98.72, 7.79, 98.81], at: [7.74, 98.77], he: "קו פי פי" },
+  "Koh Lanta": { q: "Ko Lanta Yai", box: [7.44, 98.97, 7.7, 99.13], at: [7.58, 99.03], he: "קו לנטה" },
+  "Koh Chang": { q: "Ko Chang", box: [11.95, 102.25, 12.2, 102.4], at: [12.1, 102.35], he: "קו צ'אנג" },
+  "Chiang Mai": { box: [18.7, 98.88, 18.86, 99.06], at: [18.788, 98.986] },
+};
 
 /** Destinations that are an island or a region, not a town of that name: resolution prefers the area. */
-export const AREA_DESTINATIONS = new Set(["Ibiza", "Santorini", "Mykonos", "Crete", "Corfu", "Bali", "Lombok", "Palawan", "Boracay", "Langkawi", "Koh Samui", "Goa", "Lake Como", "Cinque Terre", "Cappadocia", "Zanzibar", "Jeju"]);
+/** Islands: the move there or away takes the morning (a flight and a transfer, or a ferry). */
+export const ISLANDS = new Set(["Santorini", "Mykonos", "Rhodes", "Crete", "Corfu", "Ibiza", "Mallorca", "Bali", "Lombok", "Palawan", "Boracay", "Langkawi", "Koh Samui", "Koh Phangan", "Koh Tao", "Koh Phi Phi", "Koh Lanta", "Koh Chang", "Zanzibar", "Jeju", "Capri", "Madeira"]);
+export const AREA_DESTINATIONS = new Set(["Ibiza", "Santorini", "Mykonos", "Crete", "Corfu", "Bali", "Lombok", "Palawan", "Boracay", "Langkawi", "Koh Samui", "Koh Phangan", "Koh Tao", "Koh Phi Phi", "Koh Lanta", "Koh Chang", "Goa", "Lake Como", "Cinque Terre", "Cappadocia", "Zanzibar", "Jeju"]);
 
 const c = (cc: string, ...names: (string | [string, string])[]): WorldCitySpec[] =>
   names.map((n) => {
     const spec: WorldCitySpec = typeof n === "string" ? { cc, en: n } : { cc, en: n[0], q: n[1] };
     if (AREA_DESTINATIONS.has(spec.en)) spec.area = true;
-    return spec;
+    return { ...spec, ...BOXES[spec.en] };
   });
 
 export const worldCities: WorldCitySpec[] = [
@@ -81,7 +112,7 @@ export const worldCities: WorldCitySpec[] = [
   ...c("MU", "Port Louis"),
   ...c("SC", "Victoria"),
   // Asia
-  ...c("TH", "Bangkok", "Chiang Mai", "Phuket", "Krabi", "Pattaya", "Koh Samui"),
+  ...c("TH", "Bangkok", "Chiang Mai", "Phuket", "Krabi", "Pattaya", "Koh Samui", "Koh Phangan", "Koh Tao", "Koh Phi Phi", "Koh Lanta", "Koh Chang"),
   ...c("VN", "Hanoi", "Ho Chi Minh City", "Hoi An", "Da Nang", "Hue"),
   ...c("KH", "Siem Reap", "Phnom Penh"),
   ...c("LA", "Luang Prabang"),

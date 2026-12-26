@@ -300,7 +300,8 @@
       "must_visit_unresolved": "Não conseguimos localizar «{name}». Verifiquem a ortografia ou escolham uma sugestão.",
       "long_day_trip": "{city}: uma excursão longa, cerca de {minutes} min por trajeto. Mantém-se porque a escolheram.",
       "park_transfer": "{city}: o acesso é longo, cerca de {hours} h de estrada a partir da cidade mais próxima, ou um voo doméstico curto de cerca de {flight} min. No dia da chegada o plano começa depois do almoço.",
-      "park_transfer_road": "{city}: cerca de {hours} h de estrada a partir da cidade mais próxima. No dia da chegada o plano começa depois do almoço."
+      "park_transfer_road": "{city}: cerca de {hours} h de estrada a partir da cidade mais próxima. No dia da chegada o plano começa depois do almoço.",
+      "slow_move": "{city}: chegar lá (voo, ferry ou uma longa viagem) leva a manhã, por isso este dia começa depois do almoço."
     },
     "rainPlan": "Plano de chuva",
     "tripStats": "Total de {distance} a pé, {places} atrações, {verified}% com horários verificados",
@@ -701,6 +702,14 @@
       "paris-couple-4": {
         "title": "Paris a dois",
         "body": "4 dias: a Torre Eiffel, o Arco do Triunfo e os Campos Elísios, o Louvre e o Orsay, Notre-Dame e o Bairro Latino."
+      },
+      "thai-islands-gulf-12": {
+        "title": "Bangkok, Koh Phangan e Koh Samui",
+        "body": "12 dias a dois: 3 em Bangkok com o Grande Palácio e o Wat Pho, 5 em Koh Phangan com praias, cascatas e um passeio de barco a Ang Thong, depois 4 em Koh Samui com o Grande Buda e a Vila dos Pescadores."
+      },
+      "phuket-phi-phi-krabi-10": {
+        "title": "Phuket, Phi Phi e Krabi",
+        "body": "10 dias a dois: 4 em Phuket com as praias, o cabo Promthep e um barco pela baía de Phang Nga, 2 noites em Phi Phi com Maya Bay e o miradouro, depois 4 em Krabi com Railay e o passeio das quatro ilhas."
       }
     }
   },

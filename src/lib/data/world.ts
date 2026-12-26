@@ -1,8 +1,9 @@
 import "server-only";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { poisFileSchema, type CitySeed, type PlaceSeed, type PoisFile } from "./schemas";
-import { dropDuplicatePlaces, limitPlainMarkets } from "@/lib/providers/pois/osm-core";
+import { z } from "zod";
+import { placeCategories, placeSeedSchema, placeTags, poisFileSchema, type CitySeed, type PlaceSeed, type PoisFile } from "./schemas";
+import { dropDuplicatePlaces, dropUnwantedPlaces, limitPlainMarkets } from "@/lib/providers/pois/osm-core";
 
 /**
  * The prebuilt world catalogue (data/world/{cc}.json): for a few hundred
@@ -52,7 +53,7 @@ function load(countryCode: string): PoisFile | null {
   if (existsSync(file)) {
     const parsed = poisFileSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
     // Files built before the duplicate and market rules still carry twins and stray markets; drop them on load.
-    data = parsed.success ? { ...parsed.data, places: withHebrew(code, limitPlainMarkets(dropDuplicatePlaces(parsed.data.places)), parsed.data.cities) } : null;
+    data = parsed.success ? { ...parsed.data, places: withHebrew(code, limitPlainMarkets(dropDuplicatePlaces(dropUnwantedPlaces(parsed.data.places))), parsed.data.cities) } : null;
   }
   const parks = loadParks(code);
   if (parks) {
@@ -60,8 +61,81 @@ function load(countryCode: string): PoisFile | null {
       ? { ...data, cities: [...data.cities, ...parks.cities.filter((p) => !data!.cities.some((c) => c.slug === p.slug))], places: [...data.places, ...parks.places] }
       : parks;
   }
+  if (data) data = { ...data, places: withCurated(code, data.places).map(eveningMarket) };
   cache.set(code, data);
   return data;
+}
+
+/** Day trips to a place the traveller sleeps in anyway (the Phi Phi boat from Phuket on a trip that stays on Phi Phi). */
+export function withoutTripsToStays(places: PlaceSeed[], cities: { slug: string }[]): PlaceSeed[] {
+  const staying = new Set(cities.map((c) => c.slug));
+  return places.filter((p) => !p.tripTo || !staying.has(p.tripTo));
+}
+
+/** A night market with no hours in OSM opens at dusk, not at nine in the morning. */
+const NIGHT_MARKET = /night market|walking street|night bazaar|שוק הלילה/i;
+function eveningMarket(p: PlaceSeed): PlaceSeed {
+  if (p.openingHours || p.category !== "market") return p;
+  return NIGHT_MARKET.test(`${p.names.en} ${p.names.he ?? ""}`) ? { ...p, openingHours: "Mo-Su 17:00-23:00" } : p;
+}
+
+/**
+ * Islands and beach areas written by hand (scripts/world/islands.mts): Hebrew names, descriptions and rank
+ * for the OSM places people come for, entries that are not sights hidden, and what OSM lacks (waterfalls,
+ * boat trips). Matched by city and English name, so a catalogue rebuild keeps them.
+ */
+const curatedDir = join(process.cwd(), "data", "curated");
+const curatedSchema = z.object({
+  boosts: z.array(
+    z.object({
+      city: z.string(),
+      match: z.string(),
+      en: z.string().optional(),
+      he: z.string(),
+      about: z.object({ en: z.string(), he: z.string() }).optional(),
+      iconicity: z.number().min(0).max(1).optional(),
+      category: z.enum(placeCategories).optional(),
+      tags: z.array(z.enum(placeTags)).optional(),
+      minutes: z.number().int().optional(),
+    }),
+  ),
+  hide: z.array(z.object({ city: z.string(), match: z.string() })),
+  places: z.array(placeSeedSchema),
+});
+function withCurated(code: string, places: PlaceSeed[]): PlaceSeed[] {
+  const file = join(curatedDir, `${code.toLowerCase()}.json`);
+  if (!existsSync(file)) return places;
+  const parsed = curatedSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  if (!parsed.success) return places;
+  const { boosts, hide, places: added } = parsed.data;
+  const key = (city: string, en: string) => `${city}|${en}`;
+  const hidden = new Set(hide.map((h) => key(h.city, h.match)));
+  const boostOf = new Map(boosts.map((b) => [key(b.city, b.match), b]));
+  const boosted = new Set<string>();
+  const out = places
+    .filter((p) => !hidden.has(key(p.city, p.names.en)))
+    .filter((p) => {
+      // The same beach twice in OSM (two "Choeng Mon Beach"): the boost goes to the first, the twin is dropped.
+      const k = key(p.city, p.names.en);
+      if (!boostOf.has(k)) return true;
+      if (boosted.has(k)) return false;
+      boosted.add(k);
+      return true;
+    })
+    .map((p) => {
+      const b = boostOf.get(key(p.city, p.names.en));
+      if (!b) return p;
+      return {
+        ...p,
+        names: { ...p.names, en: b.en ?? p.names.en, he: b.he },
+        iconicity: b.iconicity ?? p.iconicity,
+        category: b.category ?? p.category,
+        tags: b.tags ?? p.tags,
+        visitMinutes: b.minutes ?? p.visitMinutes,
+        summary: b.about ? { ...p.summary, en: { text: b.about.en, url: null }, he: { text: b.about.he, url: null } } : p.summary,
+      };
+    });
+  return [...out, ...added.filter((a) => !out.some((p) => p.id === a.id))];
 }
 
 /**

@@ -300,7 +300,8 @@
       "must_visit_unresolved": "We could not locate \"{name}\". Check the spelling or pick a suggestion.",
       "long_day_trip": "{city}: a long day trip, about {minutes} min each way. Kept because you chose it.",
       "park_transfer": "{city}: a long way in, about {hours} hours by road from the nearest city, or a short scheduled flight of about {flight} min. The arrival day starts after lunch.",
-      "park_transfer_road": "{city}: about {hours} hours by road from the nearest city. The arrival day starts after lunch."
+      "park_transfer_road": "{city}: about {hours} hours by road from the nearest city. The arrival day starts after lunch.",
+      "slow_move": "{city}: getting there (a flight, a ferry or a long ride) takes the morning, so this day starts after lunch."
     },
     "rainPlan": "Rain plan",
     "tripStats": "Total {distance} walking, {places} attractions, {verified}% with verified opening hours",
@@ -701,6 +702,14 @@
       "paris-couple-4": {
         "title": "Paris for two",
         "body": "4 days: the Eiffel Tower, the Arc de Triomphe and the Champs-Élysées, the Louvre and the Orsay, Notre-Dame and the Latin Quarter."
+      },
+      "thai-islands-gulf-12": {
+        "title": "Bangkok, Koh Phangan and Koh Samui",
+        "body": "12 days for a couple: 3 in Bangkok with the Grand Palace and Wat Pho, 5 on Koh Phangan with beaches, waterfalls and a boat to Ang Thong, then 4 on Koh Samui with the Big Buddha and Fisherman's Village."
+      },
+      "phuket-phi-phi-krabi-10": {
+        "title": "Phuket, Phi Phi and Krabi",
+        "body": "10 days for a couple: 4 in Phuket with the beaches, Promthep Cape and a boat into Phang Nga Bay, 2 nights on Phi Phi with Maya Bay and the viewpoint, then 4 in Krabi with Railay and the four-islands boat."
       }
     }
   },

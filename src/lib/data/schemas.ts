@@ -148,6 +148,8 @@ export const placeSeedSchema = z.object({
   dataQuality: z.enum(dataQualities),
   source: z.enum(["seed", "osm", "google", "user"]),
   wikidata: z.string().regex(/^Q\d+$/).nullable(),
+  /** A boat or day trip to another destination of the catalogue (Phuket's Phi Phi trip): left out when the trip stays there. */
+  tripTo: z.string().optional(),
 });
 export type PlaceSeed = z.infer<typeof placeSeedSchema>;
 
@@ -162,6 +164,8 @@ export const citySeedSchema = z.object({
   image: z.object({ url: z.string().url(), page: z.string().url().nullable() }).nullable().optional(),
   /** "park": a safari park (data/parks). The traveller sleeps in a lodge inside it and its days start at dawn. Absent = a city. */
   kind: z.enum(["city", "park"]).optional(),
+  /** Reached by boat or a flight plus a transfer (Koh Phangan, Santorini): the day of the move there or away starts after lunch. */
+  island: z.boolean().optional(),
   /** Parks only: suggested nights, and the way in from the nearest gateway city (road hours, scheduled flight minutes). */
   park: z.object({ days: z.number().int().min(1).max(10), roadHours: z.number().positive(), flightMinutes: z.number().int().positive().nullable() }).optional(),
 });

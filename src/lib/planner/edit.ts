@@ -1,4 +1,4 @@
-import { budgetForCity, computeBudgets, isPark, type DayBudget } from "./budgets";
+import { budgetForCity, computeBudgets, isPark, slowMove, type DayBudget } from "./budgets";
 import { haversineKm } from "./geo";
 import type { Itinerary, ItineraryDay, PlannerCity, PlannerPlace } from "./itinerary";
 import { opensOnDate } from "./opening";
@@ -44,12 +44,13 @@ function baseFor(it: Itinerary, day: ItineraryDay, ctx: EditContext) {
   return { center: isDayTrip && city ? city.center : stay.center, isDayTrip };
 }
 
-/** A hotel change into or out of a safari park starts the day after lunch (same rule as planStays). */
+/** A hotel change into or out of a park or an island, or a flight away, starts the day after lunch (same rule as planStays). */
 function lateStartOf(it: Itinerary, day: ItineraryDay, ctx: EditContext): boolean {
   if (!day.activities.some((a) => a.kind === "hotel_checkout")) return false;
-  const kindOf = (slug: string | undefined) => ctx.cities.find((c) => c.slug === slug);
+  const cityOf = (slug: string | undefined) => ctx.cities.find((c) => c.slug === slug);
   const previous = it.stays.find((s) => s.toDay === day.index - 1);
-  return isPark(kindOf(day.citySlug)) || isPark(kindOf(previous?.citySlug));
+  const here = cityOf(day.citySlug);
+  return Boolean(here) && slowMove(cityOf(previous?.citySlug), here!);
 }
 
 /** Re-time one day from an explicit ordered list of place ids (user order is kept). */

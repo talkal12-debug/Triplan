@@ -22,7 +22,7 @@ import { z } from "zod";
 import { citySeedSchema, poisFileSchema, type CitySeed, type PlaceSeed, type PoisFile } from "../src/lib/data/schemas";
 import { clampBox, enrichWithWikidata, overpassQueriesFor, overpassSchema, selectPlaces, slugify, toPlace, wikidataSchema, WIKIDATA_LANGUAGES, type OverpassElement, type WikidataFacts } from "../src/lib/providers/pois/osm-core";
 import { fetchPageImage, fetchSummariesBulk } from "../src/lib/providers/summaries-core";
-import { worldCities, type WorldCitySpec } from "./world/cities";
+import { ISLANDS, worldCities, type WorldCitySpec } from "./world/cities";
 import { elementsInBox, regionFor, regionIndex } from "./world/pbf";
 import { fillCityNames } from "./world/names";
 
@@ -34,6 +34,8 @@ const OVERPASS = process.env.OVERPASS_URL ? (process.env.OVERPASS_ONLY ? [proces
 const PAUSE_MS = process.env.OVERPASS_URL ? 200 : 2_000;
 const PLACES_PER_CITY = 80;
 const LANGS = ["he", "en"];
+/** Countries whose own script readers of the UI cannot read: places named only in it are left out. */
+const LATIN_ONLY = new Set(["TH"]);
 const ATTRIBUTION = "OpenStreetMap contributors (ODbL), Wikidata (CC0), Wikipedia (CC BY-SA)";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -99,17 +101,22 @@ async function resolveCity(spec: WorldCitySpec): Promise<CitySeed | null> {
   const center = { lat: Number(hit.lat), lng: Number(hit.lon) };
   const [s, n, w, e] = hit.boundingbox.map(Number);
   const local = hit.namedetails?.name ?? hit.name ?? hit.display_name.split(",")[0];
-  const names: { en: string; local: string; [k: string]: string } = { en: hit.namedetails?.["name:en"] ?? spec.en, local };
-  for (const l of ["he", "ar", "ru", "es", "fr", "de", "it", "pt", "ja", "hi"]) if (hit.namedetails?.[`name:${l}`]) names[l] = hit.namedetails[`name:${l}`];
-  if (hit.namedetails?.["name:zh"]) names["zh-CN"] = hit.namedetails["name:zh"];
+  // A hand-set area found through another name ("Ao Nang" for Krabi) keeps its own English name.
+  const names: { en: string; local: string; [k: string]: string } = { en: spec.box ? spec.en : (hit.namedetails?.["name:en"] ?? spec.en), local };
+  const details = spec.viaNearby ? {} : (hit.namedetails ?? {});
+  for (const l of ["he", "ar", "ru", "es", "fr", "de", "it", "pt", "ja", "hi"]) if (details[`name:${l}`]) names[l] = details[`name:${l}`];
+  if (details["name:zh"]) names["zh-CN"] = details["name:zh"];
+  if (spec.he) names.he = spec.he;
   // Small towns get tiny boxes from OSM (Amalfi is 4 x 5 km) and the coast or valley around them is the point:
   // every city covers at least ~13 x 13 km around its centre, at most ~25 x 25 km (clampBox).
   const minLat = 0.06;
   const minLng = 0.06 / Math.max(0.3, Math.cos((center.lat * Math.PI) / 180));
   const widened: [number, number, number, number] = [Math.min(s, center.lat - minLat), Math.min(w, center.lng - minLng), Math.max(n, center.lat + minLat), Math.max(e, center.lng + minLng)];
-  const city = { slug: slugify(spec.en), countryCode: spec.cc, names, center, bbox: clampBox(widened, center) };
+  // An island set by hand keeps its whole box (Phuket is 45 km long) and its base where visitors sleep.
+  const base = spec.at ? { lat: spec.at[0], lng: spec.at[1] } : center;
+  const city = { slug: slugify(spec.en), countryCode: spec.cc, names, center: base, bbox: spec.box ?? clampBox(widened, center), ...(ISLANDS.has(spec.en) ? { island: true } : {}) };
   const parsed = citySeedSchema.safeParse(city);
-  if (parsed.success && hit.extratags?.wikidata) cityWikidata.set(parsed.data.slug, hit.extratags.wikidata);
+  if (parsed.success && hit.extratags?.wikidata && !spec.viaNearby) cityWikidata.set(parsed.data.slug, hit.extratags.wikidata);
   return parsed.success ? parsed.data : null;
 }
 
@@ -250,6 +257,9 @@ async function buildCity(spec: WorldCitySpec, data: PoisFile): Promise<boolean> 
   } catch (err) {
     console.log(`(wikidata failed: ${(err as Error).message.slice(0, 50)}) `);
   }
+  // Thai script only, no English or Hebrew name anywhere: a Hebrew or English reader cannot use it (most of the
+  // beaches of Koh Phangan are tagged so). The island essentials are written by hand (scripts/world/islands.mts).
+  if (LATIN_ONLY.has(spec.cc)) places = places.filter((p) => /[A-Za-z]/.test(p.names.en) || p.names.he);
   const chosen = selectPlaces(places, PLACES_PER_CITY);
   if (!noSummaries) {
     const todo = chosen.filter((p) => p.wikidata).map((p) => ({ id: p.id, wikidata: p.wikidata!, locales: LANGS }));

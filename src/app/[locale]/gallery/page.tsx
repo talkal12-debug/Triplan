@@ -32,15 +32,14 @@ export default async function GalleryPage({ params }: Props) {
   const countries = new Map(getCountriesLite(uiLocale).map((c) => [c.code, c.name]));
   const templates = listTemplateSummaries();
   const tc = await getTranslations("common");
-  // Cover photo: the template's first city that has one (its own order, so "Porto and Lisbon" shows Porto).
+  // Cover photo: the template's first island that has one (an island trip is sold by its beaches, not by
+  // Bangkok), else its first city (its own order, so "Porto and Lisbon" shows Porto).
   const cover = (tpl: (typeof templates)[number]) => {
     // Demo countries have their own seed; the rest come from the world catalogue.
     const seed = tpl.countries.flatMap((code) => [...getSeedCities(code), ...getWorldCities(code)]);
-    for (const slug of tpl.cities) {
-      const city = seed.find((c) => c.slug === slug);
-      if (city?.image) return { image: city.image, name: city.names[uiLocale] ?? city.names.en };
-    }
-    return null;
+    const cities = tpl.cities.map((slug) => seed.find((c) => c.slug === slug)).filter((c) => c?.image);
+    const city = cities.find((c) => c?.island) ?? cities[0];
+    return city?.image ? { image: city.image, name: city.names[uiLocale] ?? city.names.en } : null;
   };
 
   return (

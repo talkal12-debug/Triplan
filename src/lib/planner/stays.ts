@@ -2,7 +2,7 @@ import { estimateMinutes, haversineKm, routeCities } from "./geo";
 import type { Cluster } from "./clustering";
 import type { PlannerCity, Stay, Warning } from "./itinerary";
 import { recommendBaseMode, type TripPreferences } from "./types";
-import { isPark, type DayBudget } from "./budgets";
+import { isPark, slowMove, type DayBudget } from "./budgets";
 
 /** One calendar day of the trip: where the traveller sleeps and where they spend the day. */
 export type DaySlot = {
@@ -135,7 +135,7 @@ export function planStays(
     group.reduce((best, info) => (info.order < best.order || (info.order === best.order && info.value > best.value) ? info : best), group[0]);
 
   let dayCursor = 0;
-  let lastStayPark = false;
+  let lastCity: PlannerCity | undefined;
   // The way into a park: hours on the road, or a short scheduled flight where there is one.
   const parkWarning = (city: PlannerCity, dayIndex: number) => {
     const park = city.park;
@@ -201,7 +201,9 @@ export function planStays(
         const stayId = `stay-${stays.length + 1}`;
         const from = dayCursor;
         const to = dayCursor + perCity[ci] - 1;
-        const late = stays.length > 0 && (isPark(info.city) || lastStayPark);
+        const late = slowMove(lastCity, info.city);
+        // Park arrivals have their own note (parkWarning); every other slow move says why the day starts late.
+        if (late && !isPark(info.city) && !isPark(lastCity)) warnings.push({ code: "slow_move", severity: "info", params: { city: info.city.slug }, dayIndex: dayCursor });
         if (stays.length > 0 && isPark(info.city)) parkWarning(info.city, from);
         stays.push({
           id: stayId,
@@ -223,7 +225,7 @@ export function planStays(
             ...(late && d === from ? { lateStart: true } : {}),
           });
         }
-        lastStayPark = isPark(info.city);
+        lastCity = info.city;
         dayCursor = to + 1;
       });
       return;
@@ -234,7 +236,9 @@ export function planStays(
     const stayId = `stay-${stays.length + 1}`;
     const from = dayCursor;
     const to = dayCursor + groupDays - 1;
-    const late = stays.length > 0 && (isPark(base.city) || lastStayPark);
+    const late = slowMove(lastCity, base.city);
+    // Park arrivals have their own note (parkWarning); every other slow move says why the day starts late.
+    if (late && !isPark(base.city) && !isPark(lastCity)) warnings.push({ code: "slow_move", severity: "info", params: { city: base.city.slug }, dayIndex: dayCursor });
     if (stays.length > 0 && isPark(base.city)) parkWarning(base.city, from);
     stays.push({
       id: stayId,
@@ -300,7 +304,7 @@ export function planStays(
         ...(late && d === from ? { lateStart: true } : {}),
       });
     }
-    lastStayPark = isPark(base.city);
+    lastCity = base.city;
     dayCursor = to + 1;
   });
 

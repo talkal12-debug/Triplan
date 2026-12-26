@@ -287,6 +287,25 @@ const MARKET_NAME =
  * among them "Security light" and "Adopt a light"). A market with a Wikidata article stays; of the
  * others, at most `max` per city whose name says it is a market.
  */
+/**
+ * Places a trip planner should not suggest: shows and rides that exploit animals (elephant riding,
+ * tiger "zoos" where visitors pose with sedated cats, crocodile and monkey shows), which animal-welfare
+ * groups and most guidebooks now advise against, and nudist beaches. Sanctuaries stay.
+ */
+const UNWANTED = /elephant[^,;]*(rid|trek|show)|\btiger[^,;]*(zoo|kingdom|park)|\b(crocodile|monkey|snake|cobra)[^,;]*(show|farm|school|center|centre)|\blion land\b|\b(nudist|naturist|nude)\b/i;
+/** An elephant camp listed as a zoo ("Elephant swim", "Camp Chang Kalim", chang = elephant) is a riding camp unless it says otherwise. */
+const ELEPHANT_CAMP = /elephant|camp chang|chang camp|pang chang|chang kalim|ban changthai|kata safari/i;
+const SANCTUARY = /sanctuary|sanctury|orphanage|rescue|research|institute|red cross|shelter|care|foundation|hospital|nature park|rehabilitation/i;
+
+export function dropUnwantedPlaces<T extends Pick<PlaceSeed, "names" | "nameLocal" | "category">>(places: T[]): T[] {
+  return places.filter((p) => {
+    const text = `${p.names.en} ${p.nameLocal}`;
+    if (SANCTUARY.test(text)) return true;
+    if (UNWANTED.test(text)) return false;
+    return !((p.category === "zoo" || p.category === "theme_park") && ELEPHANT_CAMP.test(text));
+  });
+}
+
 export function limitPlainMarkets<T extends Pick<PlaceSeed, "city" | "category" | "wikidata" | "names" | "nameLocal">>(places: T[], max = 3): T[] {
   const kept = new Map<string, number>();
   return places.filter((p) => {
@@ -301,7 +320,7 @@ export function limitPlainMarkets<T extends Pick<PlaceSeed, "city" | "category" 
 }
 
 export function selectPlaces(places: PlaceSeed[], limit = 80): PlaceSeed[] {
-  places = limitPlainMarkets(dropDuplicatePlaces(places));
+  places = limitPlainMarkets(dropDuplicatePlaces(dropUnwantedPlaces(places)));
   const ranked = [...places].sort((a, b) => b.iconicity - a.iconicity || (b.openingHours ? 1 : 0) - (a.openingHours ? 1 : 0));
   const seen = new Set<string>();
   // Places of worship: in Italy nearly every village church has an article, and they crowd out villas,

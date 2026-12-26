@@ -300,7 +300,8 @@
       "must_visit_unresolved": "„{name}“ konnte nicht gefunden werden. Prüfen Sie die Schreibweise oder wählen Sie einen Vorschlag.",
       "long_day_trip": "{city}: ein langer Tagesausflug, etwa {minutes} Min. pro Strecke. Bleibt drin, weil Sie es gewählt haben.",
       "park_transfer": "{city}: lange Anreise, etwa {hours} Std. auf der Straße von der nächsten Stadt oder ein kurzer Inlandsflug von etwa {flight} Min. Am Anreisetag beginnt das Programm nach dem Mittagessen.",
-      "park_transfer_road": "{city}: etwa {hours} Std. auf der Straße von der nächsten Stadt. Am Anreisetag beginnt das Programm nach dem Mittagessen."
+      "park_transfer_road": "{city}: etwa {hours} Std. auf der Straße von der nächsten Stadt. Am Anreisetag beginnt das Programm nach dem Mittagessen.",
+      "slow_move": "{city}: Die Anreise (Flug, Fähre oder lange Fahrt) dauert den Vormittag, der Tag beginnt deshalb nach dem Mittagessen."
     },
     "rainPlan": "Regenplan",
     "tripStats": "Insgesamt {distance} zu Fuß, {places} Sehenswürdigkeiten, {verified} % mit geprüften Öffnungszeiten",
@@ -701,6 +702,14 @@
       "paris-couple-4": {
         "title": "Paris zu zweit",
         "body": "4 Tage: Eiffelturm, Triumphbogen und Champs-Élysées, Louvre und Orsay, Notre-Dame und das Quartier Latin."
+      },
+      "thai-islands-gulf-12": {
+        "title": "Bangkok, Koh Phangan und Koh Samui",
+        "body": "12 Tage zu zweit: 3 in Bangkok mit Großem Palast und Wat Pho, 5 auf Koh Phangan mit Stränden, Wasserfällen und einer Bootstour nach Ang Thong, dann 4 auf Koh Samui mit Big Buddha und Fischerdorf."
+      },
+      "phuket-phi-phi-krabi-10": {
+        "title": "Phuket, Phi Phi und Krabi",
+        "body": "10 Tage zu zweit: 4 in Phuket mit Stränden, Kap Promthep und einer Bootstour in die Phang-Nga-Bucht, 2 Nächte auf Phi Phi mit Maya Bay und Aussichtspunkt, dann 4 in Krabi mit Railay und der Vier-Inseln-Tour."
       }
     }
   },
