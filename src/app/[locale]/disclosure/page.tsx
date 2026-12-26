@@ -37,7 +37,7 @@ const kinds: Record<AffiliateProvider, "hotel" | "ticket" | "flight" | "car" | "
 /** Which partners currently carry a tracking id (server-side env), so the page tells the truth. */
 function activePrograms(): Set<AffiliateProvider> {
   const ids = affiliateIdsFromEnv();
-  const active = new Set<AffiliateProvider>(Object.keys(ids.query ?? {}) as AffiliateProvider[]);
+  const active = new Set<AffiliateProvider>([...Object.keys(ids.query ?? {}), ...Object.keys(ids.wrap ?? {})] as AffiliateProvider[]);
   if (ids.bookingAid) active.add("booking");
   if (ids.getYourGuidePartnerId) active.add("getyourguide");
   if (ids.viatorPid) active.add("viator");

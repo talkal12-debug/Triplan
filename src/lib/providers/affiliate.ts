@@ -57,6 +57,14 @@ export type AffiliateIds = {
   klookAid?: string;
   kiwiAffilId?: string;
   query?: Partial<Record<AffiliateProvider, string>>;
+  /**
+   * Redirect-link template per partner, for programs run through a network that
+   * tracks by sending the click through its own domain (CJ for Booking.com,
+   * Travelpayouts for Kiwi.com, Impact for Skyscanner / Hotels.com / Ticketmaster).
+   * Must contain "{url}", which is replaced by the encoded deep link, e.g.
+   * "https://www.anrdoezrs.net/click-1234567-7654321?url={url}".
+   */
+  wrap?: Partial<Record<AffiliateProvider, string>>;
 };
 
 export type HotelQuery = {
@@ -127,9 +135,20 @@ const slug = (s: string) =>
 /** Appends the partner's tracking query (if configured) and reports whether it did. */
 function withTracking(url: string, provider: AffiliateProvider, ids: AffiliateIds, known?: string): { url: string; affiliate: boolean } {
   const extra = ids.query?.[provider]?.replace(/^[?&]/, "");
-  if (!known && !extra) return { url, affiliate: false };
+  const template = wrapTemplate(ids.wrap?.[provider]);
+  if (!known && !extra && !template) return { url, affiliate: false };
   const sep = url.includes("?") ? "&" : "?";
-  return { url: `${url}${known ? `${sep}${known}` : ""}${extra ? `${known ? "&" : sep}${extra}` : ""}`, affiliate: true };
+  const tracked = `${url}${known ? `${sep}${known}` : ""}${extra ? `${known ? "&" : sep}${extra}` : ""}`;
+  // A network redirect link carries the tracking itself; the partner's own id (if any) stays on the deep link.
+  if (template) return { url: template.replace("{url}", enc(tracked)), affiliate: true };
+  return { url: tracked, affiliate: true };
+}
+
+/** A usable redirect template: an https URL with exactly one "{url}" slot. Anything else is ignored. */
+export function wrapTemplate(t: string | undefined): string | undefined {
+  const v = t?.trim();
+  if (!v || !v.startsWith("https://") || v.split("{url}").length !== 2) return undefined;
+  return v;
 }
 
 export function hotelLinks(q: HotelQuery, ids: AffiliateIds = {}): AffiliateLink[] {
@@ -260,11 +279,6 @@ export function carLinks(q: CarQuery, ids: AffiliateIds = {}): AffiliateLink[] {
   ];
 }
 
-/**
- * Read affiliate ids from the environment (server only; absent = plain links).
- * AFFILIATE_QUERY_<PROVIDER> holds a raw tracking query string for any provider,
- * e.g. AFFILIATE_QUERY_AGODA="cid=1234567".
- */
 export type EveningQuery = {
   city: string;
   countryCode: string;
@@ -305,11 +319,21 @@ export function eveningLinks(q: EveningQuery, ids: AffiliateIds = {}): Affiliate
   return out;
 }
 
+/**
+ * Read affiliate ids from the environment (server only; absent = plain links).
+ * AFFILIATE_QUERY_<PROVIDER> holds a raw tracking query string for any provider,
+ * e.g. AFFILIATE_QUERY_AGODA="cid=1234567".
+ * AFFILIATE_WRAP_<PROVIDER> holds a network redirect template with a {url} slot,
+ * e.g. AFFILIATE_WRAP_BOOKING="https://www.anrdoezrs.net/click-1234567-7654321?url={url}".
+ */
 export function affiliateIdsFromEnv(env: NodeJS.ProcessEnv = process.env): AffiliateIds {
   const query: Partial<Record<AffiliateProvider, string>> = {};
+  const wrap: Partial<Record<AffiliateProvider, string>> = {};
   for (const p of affiliateProviders) {
     const v = env[`AFFILIATE_QUERY_${p.toUpperCase()}`];
     if (v) query[p] = v;
+    const w = wrapTemplate(env[`AFFILIATE_WRAP_${p.toUpperCase()}`]);
+    if (w) wrap[p] = w;
   }
   return {
     bookingAid: env.AFFILIATE_BOOKING_AID || undefined,
@@ -319,5 +343,6 @@ export function affiliateIdsFromEnv(env: NodeJS.ProcessEnv = process.env): Affil
     klookAid: env.AFFILIATE_KLOOK_AID || undefined,
     kiwiAffilId: env.AFFILIATE_KIWI_AFFILID || undefined,
     query,
+    wrap,
   };
 }
