@@ -450,7 +450,12 @@
         "googleflights": "Googleのフライト検索。速く、全航空会社、柔軟な日程。アフィリエイトなし。",
         "kayak": "Bookingグループの老舗比較サイト。日別の価格グラフ付き。大人の人数で開くので、子供はサイトで追加してください。",
         "momondo": "Kayakと同じグループの欧州系比較エンジン。欧州内の格安便に強い。",
-        "tripcom": "中国発の大手オンライン旅行会社。アジア方面や日本国内線が安いことが多い。"
+        "tripcom": "中国発の大手オンライン旅行会社。アジア方面や日本国内線が安いことが多い。",
+        "aviasales": "航空会社と代理店を比較し、日程に合う最安値を表示する航空券検索。",
+        "localrent": "地元のレンタカー会社から借りられ、クレジットカードの保証金が不要なことも多い。一部の国で利用可能。",
+        "kiwitaxi": "空港からホテルまで事前予約の専用送迎。定額で、ドライバーがネームボードを持って待機。",
+        "welcomepickups": "英語を話すドライバーが到着ロビーでネームボードを持って待機。定額・事前払い。",
+        "airalo": "海外でデータ通信できる旅行用eSIM。出発前に購入してスマホに入れ、着陸後すぐに接続。"
       },
       "ticketmaster": "Ticketmaster",
       "eventbrite": "Eventbrite",
@@ -459,7 +464,14 @@
       "googleflights": "Google Flights",
       "kayak": "Kayak",
       "momondo": "Momondo",
-      "tripcom": "Trip.com"
+      "tripcom": "Trip.com",
+      "transfers": "空港送迎",
+      "esim": "スマホ用eSIM",
+      "aviasales": "Aviasales",
+      "localrent": "Localrent",
+      "kiwitaxi": "Kiwitaxi",
+      "welcomepickups": "Welcome Pickups",
+      "airalo": "Airalo"
     },
     "rates": "現地通貨：1 {base} ≈ {value} {quote}",
     "ratesDemo": "（概算レート）",
@@ -731,10 +743,12 @@
       "flight": "航空券",
       "car": "レンタカー",
       "ticket": "チケットとツアー",
-      "event": "イベントと夜"
+      "event": "イベントと夜",
+      "arrival": "到着: 送迎とeSIM"
     },
     "statusAffiliate": "アフィリエイトリンク有効",
-    "statusPlain": "通常のリンク、手数料なし"
+    "statusPlain": "通常のリンク、手数料なし",
+    "redirect": "アフィリエイトリンクはTravelpayouts（tp.media）を経由します。クリックを記録してすぐにサイトへ移動します。料金は変わりません。"
   },
   "footer": {
     "madeWith": "オープンな地図と自由なデータで作られています",

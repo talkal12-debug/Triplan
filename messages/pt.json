@@ -450,7 +450,12 @@
         "googleflights": "O motor de voos da Google: rápido, todas as companhias, datas flexíveis. Sem programa de afiliados.",
         "kayak": "Comparador veterano do grupo Booking, com gráfico de preços por dia. Abre com os adultos; as crianças acrescentam-se no site.",
         "momondo": "Comparador europeu do mesmo grupo da Kayak, bom para voos baratos dentro da Europa.",
-        "tripcom": "Grande agência online da China, muitas vezes preços baixos para a Ásia e voos internos no Japão."
+        "tripcom": "Grande agência online da China, muitas vezes preços baixos para a Ásia e voos internos no Japão.",
+        "aviasales": "Buscador de voos que compara companhias e agências e mostra a tarifa mais barata para suas datas.",
+        "localrent": "Aluguel de carros de locadoras locais, muitas vezes sem caução no cartão. Em países selecionados.",
+        "kiwitaxi": "Transfer privado reservado do aeroporto ao hotel, com preço fixo e motorista esperando com placa.",
+        "welcomepickups": "Um motorista que fala inglês espera no desembarque com uma placa, a preço fixo pago antecipadamente.",
+        "airalo": "eSIM de viagem para dados no exterior: compre antes do voo, instale no celular e conecte ao pousar."
       },
       "ticketmaster": "Ticketmaster",
       "eventbrite": "Eventbrite",
@@ -459,7 +464,14 @@
       "googleflights": "Google Flights",
       "kayak": "Kayak",
       "momondo": "Momondo",
-      "tripcom": "Trip.com"
+      "tripcom": "Trip.com",
+      "transfers": "Transfer do aeroporto",
+      "esim": "eSIM para o celular",
+      "aviasales": "Aviasales",
+      "localrent": "Localrent",
+      "kiwitaxi": "Kiwitaxi",
+      "welcomepickups": "Welcome Pickups",
+      "airalo": "Airalo"
     },
     "rates": "Moeda do destino: 1 {base} ≈ {value} {quote}",
     "ratesDemo": "(câmbio aproximado)",
@@ -731,10 +743,12 @@
       "flight": "Voos",
       "car": "Aluguer de carro",
       "ticket": "Bilhetes e visitas",
-      "event": "Eventos e noites"
+      "event": "Eventos e noites",
+      "arrival": "Chegada: transfers e eSIM"
     },
     "statusAffiliate": "Link de afiliado ativo",
-    "statusPlain": "Link normal, sem comissão"
+    "statusPlain": "Link normal, sem comissão",
+    "redirect": "Os links de afiliado passam pela Travelpayouts (tp.media), que registra o clique e leva você direto ao site. Seu preço não muda."
   },
   "footer": {
     "madeWith": "Construído sobre mapas abertos e dados livres",

@@ -240,8 +240,19 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
           })}
           {plan.extras && plan.extras.links.flights.length > 0 && <AffiliateLinks links={plan.extras.links.flights} label={t("links.flights")} size="xs" />}
           {plan.extras && (plan.extras.links.cars?.length ?? 0) > 0 && <AffiliateLinks links={plan.extras.links.cars ?? []} label={t("links.car")} size="xs" />}
+          {plan.extras && (plan.extras.links.transfers?.length ?? 0) > 0 && <AffiliateLinks links={plan.extras.links.transfers ?? []} label={t("links.transfers")} size="xs" />}
+          {plan.extras && (plan.extras.links.esim?.length ?? 0) > 0 && <AffiliateLinks links={plan.extras.links.esim ?? []} label={t("links.esim")} size="xs" />}
           {plan.extras && (
-            <AffiliateAbout links={[...plan.extras.links.hotels.flatMap((h) => h.links), ...plan.extras.links.flights, ...(plan.extras.links.cars ?? [])]} className="mt-1" />
+            <AffiliateAbout
+              links={[
+                ...plan.extras.links.hotels.flatMap((h) => h.links),
+                ...plan.extras.links.flights,
+                ...(plan.extras.links.cars ?? []),
+                ...(plan.extras.links.transfers ?? []),
+                ...(plan.extras.links.esim ?? []),
+              ]}
+              className="mt-1"
+            />
           )}
         </div>
       {!readOnly && (

@@ -31,12 +31,17 @@ export const affiliateProviders = [
   "eventbrite",
   "songkick",
   "residentadvisor",
+  "aviasales",
+  "localrent",
+  "kiwitaxi",
+  "welcomepickups",
+  "airalo",
 ] as const;
 export type AffiliateProvider = (typeof affiliateProviders)[number];
 
 export const affiliateLinkSchema = z.object({
   provider: z.enum(affiliateProviders),
-  kind: z.enum(["hotel", "ticket", "flight", "car", "event"]),
+  kind: z.enum(["hotel", "ticket", "flight", "car", "event", "transfer", "esim"]),
   url: z.string().url(),
   /** true when an affiliate id was applied */
   affiliate: z.boolean(),
@@ -119,6 +124,15 @@ export type CarQuery = {
   dropOffPoint?: { lat: number; lng: number };
   /** Driver age matters for most rental sites; adults' default is fine. */
   driverAge?: number;
+  /** Localrent's page for the pick-up city or its country ("en/georgia/tbilisi/"), when it serves the place (data/partner-pages.json). */
+  localrentPath?: string | null;
+};
+
+/** Arrival helpers: airport transfer pages for the first city and eSIM pages per country (paths from data/partner-pages.json). */
+export type ArrivalQuery = {
+  kiwitaxiPath?: string | null;
+  welcomePickupsPath?: string | null;
+  airaloPaths?: string[];
 };
 
 const enc = encodeURIComponent;
@@ -131,6 +145,35 @@ const slug = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+
+/**
+ * Travelpayouts programs the TripZazu project is approved for: [campaign_id, p] as the
+ * dashboard's link builder prints them (Tools > Links, "Full link"). marker is the account
+ * id and trs the project id; both are public by design (they appear in every link).
+ * A click goes through tp.media, which records it and redirects to the deep link.
+ * Booking.com, Agoda, GetYourGuide, Viator and the other big programs open only after
+ * the site has 1,000 visitors a month for three months; add them here when approved.
+ */
+export const TRAVELPAYOUTS = {
+  marker: "828523",
+  trs: "623654",
+  programs: {
+    klook: [137, 4110],
+    tiqets: [89, 2074],
+    aviasales: [100, 4114],
+    localrent: [87, 2043],
+    kiwitaxi: [1, 647],
+    welcomepickups: [627, 8919],
+    airalo: [541, 8310],
+  } as Partial<Record<AffiliateProvider, readonly [number, number]>>,
+};
+
+/** The tp.media redirect template for an approved program. */
+export function travelpayoutsTemplate(provider: AffiliateProvider): string | undefined {
+  const prog = TRAVELPAYOUTS.programs[provider];
+  if (!prog) return undefined;
+  return `https://tp.media/r?campaign_id=${prog[0]}&marker=${TRAVELPAYOUTS.marker}&p=${prog[1]}&trs=${TRAVELPAYOUTS.trs}&u={url}`;
+}
 
 /** Appends the partner's tracking query (if configured) and reports whether it did. */
 function withTracking(url: string, provider: AffiliateProvider, ids: AffiliateIds, known?: string): { url: string; affiliate: boolean } {
@@ -194,13 +237,14 @@ export function ticketLinks(q: TicketQuery, ids: AffiliateIds = {}): AffiliateLi
   const tiqets = withTracking(`https://www.tiqets.com/en/search?q=${enc(query)}`, "tiqets", ids, ids.tiqetsPartner ? `partner=${enc(ids.tiqetsPartner)}` : undefined);
   const viator = withTracking(`https://www.viator.com/searchResults/all?text=${enc(query)}`, "viator", ids, ids.viatorPid ? `pid=${enc(ids.viatorPid)}&mcid=42383&medium=link` : undefined);
   const klook = withTracking(`https://www.klook.com/search/result/?query=${enc(query)}&date_range=${q.date}`, "klook", ids, ids.klookAid ? `aid=${enc(ids.klookAid)}` : undefined);
-  // GetYourGuide and Klook open on the day; Tiqets and Viator keep dates out of their URLs, so they come last.
-  return [
-    { provider: "getyourguide", kind: "ticket", ...gyg },
+  // Partners that pay a commission come first; among the rest, the ones that open on the day.
+  const links: AffiliateLink[] = [
     { provider: "klook", kind: "ticket", ...klook },
+    { provider: "getyourguide", kind: "ticket", ...gyg },
     { provider: "tiqets", kind: "ticket", ...tiqets },
     { provider: "viator", kind: "ticket", ...viator },
   ];
+  return earningFirst(links);
 }
 
 /** Skyscanner's childrenv2: every child's age, infants as 0 ("7-0"). */
@@ -216,7 +260,20 @@ export function flightLinks(q: FlightQuery, ids: AffiliateIds = {}): AffiliateLi
     ids,
     ids.kiwiAffilId ? `affilid=${enc(ids.kiwiAffilId)}` : undefined,
   );
-  const links: AffiliateLink[] = [{ provider: "kiwi", kind: "flight", ...kiwi }];
+  const links: AffiliateLink[] = [];
+  if (q.originIata && q.destinationIata) {
+    // Aviasales: /search/<from><ddmm><to><ddmm><adults><children><infants>, city codes so every airport is searched.
+    const ddmm = (d: string) => `${d.slice(8, 10)}${d.slice(5, 7)}`;
+    const kids = q.childrenAges.length;
+    const pax = `${q.adults}${kids || q.infants ? kids : ""}${q.infants ? q.infants : ""}`;
+    const aviasales = withTracking(
+      `https://www.aviasales.com/search/${metroCode(q.originIata)}${ddmm(q.departDate)}${metroCode(q.destinationIata)}${ddmm(q.returnDate)}${pax}`,
+      "aviasales",
+      ids,
+    );
+    links.push({ provider: "aviasales", kind: "flight", ...aviasales });
+  }
+  links.push({ provider: "kiwi", kind: "flight", ...kiwi });
   // Skyscanner's URL form is /flights/<origin code>/<destination code>/<yymmdd>/<yymmdd>/ and answers 404 to names.
   if (q.originIata && q.destinationIata) {
     const yymmdd = (d: string) => d.slice(2).replaceAll("-", "");
@@ -251,7 +308,7 @@ export function flightLinks(q: FlightQuery, ids: AffiliateIds = {}): AffiliateLi
     );
     links.push({ provider: "kayak", kind: "flight", ...kayak }, { provider: "momondo", kind: "flight", ...momondo }, { provider: "tripcom", kind: "flight", ...tripcom });
   }
-  return links;
+  return earningFirst(links);
 }
 
 export function carLinks(q: CarQuery, ids: AffiliateIds = {}): AffiliateLink[] {
@@ -273,10 +330,26 @@ export function carLinks(q: CarQuery, ids: AffiliateIds = {}): AffiliateLink[] {
     "discovercars",
     ids,
   );
-  return [
-    { provider: "rentalcars", kind: "car", ...rentalcars },
-    { provider: "discovercars", kind: "car", ...discover },
-  ];
+  const links: AffiliateLink[] = [];
+  // Localrent: local rental firms in the countries it serves; its city page asks for the dates.
+  if (q.localrentPath) links.push({ provider: "localrent", kind: "car", ...withTracking(`https://www.localrent.com/${q.localrentPath}`, "localrent", ids) });
+  links.push({ provider: "rentalcars", kind: "car", ...rentalcars }, { provider: "discovercars", kind: "car", ...discover });
+  return earningFirst(links);
+}
+
+/** Airport transfer for the first city and an eSIM for each country, only where the partner has a page for it. */
+export function arrivalLinks(q: ArrivalQuery, ids: AffiliateIds = {}): { transfers: AffiliateLink[]; esim: AffiliateLink[] } {
+  const transfers: AffiliateLink[] = [];
+  if (q.welcomePickupsPath) transfers.push({ provider: "welcomepickups", kind: "transfer", ...withTracking(`https://www.welcomepickups.com/${q.welcomePickupsPath}`, "welcomepickups", ids) });
+  if (q.kiwitaxiPath) transfers.push({ provider: "kiwitaxi", kind: "transfer", ...withTracking(`https://kiwitaxi.com/${q.kiwitaxiPath}`, "kiwitaxi", ids) });
+  // One Airalo link per trip: its page per country; a multi-country trip gets the first country's page.
+  const esim: AffiliateLink[] = q.airaloPaths?.[0] ? [{ provider: "airalo", kind: "esim", ...withTracking(`https://www.airalo.com/${q.airaloPaths[0]}`, "airalo", ids) }] : [];
+  return { transfers, esim };
+}
+
+/** Stable sort: links that carry a commission first, the rest keep their order. */
+function earningFirst(links: AffiliateLink[]): AffiliateLink[] {
+  return [...links.filter((l) => l.affiliate), ...links.filter((l) => !l.affiliate)];
 }
 
 export type EveningQuery = {
@@ -329,10 +402,12 @@ export function eveningLinks(q: EveningQuery, ids: AffiliateIds = {}): Affiliate
 export function affiliateIdsFromEnv(env: NodeJS.ProcessEnv = process.env): AffiliateIds {
   const query: Partial<Record<AffiliateProvider, string>> = {};
   const wrap: Partial<Record<AffiliateProvider, string>> = {};
+  // The approved Travelpayouts programs are on by default; TRAVELPAYOUTS_LINKS=false turns them off.
+  const tp = env.TRAVELPAYOUTS_LINKS !== "false";
   for (const p of affiliateProviders) {
     const v = env[`AFFILIATE_QUERY_${p.toUpperCase()}`];
     if (v) query[p] = v;
-    const w = wrapTemplate(env[`AFFILIATE_WRAP_${p.toUpperCase()}`]);
+    const w = wrapTemplate(env[`AFFILIATE_WRAP_${p.toUpperCase()}`]) ?? (tp ? travelpayoutsTemplate(p) : undefined);
     if (w) wrap[p] = w;
   }
   return {

@@ -8,7 +8,8 @@ import { refineTravel } from "@/lib/planner/refine";
 import { getCurrency, getHolidays, getRouting, getWeather, placesForCity, tryProvider } from "@/lib/providers/registry";
 import type { DailyWeather, PublicHoliday, Rates } from "@/lib/providers/types";
 import { agodaCityId } from "@/lib/data/agoda";
-import { affiliateIdsFromEnv, carLinks, flightLinks, hotelLinks, ticketLinks, type AffiliateLink } from "@/lib/providers/affiliate";
+import { affiliateIdsFromEnv, arrivalLinks, carLinks, flightLinks, hotelLinks, ticketLinks, type AffiliateLink } from "@/lib/providers/affiliate";
+import { airaloPath, kiwitaxiPath, localrentPath, welcomePickupsPath } from "@/lib/data/partner-pages";
 import { tripEndDate } from "@/lib/planner/types";
 import type { Locale } from "@/lib/i18n/locales";
 import { nearestAirport } from "@/lib/data/airports";
@@ -80,6 +81,10 @@ export type PlanExtras = {
     tickets: Record<string, AffiliateLink[]>;
     flights: AffiliateLink[];
     cars: AffiliateLink[];
+    /** Airport transfer for the first city (Welcome Pickups, Kiwitaxi), when the partner serves it. */
+    transfers?: AffiliateLink[];
+    /** An eSIM for the trip's country (Airalo). */
+    esim?: AffiliateLink[];
     /** "Where to sleep": areas per stay, ranked, each with hotel searches around its anchor place. */
     sleepZones: { stayId: string; zones: (SleepZone & { links: AffiliateLink[] })[] }[];
     version: number;
@@ -273,10 +278,23 @@ export async function buildPlanLinks(prefs: TripPreferences, itinerary: Itinerar
             dropOffDate: endDate,
             pickUpPoint: first.center,
             dropOffPoint: (last ?? first).center,
+            localrentPath: localrentPath(first.slug, first.countryCode),
           },
           ids,
         )
       : [];
 
-  return { hotels, sleepZones, tickets, flights, cars, version: LINKS_VERSION };
+  const countryCodes = [...new Set(itinerary.stays.map((s) => s.countryCode))];
+  const { transfers, esim } = first
+    ? arrivalLinks(
+        {
+          welcomePickupsPath: welcomePickupsPath(first.slug),
+          kiwitaxiPath: kiwitaxiPath(first.slug),
+          airaloPaths: countryCodes.map(airaloPath).filter((p): p is string => Boolean(p)),
+        },
+        ids,
+      )
+    : { transfers: [], esim: [] };
+
+  return { hotels, sleepZones, tickets, flights, cars, transfers, esim, version: LINKS_VERSION };
 }

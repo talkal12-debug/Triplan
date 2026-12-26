@@ -32,6 +32,9 @@ export const planExtrasSchema = z.object({
     flights: z.array(affiliateLinkSchema),
     /** Added in milestone 9; older saved plans have none. */
     cars: z.array(affiliateLinkSchema).optional(),
+    /** Added with the Travelpayouts programs (links version 10). */
+    transfers: z.array(affiliateLinkSchema).optional(),
+    esim: z.array(affiliateLinkSchema).optional(),
     /** "Where to sleep": areas per stay ranked by distance to every day, with hotel search links. Older plans get them on refresh. */
     sleepZones: z
       .array(

@@ -61,6 +61,10 @@ TripZazu מקשר מכל תוכנית טיול לאתרי הזמנה חיצונ�
 התבנית חייבת להתחיל ב-`https://` ולהכיל `{url}` פעם אחת בדיוק, אחרת המערכת מתעלמת ממנה והקישור נשאר רגיל.
 כשתבנית מוגדרת היא גוברת: הקישור כולו עובר דרך הרשת.
 
+## תוכניות Travelpayouts שכבר פעילות
+
+התוכניות שאושרו (Klook, Tiqets, Aviasales, Localrent, Kiwitaxi, Welcome Pickups, Airalo) מוגדרות בקוד, ב-`TRAVELPAYOUTS` ב-`src/lib/providers/affiliate.ts`. כשתוכנית נוספת מאושרת (למשל Booking.com אחרי שהאתר יגיע ל-1,000 מבקרים בחודש), מייצרים לה קישור ב-Tools → Links, מדליקים "Full link", ומעתיקים ממנו את `campaign_id` ואת `p` לרשימה.
+
 ## Travelpayouts Drive
 
 הקוד של Drive (מהדשבורד של Travelpayouts, מזהה 623654) נמצא ב-`src/lib/travelpayouts-drive.ts`. הוא הופך אוטומטית קישורים לאתרים שבתוכנית של Travelpayouts לקישורי שותפים.

@@ -450,7 +450,12 @@
         "googleflights": "Google 航班搜索：快速、覆盖所有航司、日期灵活。无联盟计划。",
         "kayak": "Booking 集团旗下的老牌比价网站，按日期显示价格图。链接按成人人数打开，儿童请在网站上添加。",
         "momondo": "与 Kayak 同集团的欧洲比价引擎，适合欧洲内的廉价航班。",
-        "tripcom": "来自中国的大型在线旅行社，飞亚洲和日本国内航线常有低价。"
+        "tripcom": "来自中国的大型在线旅行社，飞亚洲和日本国内航线常有低价。",
+        "aviasales": "机票搜索，比较航空公司和代理，显示你所选日期的最低价。",
+        "localrent": "向当地公司租车，很多地方无需信用卡押金。仅限部分国家。",
+        "kiwitaxi": "提前预订从机场到酒店的专车接送，价格固定，司机举牌等候。",
+        "welcomepickups": "讲英语的司机在到达大厅举牌等候，价格固定，提前支付。",
+        "airalo": "出境上网用的旅行 eSIM：出发前购买，装进手机，落地即可联网。"
       },
       "ticketmaster": "Ticketmaster",
       "eventbrite": "Eventbrite",
@@ -459,7 +464,14 @@
       "googleflights": "Google Flights",
       "kayak": "Kayak",
       "momondo": "Momondo",
-      "tripcom": "Trip.com"
+      "tripcom": "Trip.com",
+      "transfers": "机场接送",
+      "esim": "手机 eSIM",
+      "aviasales": "Aviasales",
+      "localrent": "Localrent",
+      "kiwitaxi": "Kiwitaxi",
+      "welcomepickups": "Welcome Pickups",
+      "airalo": "Airalo"
     },
     "rates": "目的地货币：1 {base} ≈ {value} {quote}",
     "ratesDemo": "（近似汇率）",
@@ -731,10 +743,12 @@
       "flight": "机票",
       "car": "租车",
       "ticket": "门票与旅行团",
-      "event": "活动与夜晚"
+      "event": "活动与夜晚",
+      "arrival": "抵达：接送与 eSIM"
     },
     "statusAffiliate": "联盟链接已启用",
-    "statusPlain": "普通链接，无佣金"
+    "statusPlain": "普通链接，无佣金",
+    "redirect": "联盟链接经由 Travelpayouts（tp.media）跳转：它记录点击并立即带你到网站。你的价格不变。"
   },
   "footer": {
     "madeWith": "基于开放地图和免费数据构建",

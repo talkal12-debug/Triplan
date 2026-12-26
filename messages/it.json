@@ -450,7 +450,12 @@
         "googleflights": "Il motore voli di Google: veloce, tutte le compagnie, date flessibili. Nessun programma di affiliazione.",
         "kayak": "Comparatore storico del gruppo Booking, con grafico dei prezzi per giorno. Si apre con gli adulti; i bambini si aggiungono sul sito.",
         "momondo": "Comparatore europeo dello stesso gruppo di Kayak, buono per voli economici in Europa.",
-        "tripcom": "Grande agenzia online cinese, spesso prezzi bassi per l'Asia e per i voli interni in Giappone."
+        "tripcom": "Grande agenzia online cinese, spesso prezzi bassi per l'Asia e per i voli interni in Giappone.",
+        "aviasales": "Motore di ricerca voli che confronta compagnie e agenzie e mostra la tariffa più bassa per le tue date.",
+        "localrent": "Noleggio auto da agenzie locali, spesso senza deposito con carta di credito. In alcuni paesi.",
+        "kiwitaxi": "Transfer privato prenotato dall'aeroporto all'hotel, a prezzo fisso, con autista che aspetta con un cartello.",
+        "welcomepickups": "Un autista che parla inglese ti aspetta agli arrivi con un cartello, a prezzo fisso pagato in anticipo.",
+        "airalo": "eSIM da viaggio per i dati all'estero: comprala prima del volo, installala sul telefono e connettiti all'atterraggio."
       },
       "ticketmaster": "Ticketmaster",
       "eventbrite": "Eventbrite",
@@ -459,7 +464,14 @@
       "googleflights": "Google Flights",
       "kayak": "Kayak",
       "momondo": "Momondo",
-      "tripcom": "Trip.com"
+      "tripcom": "Trip.com",
+      "transfers": "Transfer dall'aeroporto",
+      "esim": "eSIM per il telefono",
+      "aviasales": "Aviasales",
+      "localrent": "Localrent",
+      "kiwitaxi": "Kiwitaxi",
+      "welcomepickups": "Welcome Pickups",
+      "airalo": "Airalo"
     },
     "rates": "Valuta della destinazione: 1 {base} ≈ {value} {quote}",
     "ratesDemo": "(cambio approssimativo)",
@@ -731,10 +743,12 @@
       "flight": "Voli",
       "car": "Noleggio auto",
       "ticket": "Biglietti e tour",
-      "event": "Eventi e serate"
+      "event": "Eventi e serate",
+      "arrival": "Arrivo: transfer ed eSIM"
     },
     "statusAffiliate": "Link di affiliazione attivo",
-    "statusPlain": "Link normale, senza commissione"
+    "statusPlain": "Link normale, senza commissione",
+    "redirect": "I link di affiliazione passano da Travelpayouts (tp.media), che registra il clic e ti porta subito al sito. Il tuo prezzo non cambia."
   },
   "footer": {
     "madeWith": "Costruito su mappe aperte e dati liberi",

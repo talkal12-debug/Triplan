@@ -450,7 +450,12 @@
         "googleflights": "Google's flight search: fast, every airline, flexible dates. No affiliate program.",
         "kayak": "Long-standing comparison site of the Booking group, with a price graph by day. Opens with the adults; add children on the site.",
         "momondo": "European comparison engine from the same group as Kayak, good for cheap flights within Europe.",
-        "tripcom": "Large online agency from China, often low fares to Asia and for domestic flights in Japan."
+        "tripcom": "Large online agency from China, often low fares to Asia and for domestic flights in Japan.",
+        "aviasales": "Flight search that compares airlines and agencies and shows the cheapest fare for your dates.",
+        "localrent": "Car rental from local firms, often with no credit-card deposit. Available in selected countries.",
+        "kiwitaxi": "Private transfer booked ahead from the airport to your hotel, at a fixed price with a driver holding a sign.",
+        "welcomepickups": "An English-speaking driver waiting at arrivals with a sign, at a fixed price paid in advance.",
+        "airalo": "Travel eSIM for mobile data abroad: buy before you fly, install on your phone and connect on landing."
       },
       "ticketmaster": "Ticketmaster",
       "eventbrite": "Eventbrite",
@@ -459,7 +464,14 @@
       "googleflights": "Google Flights",
       "kayak": "Kayak",
       "momondo": "Momondo",
-      "tripcom": "Trip.com"
+      "tripcom": "Trip.com",
+      "transfers": "Airport transfer",
+      "esim": "Phone eSIM",
+      "aviasales": "Aviasales",
+      "localrent": "Localrent",
+      "kiwitaxi": "Kiwitaxi",
+      "welcomepickups": "Welcome Pickups",
+      "airalo": "Airalo"
     },
     "rates": "Destination currency: 1 {base} ≈ {value} {quote}",
     "ratesDemo": "(approximate rate)",
@@ -731,10 +743,12 @@
       "flight": "Flights",
       "car": "Car rental",
       "ticket": "Tickets and tours",
-      "event": "Events and evenings"
+      "event": "Events and evenings",
+      "arrival": "Arrival: transfers and eSIM"
     },
     "statusAffiliate": "Affiliate link active",
-    "statusPlain": "Plain link, no commission"
+    "statusPlain": "Plain link, no commission",
+    "redirect": "Affiliate links go through Travelpayouts (tp.media), which records the click and forwards you straight to the site. Your price does not change."
   },
   "footer": {
     "madeWith": "Built on open maps and free data",

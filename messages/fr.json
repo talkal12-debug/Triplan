@@ -450,7 +450,12 @@
         "googleflights": "Le moteur de vols de Google : rapide, toutes les compagnies, dates flexibles. Pas de programme d'affiliation.",
         "kayak": "Comparateur historique du groupe Booking, avec un graphique des prix par jour. S'ouvre avec les adultes ; ajoutez les enfants sur le site.",
         "momondo": "Comparateur européen du même groupe que Kayak, bon pour les vols pas chers en Europe.",
-        "tripcom": "Grande agence en ligne chinoise, souvent des tarifs bas vers l'Asie et pour les vols intérieurs au Japon."
+        "tripcom": "Grande agence en ligne chinoise, souvent des tarifs bas vers l'Asie et pour les vols intérieurs au Japon.",
+        "aviasales": "Comparateur de vols qui confronte compagnies et agences et affiche le tarif le moins cher pour vos dates.",
+        "localrent": "Location de voitures auprès d'agences locales, souvent sans caution par carte bancaire. Dans certains pays.",
+        "kiwitaxi": "Transfert privé réservé à l'avance de l'aéroport à l'hôtel, à prix fixe, chauffeur avec pancarte.",
+        "welcomepickups": "Un chauffeur anglophone vous attend à l'arrivée avec une pancarte, à prix fixe payé d'avance.",
+        "airalo": "eSIM de voyage pour les données à l'étranger : achetez-la avant le départ, installez-la et connectez-vous dès l'atterrissage."
       },
       "ticketmaster": "Ticketmaster",
       "eventbrite": "Eventbrite",
@@ -459,7 +464,14 @@
       "googleflights": "Google Flights",
       "kayak": "Kayak",
       "momondo": "Momondo",
-      "tripcom": "Trip.com"
+      "tripcom": "Trip.com",
+      "transfers": "Transfert depuis l'aéroport",
+      "esim": "eSIM pour le téléphone",
+      "aviasales": "Aviasales",
+      "localrent": "Localrent",
+      "kiwitaxi": "Kiwitaxi",
+      "welcomepickups": "Welcome Pickups",
+      "airalo": "Airalo"
     },
     "rates": "Monnaie de la destination : 1 {base} ≈ {value} {quote}",
     "ratesDemo": "(taux approximatif)",
@@ -731,10 +743,12 @@
       "flight": "Vols",
       "car": "Location de voiture",
       "ticket": "Billets et visites",
-      "event": "Événements et soirées"
+      "event": "Événements et soirées",
+      "arrival": "Arrivée : transferts et eSIM"
     },
     "statusAffiliate": "Lien d'affiliation actif",
-    "statusPlain": "Lien simple, sans commission"
+    "statusPlain": "Lien simple, sans commission",
+    "redirect": "Les liens affiliés passent par Travelpayouts (tp.media), qui enregistre le clic et vous redirige aussitôt vers le site. Votre prix ne change pas."
   },
   "footer": {
     "madeWith": "Construit sur des cartes ouvertes et des données libres",

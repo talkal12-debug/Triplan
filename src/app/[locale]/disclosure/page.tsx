@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("title") };
 }
 
-const kinds: Record<AffiliateProvider, "hotel" | "ticket" | "flight" | "car" | "event"> = {
+const kinds: Record<AffiliateProvider, "hotel" | "ticket" | "flight" | "car" | "event" | "arrival"> = {
   booking: "hotel",
   hotelscom: "hotel",
   agoda: "hotel",
@@ -32,6 +32,11 @@ const kinds: Record<AffiliateProvider, "hotel" | "ticket" | "flight" | "car" | "
   eventbrite: "event",
   songkick: "event",
   residentadvisor: "event",
+  aviasales: "flight",
+  localrent: "car",
+  kiwitaxi: "arrival",
+  welcomepickups: "arrival",
+  airalo: "arrival",
 };
 
 /** Which partners currently carry a tracking id (server-side env), so the page tells the truth. */
@@ -54,7 +59,7 @@ export default async function DisclosurePage({ params }: Props) {
   const tl = await getTranslations("plan.links");
   const active = activePrograms();
   const drive = travelpayoutsDriveEnabled();
-  const groups = ["hotel", "flight", "car", "ticket", "event"] as const;
+  const groups = ["hotel", "flight", "car", "ticket", "event", "arrival"] as const;
 
   return (
     <article className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6">
@@ -64,6 +69,7 @@ export default async function DisclosurePage({ params }: Props) {
         <p>{t("affiliate")}</p>
         <p>{t("marking")}</p>
         <p>{t("data")}</p>
+        {active.size > 0 && <p>{t("redirect")}</p>}
         {drive && <p>{t("drive")}</p>}
         {active.size === 0 && !drive && <p className="rounded-md border border-dashed p-4 text-sm">{t("noKeys")}</p>}
       </div>

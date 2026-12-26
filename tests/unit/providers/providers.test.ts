@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { affiliateIdsFromEnv, carLinks, flightLinks, hotelLinks, ticketLinks } from "@/lib/providers/affiliate";
+import { affiliateIdsFromEnv, arrivalLinks, carLinks, flightLinks, hotelLinks, ticketLinks } from "@/lib/providers/affiliate";
 import { classify, enrichWithWikidata, iconicityFromSitelinks, slugify, toPlace, type WikidataFacts } from "@/lib/providers/pois/osm";
 import { osrmRouting } from "@/lib/providers/routing/osrm";
 import { estimateRouting } from "@/lib/providers/routing/estimate";
@@ -45,14 +45,18 @@ describe("affiliate links", () => {
     const booking = hotelLinks(q, ids).find((l) => l.provider === "booking")!;
     expect(booking.affiliate).toBe(true);
     expect(booking.url).toContain("aid=12345");
-    const gyg = ticketLinks({ placeName: "Belém Tower", city: "Lisbon", date: "2026-10-17" }, ids)[0];
-    expect(gyg.provider).toBe("getyourguide");
+    const tickets = ticketLinks({ placeName: "Belém Tower", city: "Lisbon", date: "2026-10-17" }, ids);
+    // Partners that pay come first.
+    expect(tickets.map((l) => l.affiliate)).toEqual([true, true, true, false]);
+    const gyg = tickets.find((l) => l.provider === "getyourguide")!;
     expect(gyg.url).toContain("partner_id=TRIP");
     expect(gyg.url).toContain("Bel%C3%A9m%20Tower%20Lisbon");
   });
 
   it("builds flight links from the traveller's city with dates and passengers", () => {
-    const [kiwi, skyscanner, google, kayak, momondo, tripcom] = flightLinks({ originCity: "Tel Aviv", originCountryName: "Israel", originIata: "TLV", destinationCity: "Tokyo", destinationCountryName: "Japan", destinationIata: "HND", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 2, childrenAges: [7], infants: 1 });
+    const [aviasales, kiwi, skyscanner, google, kayak, momondo, tripcom] = flightLinks({ originCity: "Tel Aviv", originCountryName: "Israel", originIata: "TLV", destinationCity: "Tokyo", destinationCountryName: "Japan", destinationIata: "HND", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 2, childrenAges: [7], infants: 1 });
+    // Aviasales: city codes, ddmm dates, then adults, children, infants.
+    expect(aviasales.url).toBe("https://www.aviasales.com/search/TLV1610TYO2310211");
     // Kiwi needs "city-country" on both ends: "tel-aviv" alone lands on its home page.
     expect(kiwi.url).toContain("/tel-aviv-israel/tokyo-japan/2026-10-16/2026-10-23");
     expect(kiwi.url).toContain("children=1&infants=1");
@@ -72,7 +76,11 @@ describe("affiliate links", () => {
   });
 
   it("builds car rental links for the trip dates and applies raw tracking queries", () => {
-    const [rentalcars, discover] = carLinks({ pickUpCity: "Rome", dropOffCity: "Rome", countryName: "Italy", pickUpDate: "2026-10-16", dropOffDate: "2026-10-20", pickUpPoint: { lat: 41.89, lng: 12.49 } }, { query: { discovercars: "a_aid=triplan" } });
+    const cars = carLinks({ pickUpCity: "Rome", dropOffCity: "Rome", countryName: "Italy", pickUpDate: "2026-10-16", dropOffDate: "2026-10-20", pickUpPoint: { lat: 41.89, lng: 12.49 } }, { query: { discovercars: "a_aid=triplan" } });
+    // The one with a tracking id moves to the front.
+    expect(cars.map((l) => l.provider)).toEqual(["discovercars", "rentalcars"]);
+    const rentalcars = cars.find((l) => l.provider === "rentalcars")!;
+    const discover = cars.find((l) => l.provider === "discovercars")!;
     // Rentalcars searches by coordinates: a place name shows an error page.
     expect(rentalcars.url).toContain("coordinates=41.8900%2C12.4900");
     expect(rentalcars.url).toContain("puYear=2026");
@@ -100,6 +108,7 @@ describe("affiliate links", () => {
       AFFILIATE_WRAP_KIWI: "https://tp.media/r?marker=9&p=3555&u={url}",
       AFFILIATE_WRAP_AGODA: "not a url {url}",
       AFFILIATE_WRAP_HOTELSCOM: "https://example.com/no-slot",
+      TRAVELPAYOUTS_LINKS: "false",
     } as unknown as NodeJS.ProcessEnv);
     expect(Object.keys(ids.wrap ?? {}).sort()).toEqual(["booking", "kiwi"]);
     const hotels = hotelLinks(q, ids);
@@ -109,9 +118,32 @@ describe("affiliate links", () => {
     expect(decodeURIComponent(booking.url.split("?url=")[1])).toContain("checkin=2026-10-16");
     expect(hotels.find((l) => l.provider === "agoda")!.affiliate).toBe(false);
     expect(hotels.find((l) => l.provider === "hotelscom")!.affiliate).toBe(false);
-    const kiwi = flightLinks({ originCity: "Tel Aviv", destinationCity: "Rome", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 1, children: 0 }, ids)[0];
+    const kiwi = flightLinks({ originCity: "Tel Aviv", destinationCity: "Rome", departDate: "2026-10-16", returnDate: "2026-10-23", adults: 1, childrenAges: [], infants: 0 }, ids).find((l) => l.provider === "kiwi")!;
     expect(kiwi.url).toMatch(/^https:\/\/tp\.media\/r\?marker=9&p=3555&u=https%3A%2F%2Fwww\.kiwi\.com%2F/);
     expect(kiwi.affiliate).toBe(true);
+  });
+
+  it("sends the approved Travelpayouts programs through tp.media by default", () => {
+    const ids = affiliateIdsFromEnv({} as unknown as NodeJS.ProcessEnv);
+    expect(Object.keys(ids.wrap ?? {}).sort()).toEqual(["airalo", "aviasales", "kiwitaxi", "klook", "localrent", "tiqets", "welcomepickups"]);
+    const klook = ticketLinks({ placeName: "Ang Thong", city: "Koh Samui", date: "2027-04-07" }, ids)[0];
+    expect(klook.provider).toBe("klook");
+    expect(klook.affiliate).toBe(true);
+    expect(klook.url).toMatch(/^https:\/\/tp\.media\/r\?campaign_id=137&marker=828523&p=4110&trs=623654&u=https%3A%2F%2Fwww\.klook\.com%2Fsearch/);
+    expect(decodeURIComponent(klook.url.split("&u=")[1])).toContain("date_range=2027-04-07");
+    // Booking.com is not approved yet: a plain link, after the paying ones.
+    expect(hotelLinks(q, ids).every((l) => !l.affiliate)).toBe(true);
+    expect(Object.keys(affiliateIdsFromEnv({ TRAVELPAYOUTS_LINKS: "false" } as unknown as NodeJS.ProcessEnv).wrap ?? {})).toEqual([]);
+  });
+
+  it("offers transfers and an eSIM only where the partner has a page", () => {
+    const ids = affiliateIdsFromEnv({} as unknown as NodeJS.ProcessEnv);
+    const { transfers, esim } = arrivalLinks({ welcomePickupsPath: "lisbon/airport-transfer/", kiwitaxiPath: null, airaloPaths: ["portugal-esim", "spain-esim"] }, ids);
+    expect(transfers.map((l) => l.provider)).toEqual(["welcomepickups"]);
+    expect(decodeURIComponent(transfers[0].url.split("&u=")[1])).toBe("https://www.welcomepickups.com/lisbon/airport-transfer/");
+    expect(esim).toHaveLength(1);
+    expect(decodeURIComponent(esim[0].url.split("&u=")[1])).toBe("https://www.airalo.com/portugal-esim");
+    expect(arrivalLinks({}, ids)).toEqual({ transfers: [], esim: [] });
   });
 });
 
