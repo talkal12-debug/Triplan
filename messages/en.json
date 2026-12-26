@@ -67,7 +67,8 @@
     "account": "My account",
     "profile": "My profile",
     "myTrips": "My trips",
-    "synced": "Synced to account"
+    "synced": "Synced to account",
+    "subtitleGoogle": "Sign in quickly with your Google account, no new password. An account keeps your trips in the cloud, syncs them between devices and lets you plan together."
   },
   "profile": {
     "title": "My profile",

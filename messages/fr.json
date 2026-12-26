@@ -67,7 +67,8 @@
     "account": "Mon compte",
     "profile": "Mon profil",
     "myTrips": "Mes voyages",
-    "synced": "Synchronisé avec le compte"
+    "synced": "Synchronisé avec le compte",
+    "subtitleGoogle": "Connectez-vous rapidement avec votre compte Google, sans nouveau mot de passe. Le compte garde vos voyages dans le cloud, les synchronise entre vos appareils et permet de planifier à plusieurs."
   },
   "profile": {
     "title": "Mon profil",

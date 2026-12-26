@@ -16,6 +16,14 @@ export function isDemoLoginEnabled(): boolean {
   return env.NODE_ENV !== "production" || env.AUTH_DEMO_LOGIN === "true";
 }
 
+/**
+ * Whether the email form is offered: only when the link can actually reach the visitor (Resend
+ * configured) or in demo mode. Live without an email service the form would only fail, so it is hidden.
+ */
+export function isEmailLoginEnabled(): boolean {
+  return Boolean(getEnv().AUTH_RESEND_KEY) || isDemoLoginEnabled();
+}
+
 export function isGoogleEnabled(): boolean {
   const env = getEnv();
   return Boolean(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET);

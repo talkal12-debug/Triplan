@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { inputClass } from "@/components/wizard/controls";
 
 type Props = {
+  /** The email form; off live until an email service is set up. */
+  email: boolean;
   google: boolean;
   demoLink: boolean;
   callbackUrl: string;
@@ -15,11 +17,11 @@ type Props = {
 };
 
 /**
- * Email magic link (always) + Google (when configured).
+ * Email magic link (when it can be delivered) + Google (when configured).
  * In demo mode (no email service) the link comes back from /api/auth/demo-link
  * and is shown as a button, so the whole flow works without any key.
  */
-export function SignInForm({ google, demoLink, callbackUrl, hadError }: Props) {
+export function SignInForm({ email: emailEnabled, google, demoLink, callbackUrl, hadError }: Props) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const [email, setEmail] = useState("");
@@ -64,7 +66,7 @@ export function SignInForm({ google, demoLink, callbackUrl, hadError }: Props) {
             </Button>
           )}
         </div>
-      ) : (
+      ) : !emailEnabled ? null : (
         <form onSubmit={submit} className="space-y-3">
           <label htmlFor="signin-email" className="block text-sm font-medium">
             {t("email")}
@@ -93,10 +95,15 @@ export function SignInForm({ google, demoLink, callbackUrl, hadError }: Props) {
         </form>
       )}
 
+      {!emailEnabled && error && (
+        <p className="text-sm text-destructive" role="alert">
+          {error}
+        </p>
+      )}
       {google && state !== "sent" && (
         <>
-          <p className="text-center text-xs text-muted-foreground">{t("or")}</p>
-          <Button type="button" variant="outline" className="w-full" onClick={() => signIn("google", { callbackUrl })}>
+          {emailEnabled && <p className="text-center text-xs text-muted-foreground">{t("or")}</p>}
+          <Button type="button" variant={emailEnabled ? "outline" : "default"} className="w-full" onClick={() => signIn("google", { callbackUrl })}>
             {t("google")}
           </Button>
         </>

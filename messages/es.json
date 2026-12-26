@@ -67,7 +67,8 @@
     "account": "Mi cuenta",
     "profile": "Mi perfil",
     "myTrips": "Mis viajes",
-    "synced": "Sincronizado con la cuenta"
+    "synced": "Sincronizado con la cuenta",
+    "subtitleGoogle": "Entra rápido con tu cuenta de Google, sin contraseña nueva. La cuenta guarda tus viajes en la nube, los sincroniza entre dispositivos y permite planificar en grupo."
   },
   "profile": {
     "title": "Mi perfil",

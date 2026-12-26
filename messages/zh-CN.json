@@ -67,7 +67,8 @@
     "account": "我的账户",
     "profile": "我的资料",
     "myTrips": "我的旅行",
-    "synced": "已同步到账户"
+    "synced": "已同步到账户",
+    "subtitleGoogle": "使用 Google 账号快速登录，无需新密码。账号会把你的行程保存在云端，在设备间同步，并支持共同规划。"
   },
   "profile": {
     "title": "我的资料",

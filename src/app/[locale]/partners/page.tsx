@@ -22,7 +22,7 @@ export default async function PartnersPage({ params }: Props) {
   const t = await getTranslations("partners");
   const uiLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   return (
-    <PartnersShell title={t("title")} intro={t("intro")} back={false}>
+    <PartnersShell title={t("title")} intro={t("intro")} back={false} hero>
       <Suspense>
         <PartnersHub countries={getCountriesLite(uiLocale)} />
       </Suspense>
