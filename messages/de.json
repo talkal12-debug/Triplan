@@ -206,6 +206,7 @@
     "building": "Ihr Plan wird erstellt...",
     "failed": "Wir konnten keinen Plan erstellen. {message}",
     "failedUnsupported": "Dieses Ziel wird noch nicht unterstützt.",
+    "failedRetry": "Wir konnten keinen Plan erstellen. Bitte versuche es noch einmal, und schreib uns, wenn es wieder passiert.",
     "generatedNote": "Sehenswürdigkeiten an den Demozielen wurden manuell mit OpenStreetMap abgeglichen. ÖPNV-Zeiten sind Schätzungen.",
     "dayTitle": "Tag {n}",
     "kinds": {

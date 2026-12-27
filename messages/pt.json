@@ -206,6 +206,7 @@
     "building": "A criar o seu plano...",
     "failed": "Não conseguimos criar um plano. {message}",
     "failedUnsupported": "Este destino ainda não é suportado.",
+    "failedRetry": "Não conseguimos criar um plano. Tente novamente e, se continuar acontecendo, escreva para nós.",
     "generatedNote": "As atrações nos destinos de demonstração foram verificadas à mão no OpenStreetMap. Os tempos de transporte público são estimativas.",
     "dayTitle": "Dia {n}",
     "kinds": {

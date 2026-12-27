@@ -206,6 +206,7 @@
     "building": "プランを作成中...",
     "failed": "プランを作成できませんでした。{message}",
     "failedUnsupported": "この目的地はまだ対応していません。",
+    "failedRetry": "プランを作成できませんでした。もう一度お試しください。繰り返し起きる場合はご連絡ください。",
     "generatedNote": "デモ目的地の観光スポットはOpenStreetMapと手作業で照合済みです。公共交通機関の所要時間は推定です。",
     "dayTitle": "{n}日目",
     "kinds": {

@@ -191,7 +191,10 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
   let dayEnd = budget.dayEnd;
   if ((day.kind === "arrival" || day.kind === "arrival_departure") && prefs.dates.arrivalTime) {
     const [h, m] = prefs.dates.arrivalTime.split(":").map(Number);
-    t = Math.max(t, h * 60 + m + 120);
+    const landed = h * 60 + m;
+    // Two hours from landing to the hotel, but a night flight still checks in on the same day:
+    // past midnight the times would leave the day (and the plan would fail validation).
+    t = Math.max(t, Math.min(landed + 120, Math.max(landed, 23 * 60 + 30)));
   }
   if ((day.kind === "departure" || day.kind === "arrival_departure") && prefs.dates.departureTime) {
     const [h, m] = prefs.dates.departureTime.split(":").map(Number);

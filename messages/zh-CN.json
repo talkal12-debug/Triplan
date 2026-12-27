@@ -206,6 +206,7 @@
     "building": "正在生成您的计划...",
     "failed": "无法生成计划。{message}",
     "failedUnsupported": "暂不支持此目的地。",
+    "failedRetry": "无法生成行程。请再试一次，如果问题仍然出现，请联系我们。",
     "generatedNote": "演示目的地的景点已人工对照 OpenStreetMap 核实。公共交通时间为估算值。",
     "dayTitle": "第 {n} 天",
     "kinds": {

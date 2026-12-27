@@ -206,6 +206,7 @@
     "building": "Building your plan...",
     "failed": "We could not build a plan. {message}",
     "failedUnsupported": "This destination is not supported yet.",
+    "failedRetry": "We could not build a plan. Please try again, and if it keeps happening, write to us.",
     "generatedNote": "Attractions at the demo destinations were hand-checked against OpenStreetMap. Public-transport times are estimates.",
     "dayTitle": "Day {n}",
     "kinds": {

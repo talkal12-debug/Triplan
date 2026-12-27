@@ -149,8 +149,10 @@ export function GuestTripView({ id, ctx }: Props) {
       });
       const json: unknown = await res.json();
       if (!res.ok) {
-        const msg = (json as { error?: string }).error === "unsupported_destination" ? tp("failedUnsupported") : (json as { message?: string }).message ?? res.statusText;
-        setError(tp("failed", { message: msg }));
+        const unsupported = (json as { error?: string }).error === "unsupported_destination";
+        // Technical details go to the console, not to the traveller.
+        if (!unsupported) console.error("plan build failed", res.status, json);
+        setError(unsupported ? tp("failed", { message: tp("failedUnsupported") }) : tp("failedRetry"));
         return;
       }
       const data = json as { itinerary: unknown; places: unknown; cities: unknown; extras?: unknown; diagnostics: { unused: string[] } };
@@ -158,7 +160,8 @@ export function GuestTripView({ id, ctx }: Props) {
       const updated = updateGuestTrip(trip.id, { plan });
       if (updated) setTrip(updated);
     } catch (err) {
-      setError(tp("failed", { message: (err as Error).message }));
+      console.error("plan build failed", err);
+      setError(tp("failedRetry"));
     } finally {
       setBuilding(false);
     }

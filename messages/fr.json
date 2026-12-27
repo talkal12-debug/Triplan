@@ -206,6 +206,7 @@
     "building": "Construction de votre plan...",
     "failed": "Impossible de construire un plan. {message}",
     "failedUnsupported": "Cette destination n'est pas encore prise en charge.",
+    "failedRetry": "Nous n’avons pas pu créer de programme. Réessayez et, si cela se reproduit, écrivez-nous.",
     "generatedNote": "Les attractions des destinations démo ont été vérifiées à la main avec OpenStreetMap. Les temps en transports en commun sont estimés.",
     "dayTitle": "Jour {n}",
     "kinds": {
