@@ -11,7 +11,7 @@ export const SITE_CONTACT = {
 };
 
 /** Date the privacy policy and accessibility statement were last reviewed (ISO). */
-export const LEGAL_UPDATED = "2026-12-26";
+export const LEGAL_UPDATED = "2026-12-27";
 
 /** Public origin of the site, used for the sitemap, robots.txt and absolute links. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://tripzazu.vercel.app").replace(/\/$/, "");

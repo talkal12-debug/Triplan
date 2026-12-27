@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const sections = ["local", "account", "sharing", "partners", "planning", "booking"] as const;
-const services = ["vercel", "neon", "resend", "google", "media", "travelpayouts"] as const;
+const services = ["vercel", "analytics", "neon", "resend", "google", "media", "travelpayouts"] as const;
 const cookies = [
   { name: "NEXT_LOCALE", key: "locale" },
   { name: "authjs.*", key: "auth" },

@@ -1533,6 +1533,7 @@
     "services": {
       "title": "Services qui voient des informations vous concernant",
       "vercel": "Vercel héberge le site. Comme tout serveur, il enregistre les adresses IP et les heures d'accès.",
+      "analytics": "Vercel Web Analytics compte les visites des pages, sans cookies. Il voit l'adresse de la page, le site d'où vous venez, le pays, le type d'appareil et le navigateur. Les visiteurs ne sont distingués que par un identifiant temporaire réinitialisé chaque jour : impossible de vous suivre d'un jour à l'autre ou d'un site à l'autre.",
       "neon": "Neon est la base de données qui contient les comptes et les voyages des utilisateurs inscrits.",
       "resend": "Resend envoie l'e-mail de connexion et reçoit donc l'adresse e-mail que vous avez saisie.",
       "google": "Google, uniquement si vous choisissez de vous connecter avec un compte Google.",

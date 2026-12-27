@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { shareMeta } from "@/lib/share-meta";
 import { ArrowLeft, ArrowRight, CloudOff, Eye, Users } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -11,6 +13,14 @@ import { sampleDay } from "@/lib/data/sample-day";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string }> };
+
+/** The link preview shows the first hero photo (Cappadocia's balloons). */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const uiLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const t = await getTranslations({ locale, namespace: "common" });
+  return shareMeta({ locale, title: t("appName"), description: t("tagline"), image: showcase(heroPicks, uiLocale)[0]?.image });
+}
 
 /** Rebuilt at most hourly, so the sample day in the hero turns over each day. */
 export const revalidate = 3600;

@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { localeDir } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/site";
+import { shareMeta } from "@/lib/share-meta";
+import { Analytics } from "@/components/layout/analytics";
 import { Providers } from "@/components/layout/providers";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -36,6 +38,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: { default: t("appName"), template: `%s · ${t("appName")}` },
     description: t("tagline"),
+    ...shareMeta({ locale, title: t("appName"), description: t("tagline") }),
     applicationName: t("appName"),
     manifest: "/manifest.webmanifest",
     appleWebApp: { capable: true, statusBarStyle: "default", title: t("appName") },
@@ -96,6 +99,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             <ConsentBanner driveSrc={travelpayoutsDriveEnabled() ? TRAVELPAYOUTS_DRIVE_SRC : null} />
           </Providers>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

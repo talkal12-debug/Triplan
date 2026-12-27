@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/share-meta";
 import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,7 +13,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "partners" });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), ...shareMeta({ locale, title: t("title"), description: t("intro") }) };
 }
 
 /** The travel-partner board. The page is static; who is signed in is read on the client. */

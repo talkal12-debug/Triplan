@@ -78,14 +78,16 @@ const empty: PartnerPages = { airalo: {}, localrentCountry: {}, localrent: {}, k
 const pages: PartnerPages = fs.existsSync(OUT) && !process.env.FULL ? { ...empty, ...JSON.parse(fs.readFileSync(OUT, "utf8")) } : empty;
 
 /** The path of the page the URL lands on, or null for 404 / a redirect away from it. */
-/** Kiwitaxi answers 429/503 after a few hundred quick requests, so it gets a slower pace. */
-const PACE: Record<string, number> = { "kiwitaxi.com": 4000 };
+/** Kiwitaxi answers 429 after a few hundred quick requests, so it gets a slower pace. */
+const PACE: Record<string, number> = { "kiwitaxi.com": Number(process.env.KIWITAXI_PACE_MS) || 2000 };
+/** Hosts whose missing pages come back as 503 instead of 404 (Kiwitaxi does): not a throttle, just "no page". */
+const MISSING_IS_503 = new Set(["kiwitaxi.com"]);
 async function probe(url: string, keep: (finalPath: string) => boolean): Promise<string | null> {
   let res: Response | null = null;
   for (let attempt = 0; attempt < 4; attempt++) {
     await sleep(PACE[new URL(url).host] ?? 1000);
     res = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "en" }, redirect: "follow" });
-    if (res.status !== 429 && res.status < 500) break;
+    if (res.status !== 429 && (res.status < 500 || (res.status === 503 && MISSING_IS_503.has(new URL(url).host)))) break;
     await res.arrayBuffer();
     const wait = Number(res.headers.get("retry-after")) || 60;
     console.log(`HTTP ${res.status} ${url}: waiting ${wait}s`);
@@ -151,7 +153,8 @@ if (mine.includes("kiwitaxi")) {
       const urls = countrySlugs(country).flatMap((cs) => citySlugs(city).map((s) => `https://kiwitaxi.com/en/${cs}/${s}`));
       pages.kiwitaxi[city.slug] = await first(urls.slice(0, 4), (p) => p.split("/").filter(Boolean).length === 3 && !p.includes("search"));
     }
-    if (!(city.slug in pages.welcomepickups)) {
+    // Welcome Pickups puts scripts behind a Cloudflare challenge ("Just a moment..."): not probed, not worked around.
+    if (process.env.WELCOME_PICKUPS === "1" && !(city.slug in pages.welcomepickups)) {
       pages.welcomepickups[city.slug] = await first(citySlugs(city).map((s) => `https://www.welcomepickups.com/${s}/airport-transfer/`), (p) => p.endsWith("airport-transfer/"));
     }
     if (++n % 20 === 0) {

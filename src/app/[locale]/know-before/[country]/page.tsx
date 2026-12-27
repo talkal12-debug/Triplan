@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/share-meta";
+import { countryPhoto } from "@/lib/data/showcase";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -39,7 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   const t = await getTranslations({ locale, namespace: "knowBefore" });
   const uiLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-  return { title: `${countryName(c, uiLocale)} · ${t("title")}` };
+  const title = `${countryName(c, uiLocale)} · ${t("title")}`;
+  const image = countryPhoto(c.code);
+  return { title, ...shareMeta({ locale, title, description: t("countryIntro", { country: countryName(c, uiLocale) }), image }) };
 }
 
 const officialLinks = [

@@ -1,7 +1,8 @@
 import "server-only";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getWorldCity } from "./world";
+import { getWorldCities, getWorldCity } from "./world";
+import { getSeedCities } from "./pois";
 import { countryName, getCountry } from "./countries";
 import type { WikiImage } from "@/lib/images";
 import type { Locale } from "@/lib/i18n/locales";
@@ -80,4 +81,21 @@ export function catalogueCounts(): { countries: number; places: number } {
   const floor10 = (n: number) => Math.floor(n / 10) * 10;
   counts = { countries: floor10(codes.size), places: floor10(places) };
   return counts;
+}
+
+/**
+ * The photo that stands for a country in a link preview: the given city if it has one, else a home-page
+ * pick of that country (New York for the US), else the capital, else the first demo city (listed by
+ * importance), else any city with a photo (world cities are stored A-Z, so that one is arbitrary).
+ */
+export function countryPhoto(code: string, citySlug?: string): WikiImage | null {
+  const withImage = [...getSeedCities(code), ...getWorldCities(code)].filter((city) => city.image);
+  const pick = [...popularPicks, ...heroPicks, ...offbeatPicks].find(([c]) => c === code)?.[1];
+  const capital = getCountry(code)?.capital;
+  const city =
+    (citySlug ? withImage.find((c) => c.slug === citySlug) : undefined) ??
+    withImage.find((c) => c.slug === pick) ??
+    withImage.find((c) => c.names.en === capital) ??
+    withImage[0];
+  return city?.image ?? null;
 }
