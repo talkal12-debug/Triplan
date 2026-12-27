@@ -22,7 +22,7 @@
     "menuTitle": "Menu",
     "mainNav": "Navigazione principale",
     "mobileNav": "Navigazione inferiore",
-    "knowBefore": "Da sapere prima di partire",
+    "knowBefore": "Info utili per viaggiatori",
     "myTrips": "I miei viaggi",
     "privacy": "Informativa sulla privacy",
     "accessibility": "Dichiarazione di accessibilità",
@@ -174,7 +174,6 @@
       "minutesValue": "3"
     },
     "destinations": {
-      "eyebrow": "Ispirazione",
       "title": "Dove si va questa volta?",
       "subtitle": "Tocca una meta e il pianificatore si apre con quella già scelta.",
       "popular": "Le più richieste",
@@ -748,7 +747,7 @@
     "body": "L'indirizzo richiesto non esiste o non è ancora stato costruito."
   },
   "knowBefore": {
-    "title": "Da sapere prima di partire",
+    "title": "Informazioni utili per chi viaggia, paese per paese",
     "subtitle": "Informazioni pratiche sul paese di destinazione, o su ogni paese del viaggio: valuta, lingua, fuso orario, elettricità e lato di guida, più link ufficiali su visti e salute. Scegli un paese dalla lista.",
     "searchLabel": "Cerca paese",
     "searchPlaceholder": "Cerca un paese in inglese, ebraico o nella lingua locale",

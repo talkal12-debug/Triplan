@@ -73,8 +73,7 @@ export default async function HomePage({ params }: Props) {
         <section className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="dest-title">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary">{t("destinations.eyebrow")}</p>
-              <h2 id="dest-title" className="display mt-3 text-4xl sm:text-5xl">
+              <h2 id="dest-title" className="display text-4xl sm:text-5xl">
                 {t("destinations.title")}
               </h2>
               <p className="mt-3 max-w-xl text-lg text-muted-foreground">{t("destinations.subtitle")}</p>

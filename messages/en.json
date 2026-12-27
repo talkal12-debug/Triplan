@@ -22,7 +22,7 @@
     "menuTitle": "Menu",
     "mainNav": "Main navigation",
     "mobileNav": "Bottom navigation",
-    "knowBefore": "Know before you go",
+    "knowBefore": "Useful traveler info",
     "myTrips": "My trips",
     "privacy": "Privacy policy",
     "accessibility": "Accessibility statement",
@@ -174,7 +174,6 @@
       "minutesValue": "3"
     },
     "destinations": {
-      "eyebrow": "Inspiration",
       "title": "Where to next?",
       "subtitle": "Tap a destination and the planner opens with it already filled in.",
       "popular": "Most popular",
@@ -748,7 +747,7 @@
     "body": "The address you asked for does not exist, or has not been built yet."
   },
   "knowBefore": {
-    "title": "Know before you go",
+    "title": "Useful traveler info for every country",
     "subtitle": "Practical facts about your destination country, or each country on your trip: currency, language, time zone, electricity and driving side, plus official links for visas and health. Pick a country from the list.",
     "searchLabel": "Search country",
     "searchPlaceholder": "Search a country in English, Hebrew or its local name",

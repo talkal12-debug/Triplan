@@ -22,7 +22,7 @@
     "menuTitle": "Menü",
     "mainNav": "Hauptnavigation",
     "mobileNav": "Untere Navigation",
-    "knowBefore": "Gut zu wissen",
+    "knowBefore": "Nützliche Reiseinfos",
     "myTrips": "Meine Reisen",
     "privacy": "Datenschutzerklärung",
     "accessibility": "Erklärung zur Barrierefreiheit",
@@ -174,7 +174,6 @@
       "minutesValue": "3"
     },
     "destinations": {
-      "eyebrow": "Inspiration",
       "title": "Wohin geht's diesmal?",
       "subtitle": "Ziel antippen, und der Planer öffnet sich mit diesem Ziel.",
       "popular": "Am beliebtesten",
@@ -748,7 +747,7 @@
     "body": "Die angeforderte Adresse existiert nicht oder wurde noch nicht gebaut."
   },
   "knowBefore": {
-    "title": "Gut zu wissen",
+    "title": "Nützliche Reiseinfos für jedes Land",
     "subtitle": "Praktisches über dein Zielland oder jedes Land der Reise: Währung, Sprache, Zeitzone, Strom und Fahrseite, dazu offizielle Links zu Visa und Gesundheit. Wähle ein Land aus der Liste.",
     "searchLabel": "Land suchen",
     "searchPlaceholder": "Land auf Englisch, Hebräisch oder in der Landessprache suchen",

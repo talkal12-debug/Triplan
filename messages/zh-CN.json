@@ -22,7 +22,7 @@
     "menuTitle": "菜单",
     "mainNav": "主导航",
     "mobileNav": "底部导航",
-    "knowBefore": "出发前须知",
+    "knowBefore": "实用旅行信息",
     "myTrips": "我的旅行",
     "privacy": "隐私政策",
     "accessibility": "无障碍声明",
@@ -174,7 +174,6 @@
       "minutesValue": "3"
     },
     "destinations": {
-      "eyebrow": "灵感",
       "title": "这次去哪儿？",
       "subtitle": "点一个目的地，规划器会直接带着它打开。",
       "popular": "最热门",
@@ -748,7 +747,7 @@
     "body": "您请求的地址不存在，或尚未构建。"
   },
   "knowBefore": {
-    "title": "出发前须知",
+    "title": "各国实用旅行信息",
     "subtitle": "关于目的地国家（或行程中每个国家）的实用信息：货币、语言、时区、电源和行车方向，以及签证和健康的官方链接。请从列表中选择国家。",
     "searchLabel": "搜索国家",
     "searchPlaceholder": "用英文、希伯来文或当地名称搜索国家",
