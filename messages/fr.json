@@ -138,32 +138,8 @@
     },
     "preview": {
       "label": "Exemple de journée",
-      "title": "Jour 2 · Kyoto",
-      "weather": "22°, ensoleillé",
-      "walk": "6,4 km à pied",
-      "badge": "Idéal en famille",
-      "items": {
-        "1": {
-          "time": "08:30",
-          "name": "Kinkaku-ji, le Pavillon d'or",
-          "tag": "12 min à pied de l'hôtel"
-        },
-        "2": {
-          "time": "11:00",
-          "name": "Bambouseraie d'Arashiyama",
-          "tag": "Plus calme le matin"
-        },
-        "3": {
-          "time": "13:30",
-          "name": "Déjeuner au marché Nishiki",
-          "tag": "8 min à pied"
-        },
-        "4": {
-          "time": "16:30",
-          "name": "Les portiques de Fushimi Inari",
-          "tag": "Magnifique au coucher du soleil"
-        }
-      }
+      "walk": "{km} km à pied",
+      "badge": "Idéal en famille"
     },
     "stats": {
       "label": "TripZazu en chiffres",

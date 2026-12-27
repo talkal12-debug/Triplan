@@ -138,32 +138,8 @@
     },
     "preview": {
       "label": "Día de ejemplo",
-      "title": "Día 2 · Kioto",
-      "weather": "22° soleado",
-      "walk": "6,4 km a pie",
-      "badge": "Ideal para familias",
-      "items": {
-        "1": {
-          "time": "08:30",
-          "name": "Kinkaku-ji, el Pabellón Dorado",
-          "tag": "12 min a pie del hotel"
-        },
-        "2": {
-          "time": "11:00",
-          "name": "Bosque de bambú de Arashiyama",
-          "tag": "Más tranquilo por la mañana"
-        },
-        "3": {
-          "time": "13:30",
-          "name": "Almuerzo en el mercado Nishiki",
-          "tag": "8 min a pie"
-        },
-        "4": {
-          "time": "16:30",
-          "name": "Las puertas de Fushimi Inari",
-          "tag": "Precioso al atardecer"
-        }
-      }
+      "walk": "{km} km a pie",
+      "badge": "Ideal para familias"
     },
     "stats": {
       "label": "TripZazu en cifras",

@@ -138,32 +138,8 @@
     },
     "preview": {
       "label": "Dia de exemplo",
-      "title": "Dia 2 · Quioto",
-      "weather": "22°, sol",
-      "walk": "6,4 km a pé",
-      "badge": "Ideal para famílias",
-      "items": {
-        "1": {
-          "time": "08:30",
-          "name": "Kinkaku-ji, o Pavilhão Dourado",
-          "tag": "12 min a pé do hotel"
-        },
-        "2": {
-          "time": "11:00",
-          "name": "Bosque de bambu de Arashiyama",
-          "tag": "Mais tranquilo de manhã"
-        },
-        "3": {
-          "time": "13:30",
-          "name": "Almoço no mercado Nishiki",
-          "tag": "8 min a pé"
-        },
-        "4": {
-          "time": "16:30",
-          "name": "Os portões de Fushimi Inari",
-          "tag": "Lindos ao pôr do sol"
-        }
-      }
+      "walk": "{km} km a pé",
+      "badge": "Ideal para famílias"
     },
     "stats": {
       "label": "TripZazu em números",

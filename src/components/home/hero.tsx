@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, ArrowRight, Check, Clock, Footprints, MapPin, Sparkles, Sun, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Footprints, MapPin, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { wikiThumb } from "@/lib/images";
 import type { Showcase } from "@/lib/data/showcase";
+import type { SampleDay } from "@/lib/data/sample-day";
 
 /** Seconds each photo holds the stage; the CSS loop (hero-fade, 42 s) assumes six of them. */
 const HOLD = 7;
@@ -12,11 +13,11 @@ const HOLD = 7;
  * sample day floating beside it so the product is visible before the first click. Pulled up under
  * the sticky header (which turns transparent over it, see Header).
  */
-export async function Hero({ slides }: { slides: Showcase[] }) {
+export async function Hero({ slides, sample }: { slides: Showcase[]; sample: SampleDay | null }) {
   const t = await getTranslations("home");
   const tc = await getTranslations("common");
   const tn = await getTranslations("nav");
-  const previewItems = ["1", "2", "3", "4"] as const;
+  const tp = await getTranslations("plan");
 
   return (
     <section className="relative isolate -mt-16 flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
@@ -89,44 +90,70 @@ export async function Hero({ slides }: { slides: Showcase[] }) {
           </ul>
         </div>
 
-        {/* A sample day, as the plan view shows it */}
-        <div className="hidden lg:col-span-5 lg:block" aria-hidden>
-          <div className="float-slow glass-dark rounded-3xl p-5 shadow-2xl">
-            <div className="flex items-center justify-between">
+        {/* A sample day, as the plan view shows it: a real day of a ready-made plan, a different one each day */}
+        {sample && (
+          <div className="hidden lg:col-span-5 lg:block" aria-hidden>
+            <div className="float-slow glass-dark rounded-3xl p-5 shadow-2xl">
               <div>
                 <p className="text-xs uppercase tracking-widest text-white/60">{t("preview.label")}</p>
-                <p className="mt-1 font-display text-xl font-bold">{t("preview.title")}</p>
+                <p className="mt-1 font-display text-xl font-bold">
+                  {tp("dayTitle", { n: sample.dayNumber })} · {sample.city}
+                </p>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm">
-                <Sun className="size-4 text-sunset" />
-                {t("preview.weather")}
-              </span>
-            </div>
-            <ol className="mt-5 space-y-2.5">
-              {previewItems.map((k, i) => (
-                <li key={k} className="flex items-center gap-3 rounded-2xl bg-white/10 p-3 ring-1 ring-white/10">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15 text-sm font-semibold tabular-nums" dir="ltr">
-                    {t(`preview.items.${k}.time`)}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{t(`preview.items.${k}.name`)}</p>
-                    <p className="mt-0.5 flex items-center gap-1 text-xs text-white/65">
-                      {i % 2 === 0 ? <Footprints className="size-3.5" /> : <Clock className="size-3.5" />}
-                      {t(`preview.items.${k}.tag`)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs text-white/70">
-              <span className="flex items-center gap-1.5">
-                <Footprints className="size-3.5" />
-                {t("preview.walk")}
-              </span>
-              <span className="bg-golden rounded-full px-2.5 py-0.5 font-semibold text-white">{t("preview.badge")}</span>
+              <ol className="mt-5 space-y-2.5">
+                {sample.items.map((item) => (
+                  <li key={item.time} className="flex items-center gap-3 rounded-2xl bg-white/10 p-2.5 ring-1 ring-white/10">
+                    {item.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized
+                      <img
+                        // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
+                        crossOrigin="anonymous"
+                        src={wikiThumb(item.image.url, 120)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="size-14 shrink-0 rounded-xl object-cover"
+                      />
+                    ) : (
+                      <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-white/15">
+                        <MapPin className="size-5 text-white/70" />
+                      </span>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium">{item.name}</p>
+                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/65">
+                        <Clock className="size-3.5" />
+                        <span className="tabular-nums" dir="ltr">
+                          {item.time}
+                        </span>
+                        {item.transit && (
+                          <>
+                            <span aria-hidden>·</span>
+                            {item.transit.mode === "walk" && <Footprints className="size-3.5" />}
+                            {tp(`transit.${item.transit.mode as "walk" | "transit" | "car" | "bike"}`, { minutes: item.transit.minutes })}
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {(sample.walkKm !== null || sample.family) && (
+                <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs text-white/70">
+                  {sample.walkKm !== null ? (
+                    <span className="flex items-center gap-1.5">
+                      <Footprints className="size-3.5" />
+                      {t("preview.walk", { km: sample.walkKm.toFixed(1) })}
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+                  {sample.family && <span className="bg-golden rounded-full px-2.5 py-0.5 font-semibold text-white">{t("preview.badge")}</span>}
+                </div>
+              )}
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Which photo this is: each caption fades with its slide, and links to planning that place. */}

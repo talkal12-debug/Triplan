@@ -138,32 +138,8 @@
     },
     "preview": {
       "label": "Sample day",
-      "title": "Day 2 · Kyoto",
-      "weather": "22° sunny",
-      "walk": "6.4 km of walking",
-      "badge": "Family-friendly",
-      "items": {
-        "1": {
-          "time": "08:30",
-          "name": "Kinkaku-ji, the Golden Pavilion",
-          "tag": "12 min walk from the hotel"
-        },
-        "2": {
-          "time": "11:00",
-          "name": "Arashiyama Bamboo Grove",
-          "tag": "Quietest in the morning"
-        },
-        "3": {
-          "time": "13:30",
-          "name": "Lunch at Nishiki Market",
-          "tag": "8 min walk"
-        },
-        "4": {
-          "time": "16:30",
-          "name": "Fushimi Inari's gates",
-          "tag": "Best at sunset"
-        }
-      }
+      "walk": "{km} km of walking",
+      "badge": "Family-friendly"
     },
     "stats": {
       "label": "TripZazu in numbers",

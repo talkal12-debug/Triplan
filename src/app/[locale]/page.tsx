@@ -7,9 +7,13 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { Hero } from "@/components/home/hero";
 import { catalogueCounts, offbeatPicks, popularPicks, heroPicks, showcase, type Showcase } from "@/lib/data/showcase";
 import { wikiThumb } from "@/lib/images";
+import { sampleDay } from "@/lib/data/sample-day";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string }> };
+
+/** Rebuilt at most hourly, so the sample day in the hero turns over each day. */
+export const revalidate = 3600;
 
 const features = [
   { key: "fit", icon: Users },
@@ -49,7 +53,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <Hero slides={slides} />
+      <Hero slides={slides} sample={sampleDay(new Date(), uiLocale)} />
 
       {/* The catalogue in numbers, floating over the hero's edge */}
       <section className="relative z-10 mx-auto -mt-16 w-full max-w-5xl px-4 sm:px-6" aria-label={t("stats.label")}>

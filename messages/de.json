@@ -138,32 +138,8 @@
     },
     "preview": {
       "label": "Beispieltag",
-      "title": "Tag 2 · Kyoto",
-      "weather": "22°, sonnig",
-      "walk": "6,4 km zu Fuß",
-      "badge": "Familienfreundlich",
-      "items": {
-        "1": {
-          "time": "08:30",
-          "name": "Kinkaku-ji, der Goldene Pavillon",
-          "tag": "12 Min. zu Fuß vom Hotel"
-        },
-        "2": {
-          "time": "11:00",
-          "name": "Bambuswald von Arashiyama",
-          "tag": "Morgens am ruhigsten"
-        },
-        "3": {
-          "time": "13:30",
-          "name": "Mittagessen auf dem Nishiki-Markt",
-          "tag": "8 Min. zu Fuß"
-        },
-        "4": {
-          "time": "16:30",
-          "name": "Die Tore von Fushimi Inari",
-          "tag": "Am schönsten bei Sonnenuntergang"
-        }
-      }
+      "walk": "{km} km zu Fuß",
+      "badge": "Familienfreundlich"
     },
     "stats": {
       "label": "TripZazu in Zahlen",
