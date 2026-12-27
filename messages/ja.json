@@ -130,21 +130,6 @@
         "body": "プラン・地図・住所はインターネットなしでもスマホでアプリのように動きます。"
       }
     },
-    "howTitle": "使い方",
-    "steps": {
-      "1": {
-        "title": "10の質問に答える",
-        "body": "目的地、日程、同行者、ペース、交通手段、予算、ホテル。どの質問にも賢い初期値があります。"
-      },
-      "2": {
-        "title": "プランを受け取る",
-        "body": "日ごと・時間ごとに、徒歩距離、雨天プラン、代替案付き。"
-      },
-      "3": {
-        "title": "編集して出発",
-        "body": "ドラッグ、入れ替え、固定。PDFやカレンダーに書き出し、同行者と共有。"
-      }
-    },
     "heroTitleAccent": "3分でプランに。",
     "trust": {
       "free": "完全無料",
@@ -188,11 +173,12 @@
       "minutes": "分で完成するプラン",
       "minutesValue": "3"
     },
-    "howEyebrow": "1、2、3のかんたんステップ",
     "destinations": {
       "eyebrow": "インスピレーション",
       "title": "次はどこへ？",
-      "subtitle": "行き先をタップすると、選んだ状態でプランナーが開きます。"
+      "subtitle": "行き先をタップすると、選んだ状態でプランナーが開きます。",
+      "popular": "人気の行き先",
+      "offbeat": "あまり知られていない、でも行く価値あり"
     },
     "featuresEyebrow": "TripZazu の違い",
     "ctaBand": {
@@ -727,7 +713,9 @@
         "title": "プーケット、ピピ島、クラビ",
         "body": "カップルで10日間：プーケット4日（ビーチ、プロムテップ岬、パンガー湾ボートツアー）、ピピ島2泊（マヤ湾、展望台）、クラビ4日（ライレイ、4アイランドツアー）。"
       }
-    }
+    },
+    "continentFilter": "大陸で絞り込む",
+    "allContinents": "すべて"
   },
   "disclosure": {
     "title": "開示事項",
@@ -761,7 +749,7 @@
   },
   "knowBefore": {
     "title": "出発前に知っておくこと",
-    "subtitle": "世界のすべての国の基本情報と、デモ目的地の詳しい実用情報。",
+    "subtitle": "目的地の国（または旅行で訪れる各国）の実用情報：通貨、言語、時差、電源、通行側、さらにビザと健康に関する公式リンク。リストから国を選んでください。",
     "searchLabel": "国を検索",
     "searchPlaceholder": "英語、ヘブライ語、または現地名で国を検索",
     "noResults": "国が見つかりません",
@@ -782,7 +770,6 @@
     "unknown": "不明",
     "practical": "実用情報",
     "plug": "電源",
-    "plugValue": "プラグタイプ {types}、{voltage}、{frequency}",
     "emergency": "緊急電話番号",
     "emergencyGeneral": "共通",
     "police": "警察",
@@ -793,7 +780,7 @@
     "tapWaterNo": "非推奨",
     "tapWaterUnknown": "不明",
     "tipping": "チップ",
-    "extrasOnlyDemo": "詳しい実用情報（電源、緊急番号、チップ）は現在デモ目的地のポルトガル、イタリア、日本のみ提供しています。",
+    "extrasOnlyDemo": "緊急電話番号、水道水、チップの情報は現在ポルトガル、イタリア、日本のみです。",
     "official": "公式情報を確認",
     "officialNote": "誤りを避けるため、TripZazuはビザ・予防接種・安全に関する独自の助言を書きません。以下が公式リンクです。",
     "linkMfa": "イスラエル外務省：渡航情報",
@@ -801,7 +788,7 @@
     "linkCdc": "CDC：目的地別ワクチン",
     "linkIata": "IATA：ビザ・パスポート要件",
     "sources": "データ出典",
-    "sourcesText": "国データ：mledoze/countries（ODbL）およびWikidata。実用情報：IEC World Plugsおよび各国の公的機関。",
+    "sourcesText": "国のデータ：mledoze/countries (ODbL) と Wikidata。タイムゾーン：IANA の tz データベース。電源：Wikipedia の Mains electricity by country (CC BY-SA)、IEC World Plugs に基づく。",
     "backToList": "すべての国",
     "notFoundTitle": "国が見つかりません",
     "notFoundBody": "アドレスの国コードを認識できません。",
@@ -837,7 +824,19 @@
       "micronesia": "ミクロネシア",
       "central_asia": "中央アジア"
     },
-    "showAll": "すべての国（{count}か国）を表示"
+    "showAll": "すべての国（{count}か国）を表示",
+    "countryIntro": "{country}へ旅行する前に知っておきたいこと。",
+    "tzSummer": "{std}（夏時間は {dst}）",
+    "tzMany": "{count} つのタイムゾーン（{from}〜{to}）",
+    "tzManySummer": "{count} つのタイムゾーン（{from}〜{to}）。一部は夏時間あり。",
+    "plugLooks": "壁のコンセントの形：",
+    "plugType": "{type} タイプ",
+    "plugFitsAll": "イスラエルの一般的な充電器（丸ピン2本）がそのまま使えます。変換プラグは不要です。",
+    "plugFitsSome": "イスラエルの一般的な充電器は一部のコンセントにしか合いません。マルチ変換プラグを持っていきましょう。",
+    "plugAdapter": "変換プラグが必要です：イスラエルの充電器はこのコンセントに合いません。",
+    "voltage": "<n>{voltage}、{frequency}</n>。",
+    "voltageSame": "イスラエルと同じです。",
+    "voltageLow": "イスラエルより低い電圧です：100–240V 表記のスマホやPCの充電器は使えますが、イスラエルのドライヤーやヘアアイロンは使えません。"
   },
   "wizard": {
     "title": "旅行を計画",
@@ -894,7 +893,10 @@
       "coveredCities": "{country}の都市",
       "coveredCitiesHint": "これらの都市は観光地があらかじめ用意されています（OpenStreetMap、Wikipedia）。プランがすぐ作れます。他の都市は下で検索。",
       "moreCities": "{country}のその他の都市",
-      "parkBadge": "サファリ"
+      "parkBadge": "サファリ",
+      "addAnother": "下のリストから別の国を追加できます（1回の旅行で最大3か国）。または「次へ」を押してください。",
+      "addAnotherTitle": "別の国を追加しますか？",
+      "doneFull": "3か国を選びました。1回の旅行の上限です。「次へ」を押してください。"
     },
     "dates": {
       "title": "いつ？",
@@ -905,8 +907,8 @@
       "end": "終了日：{date}",
       "flights": "フライト時刻（任意）",
       "flightsHint": "到着日と出発日に半日の予定を組むのに役立ちます。",
-      "arrival": "着陸時刻",
-      "departure": "離陸時刻",
+      "arrival": "目的地への着陸時刻",
+      "departure": "目的地からの出発時刻（帰り）",
       "season": "現地の季節：{season}",
       "seasons": {
         "winter": "冬",
@@ -928,7 +930,8 @@
         "days": "{count, plural, other {# 日}}",
         "rest": "{base}：残りの日数（{count}）",
         "tooMany": "旅行の日数（{days}）を超えています。TripZazu が短縮します。"
-      }
+      },
+      "timesLocal": "どちらも目的地の現地時間で、航空券の表記どおりに入力してください。"
     },
     "party": {
       "title": "誰が旅行しますか？",

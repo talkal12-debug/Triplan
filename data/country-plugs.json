@@ -1,0 +1,2869 @@
+{
+ "source": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+ "license": "CC BY-SA 4.0",
+ "generatedAt": "2026-12-27",
+ "plugs": {
+  "AF": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AL": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "DZ": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AS": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "AD": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AO": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AI": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "AG": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "AR": {
+   "types": [
+    "C",
+    "I"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AM": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AW": {
+   "types": [
+    "A",
+    "B",
+    "F"
+   ],
+   "voltage": [
+    127
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "AU": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AT": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AZ": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BS": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "BH": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BD": {
+   "types": [
+    "A",
+    "C",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BB": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    115
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BY": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BE": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BZ": {
+   "types": [
+    "A",
+    "B",
+    "G"
+   ],
+   "voltage": [
+    110,
+    220
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "BJ": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BM": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "BT": {
+   "types": [
+    "C",
+    "D",
+    "F",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BO": {
+   "types": [
+    "A",
+    "B",
+    "C"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BQ": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "F"
+   ],
+   "voltage": [
+    127,
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BA": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BW": {
+   "types": [
+    "D",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BR": {
+   "types": [
+    "C",
+    "N"
+   ],
+   "voltage": [
+    127,
+    220
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "VG": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "BN": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BG": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BF": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BI": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KH": {
+   "types": [
+    "A",
+    "C",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CM": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CA": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "CV": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KY": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "CF": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TD": {
+   "types": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CL": {
+   "types": [
+    "C",
+    "F",
+    "L"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CN": {
+   "types": [
+    "A",
+    "I"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CO": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "KM": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CG": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CD": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CK": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CR": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "HR": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CU": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "L"
+   ],
+   "voltage": [
+    110
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "CW": {
+   "types": [
+    "A",
+    "B",
+    "F"
+   ],
+   "voltage": [
+    127
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CY": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CZ": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "DK": {
+   "types": [
+    "C",
+    "E",
+    "F",
+    "K"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "DJ": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "DM": {
+   "types": [
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "DO": {
+   "types": [
+    "A",
+    "B",
+    "C"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "EC": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "EG": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SV": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    115
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "GQ": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ER": {
+   "types": [
+    "C",
+    "L"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "EE": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SZ": {
+   "types": [
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ET": {
+   "types": [
+    "C",
+    "E",
+    "F",
+    "L"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "FK": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "FO": {
+   "types": [
+    "C",
+    "E",
+    "F",
+    "K"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "FJ": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "FI": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "FR": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GF": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PF": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    110
+   ],
+   "frequency": [
+    50,
+    60
+   ]
+  },
+  "GA": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GM": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GE": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "DE": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GH": {
+   "types": [
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GI": {
+   "types": [
+    "C",
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GR": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GL": {
+   "types": [
+    "C",
+    "E",
+    "F",
+    "K"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GD": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GP": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GU": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "GT": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "GG": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GN": {
+   "types": [
+    "C",
+    "F",
+    "K"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GW": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GY": {
+   "types": [
+    "A",
+    "B",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50,
+    60
+   ]
+  },
+  "HT": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    110
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "HN": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "HK": {
+   "types": [
+    "D",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "HU": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IS": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IN": {
+   "types": [
+    "C",
+    "D",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ID": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IR": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IQ": {
+   "types": [
+    "C",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IE": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IM": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IL": {
+   "types": [
+    "C",
+    "H"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "IT": {
+   "types": [
+    "C",
+    "F",
+    "L"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CI": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "JM": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    110
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "JP": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    100
+   ],
+   "frequency": [
+    50,
+    60
+   ]
+  },
+  "JE": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "JO": {
+   "types": [
+    "B",
+    "C",
+    "D",
+    "F",
+    "G",
+    "J"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KZ": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KE": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KI": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "XK": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KW": {
+   "types": [
+    "C",
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KG": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LA": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LV": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LB": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LS": {
+   "types": [
+    "M"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LR": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LY": {
+   "types": [
+    "C",
+    "F",
+    "L"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LI": {
+   "types": [
+    "C",
+    "J"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LT": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LU": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MO": {
+   "types": [
+    "D",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MG": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MW": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MY": {
+   "types": [
+    "C",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MV": {
+   "types": [
+    "D",
+    "G",
+    "J",
+    "K",
+    "L"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ML": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MT": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MH": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "MQ": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MR": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MU": {
+   "types": [
+    "C",
+    "E",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MX": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    127
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "FM": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "MD": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MC": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MN": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ME": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MS": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "MA": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MZ": {
+   "types": [
+    "C",
+    "F",
+    "M"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MM": {
+   "types": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "G",
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NA": {
+   "types": [
+    "D",
+    "M"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NR": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NP": {
+   "types": [
+    "C",
+    "D",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NL": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NC": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NZ": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NI": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "NE": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NG": {
+   "types": [
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NU": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KP": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "MK": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "NO": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "OM": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PK": {
+   "types": [
+    "C",
+    "D",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PW": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "PS": {
+   "types": [
+    "C",
+    "H"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PA": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "PG": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PY": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "N"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PE": {
+   "types": [
+    "A",
+    "B",
+    "C"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "PH": {
+   "types": [
+    "A",
+    "B",
+    "C"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "PN": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PL": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PT": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PR": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "QA": {
+   "types": [
+    "D",
+    "F",
+    "G",
+    "L"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "RE": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "RO": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "RU": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "RW": {
+   "types": [
+    "C",
+    "E",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "BL": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "SH": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "MF": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "KN": {
+   "types": [
+    "A",
+    "B",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "LC": {
+   "types": [
+    "A",
+    "B",
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "PM": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "VC": {
+   "types": [
+    "A",
+    "B",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "WS": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SM": {
+   "types": [
+    "C",
+    "F",
+    "L"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ST": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SA": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "SN": {
+   "types": [
+    "C",
+    "D",
+    "E",
+    "K"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "RS": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SC": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SL": {
+   "types": [
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SG": {
+   "types": [
+    "C",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SX": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    127
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "SK": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SI": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SB": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SO": {
+   "types": [
+    "C",
+    "G"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ZA": {
+   "types": [
+    "C",
+    "M",
+    "N"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "KR": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "SS": {
+   "types": [
+    "C",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ES": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "LK": {
+   "types": [
+    "D",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SD": {
+   "types": [
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SR": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    127
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "SE": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "CH": {
+   "types": [
+    "C",
+    "J"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "SY": {
+   "types": [
+    "C",
+    "E",
+    "L"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TW": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    110
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "TJ": {
+   "types": [
+    "C",
+    "F",
+    "I"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TZ": {
+   "types": [
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TH": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "O"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TL": {
+   "types": [
+    "C",
+    "E",
+    "F",
+    "I"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TG": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TO": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TT": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    115
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "TN": {
+   "types": [
+    "C",
+    "E"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TR": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TM": {
+   "types": [
+    "B",
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "TC": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "TV": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "UG": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    240
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "UA": {
+   "types": [
+    "C",
+    "F"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "AE": {
+   "types": [
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "GB": {
+   "types": [
+    "D",
+    "G",
+    "M"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "US": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "VI": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "UY": {
+   "types": [
+    "C",
+    "F",
+    "I",
+    "L"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "UZ": {
+   "types": [
+    "C",
+    "E",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "VU": {
+   "types": [
+    "I"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "VE": {
+   "types": [
+    "A",
+    "B"
+   ],
+   "voltage": [
+    120
+   ],
+   "frequency": [
+    60
+   ]
+  },
+  "VN": {
+   "types": [
+    "A",
+    "B",
+    "C",
+    "F"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "YE": {
+   "types": [
+    "A",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ZM": {
+   "types": [
+    "C",
+    "D",
+    "G"
+   ],
+   "voltage": [
+    230
+   ],
+   "frequency": [
+    50
+   ]
+  },
+  "ZW": {
+   "types": [
+    "D",
+    "G"
+   ],
+   "voltage": [
+    220
+   ],
+   "frequency": [
+    50
+   ]
+  }
+ }
+}

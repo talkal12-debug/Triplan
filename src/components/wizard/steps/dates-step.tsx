@@ -112,6 +112,7 @@ export function DatesStep({ prefs, set, ctx, errors }: StepProps) {
             />
           </div>
         </div>
+        <p className="text-xs text-muted-foreground">{t("timesLocal")}</p>
       </fieldset>
     </div>
   );

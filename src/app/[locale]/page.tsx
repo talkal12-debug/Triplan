@@ -1,11 +1,11 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowRight, CloudOff, Compass, Eye, ListChecks, Map as MapIcon, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, CloudOff, Eye, Users } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Hero } from "@/components/home/hero";
-import { catalogueCounts, gridPicks, heroPicks, showcase } from "@/lib/data/showcase";
+import { catalogueCounts, offbeatPicks, popularPicks, heroPicks, showcase, type Showcase } from "@/lib/data/showcase";
 import { wikiThumb } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +15,6 @@ const features = [
   { key: "fit", icon: Users },
   { key: "honest", icon: Eye },
   { key: "offline", icon: CloudOff },
-] as const;
-
-const steps = [
-  { key: "1", icon: ListChecks },
-  { key: "2", icon: MapIcon },
-  { key: "3", icon: Compass },
 ] as const;
 
 function Arrow({ className }: { className?: string }) {
@@ -33,8 +27,8 @@ function Arrow({ className }: { className?: string }) {
 }
 
 /**
- * Home: a full-bleed photo hero with a sample day, the catalogue in numbers, the three steps,
- * a bento of destinations that open the wizard already filled in, the promises on a night-sea
+ * Home: a full-bleed photo hero with a sample day, the catalogue in numbers, a bento of
+ * well-known destinations and a row of lesser-known ones that open the wizard already filled in, the promises on a night-sea
  * band, and one last golden call to action.
  */
 export default async function HomePage({ params }: Props) {
@@ -43,7 +37,8 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations("home");
   const uiLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const slides = showcase(heroPicks, uiLocale);
-  const grid = showcase(gridPicks, uiLocale);
+  const popular = showcase(popularPicks, uiLocale);
+  const offbeat = showcase(offbeatPicks, uiLocale);
   const counts = catalogueCounts();
   const stats = [
     { value: `${counts.countries}+`, label: t("stats.countries") },
@@ -73,32 +68,9 @@ export default async function HomePage({ params }: Props) {
         </dl>
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="how-title">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">{t("howEyebrow")}</p>
-          <h2 id="how-title" className="display mt-3 text-4xl sm:text-5xl">
-            {t("howTitle")}
-          </h2>
-        </div>
-        <ol className="relative mt-16 grid gap-6 md:grid-cols-3">
-          <span aria-hidden className="absolute inset-x-[16%] top-10 hidden border-t-2 border-dashed border-primary/25 md:block" />
-          {steps.map(({ key, icon: Icon }, i) => (
-            <FadeIn as="li" key={key} delay={i * 0.1} className="relative rounded-3xl bg-card p-7 text-center shadow-soft ring-1 ring-foreground/5 transition-transform duration-300 hover:-translate-y-1">
-              <span className="bg-golden relative mx-auto grid size-20 place-items-center rounded-2xl text-white shadow-[0_12px_30px_-10px_oklch(0.65_0.2_35/0.7)]">
-                <Icon className="size-9" strokeWidth={1.6} aria-hidden />
-                <span className="absolute -top-2 -end-2 grid size-8 place-items-center rounded-full bg-ink text-sm font-bold text-ink-foreground ring-4 ring-background">{key}</span>
-              </span>
-              <h3 className="mt-6 font-display text-2xl font-bold">{t(`steps.${key}.title`)}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{t(`steps.${key}.body`)}</p>
-            </FadeIn>
-          ))}
-        </ol>
-      </section>
-
-      {/* Destinations */}
-      {grid.length > 0 && (
-        <section className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6" aria-labelledby="dest-title">
+      {/* Destinations: the famous ones, then a row of lesser-known ones, so it is clear there is a bit of everything */}
+      {popular.length + offbeat.length > 0 && (
+        <section className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="dest-title">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-primary">{t("destinations.eyebrow")}</p>
@@ -112,36 +84,26 @@ export default async function HomePage({ params }: Props) {
               <Arrow className="size-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
             </Link>
           </div>
-          <ul className="mt-10 grid auto-rows-[220px] grid-cols-2 gap-4 lg:auto-rows-[260px] lg:grid-cols-4">
-            {grid.map((d, i) => (
-              <FadeIn as="li" key={d.slug} delay={i * 0.06} className={cn(i === 0 && "col-span-2 row-span-2")}>
-                <Link href={d.href} className="group relative block size-full overflow-hidden rounded-3xl bg-muted shadow-soft outline-none focus-visible:ring-4 focus-visible:ring-ring/50">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized */}
-                  <img
-                    // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
-                    crossOrigin="anonymous"
-                    src={wikiThumb(d.image.url, i === 0 ? 1280 : 500)}
-                    srcSet={(i === 0 ? [960, 1280, 1920] : [500, 960]).map((w) => `${wikiThumb(d.image.url, w)} ${w}w`).join(", ")}
-                    sizes={i === 0 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
-                    alt={d.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
-                    <span className="min-w-0">
-                      <span className={cn("block font-display font-bold leading-tight", i === 0 ? "text-3xl sm:text-4xl" : "text-xl")}>{d.name}</span>
-                      <span className="mt-1 block text-sm text-white/75">{d.country}</span>
-                    </span>
-                    <span className="glass grid size-10 shrink-0 translate-y-2 place-items-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                      <Arrow className="size-4" />
-                    </span>
-                  </span>
-                </Link>
-              </FadeIn>
-            ))}
-          </ul>
+          {popular.length > 0 && (
+            <>
+              <h3 className="mt-10 font-display text-2xl font-bold">{t("destinations.popular")}</h3>
+              <ul className="mt-4 grid auto-rows-[220px] grid-cols-2 gap-4 lg:auto-rows-[260px] lg:grid-cols-4">
+                {popular.map((d, i) => (
+                  <DestinationTile key={d.slug} d={d} i={i} big={i === 0} />
+                ))}
+              </ul>
+            </>
+          )}
+          {offbeat.length > 0 && (
+            <>
+              <h3 className="mt-12 font-display text-2xl font-bold">{t("destinations.offbeat")}</h3>
+              <ul className="mt-4 grid auto-rows-[220px] grid-cols-2 gap-4 lg:auto-rows-[260px] lg:grid-cols-4">
+                {offbeat.map((d, i) => (
+                  <DestinationTile key={d.slug} d={d} i={i} big={false} />
+                ))}
+              </ul>
+            </>
+          )}
         </section>
       )}
 
@@ -186,5 +148,37 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
     </>
+  );
+}
+
+/** A destination photo that opens the wizard with that place already picked. */
+function DestinationTile({ d, i, big }: { d: Showcase; i: number; big: boolean }) {
+  return (
+    <FadeIn as="li" delay={i * 0.06} className={cn(big && "col-span-2 row-span-2")}>
+      <Link href={d.href} className="group relative block size-full overflow-hidden rounded-3xl bg-muted shadow-soft outline-none focus-visible:ring-4 focus-visible:ring-ring/50">
+        {/* eslint-disable-next-line @next/next/no-img-element -- Wikimedia thumbnails are pre-sized */}
+        <img
+          // Anonymous CORS fetch: Wikimedia's cookies are neither sent nor stored.
+          crossOrigin="anonymous"
+          src={wikiThumb(d.image.url, big ? 1280 : 500)}
+          srcSet={(big ? [960, 1280, 1920] : [500, 960]).map((w) => `${wikiThumb(d.image.url, w)} ${w}w`).join(", ")}
+          sizes={big ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
+          alt={d.name}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        />
+        <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden />
+        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+          <span className="min-w-0">
+            <span className={cn("block font-display font-bold leading-tight", big ? "text-3xl sm:text-4xl" : "text-xl")}>{d.name}</span>
+            <span className="mt-1 block text-sm text-white/75">{d.country}</span>
+          </span>
+          <span className="glass grid size-10 shrink-0 translate-y-2 place-items-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+            <Arrow className="size-4" />
+          </span>
+        </span>
+      </Link>
+    </FadeIn>
   );
 }

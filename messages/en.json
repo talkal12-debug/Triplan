@@ -130,21 +130,6 @@
         "body": "The plan, the map and the addresses work without internet, on your phone, like an app."
       }
     },
-    "howTitle": "How it works",
-    "steps": {
-      "1": {
-        "title": "Answer 10 questions",
-        "body": "Destination, dates, who travels, pace, transport, budget and hotel. Every question has a smart default."
-      },
-      "2": {
-        "title": "Get a plan",
-        "body": "Day by day, hour by hour, with walking distance, a rain plan and alternatives."
-      },
-      "3": {
-        "title": "Edit and go",
-        "body": "Drag, swap, lock. Export to PDF and calendar, and share with your travel partners."
-      }
-    },
     "heroTitleAccent": "planned in 3 minutes.",
     "trust": {
       "free": "Completely free",
@@ -188,11 +173,12 @@
       "minutes": "minutes to a full plan",
       "minutesValue": "3"
     },
-    "howEyebrow": "As easy as 1, 2, 3",
     "destinations": {
       "eyebrow": "Inspiration",
       "title": "Where to next?",
-      "subtitle": "Tap a destination and the planner opens with it already filled in."
+      "subtitle": "Tap a destination and the planner opens with it already filled in.",
+      "popular": "Most popular",
+      "offbeat": "Lesser known, worth discovering"
     },
     "featuresEyebrow": "What makes it different",
     "ctaBand": {
@@ -727,7 +713,9 @@
         "title": "Phuket, Phi Phi and Krabi",
         "body": "10 days for a couple: 4 in Phuket with the beaches, Promthep Cape and a boat into Phang Nga Bay, 2 nights on Phi Phi with Maya Bay and the viewpoint, then 4 in Krabi with Railay and the four-islands boat."
       }
-    }
+    },
+    "continentFilter": "Filter by continent",
+    "allContinents": "All"
   },
   "disclosure": {
     "title": "Disclosure",
@@ -761,7 +749,7 @@
   },
   "knowBefore": {
     "title": "Know before you go",
-    "subtitle": "Basic facts for every country in the world, and extended practical info for the demo destinations.",
+    "subtitle": "Practical facts about your destination country, or each country on your trip: currency, language, time zone, electricity and driving side, plus official links for visas and health. Pick a country from the list.",
     "searchLabel": "Search country",
     "searchPlaceholder": "Search a country in English, Hebrew or its local name",
     "noResults": "No country found",
@@ -782,7 +770,6 @@
     "unknown": "Unknown",
     "practical": "Practical info",
     "plug": "Electricity",
-    "plugValue": "Plug type {types}, {voltage}, {frequency}",
     "emergency": "Emergency numbers",
     "emergencyGeneral": "General",
     "police": "Police",
@@ -793,7 +780,7 @@
     "tapWaterNo": "Not recommended",
     "tapWaterUnknown": "Unknown",
     "tipping": "Tipping",
-    "extrasOnlyDemo": "Extended practical info (electricity, emergency, tipping) is currently available only for the demo destinations: Portugal, Italy and Japan.",
+    "extrasOnlyDemo": "Emergency numbers, tap water and tipping are available for now only for Portugal, Italy and Japan.",
     "official": "Check official sources",
     "officialNote": "TripZazu does not write its own visa, vaccination or safety advice, to avoid mistakes. These are the official links.",
     "linkMfa": "Israel Ministry of Foreign Affairs: travel info",
@@ -801,7 +788,7 @@
     "linkCdc": "CDC: vaccines by destination",
     "linkIata": "IATA: visa and passport requirements",
     "sources": "Data sources",
-    "sourcesText": "Country data: mledoze/countries (ODbL) and Wikidata. Practical info: IEC World Plugs and each country's official authorities.",
+    "sourcesText": "Country data: mledoze/countries (ODbL) and Wikidata. Time zones: the IANA tz database. Electricity: Wikipedia, Mains electricity by country (CC BY-SA), based on IEC World Plugs.",
     "backToList": "All countries",
     "notFoundTitle": "Country not found",
     "notFoundBody": "The country code in the address is not recognised.",
@@ -837,7 +824,19 @@
       "micronesia": "Micronesia",
       "central_asia": "Central Asia"
     },
-    "showAll": "Show all {count} countries"
+    "showAll": "Show all {count} countries",
+    "countryIntro": "What to know before a trip to {country}.",
+    "tzSummer": "{std}, {dst} in summer time",
+    "tzMany": "{count} time zones, from {from} to {to}",
+    "tzManySummer": "{count} time zones, from {from} to {to}. Some use summer time.",
+    "plugLooks": "What the wall socket looks like:",
+    "plugType": "Type {type}",
+    "plugFitsAll": "A standard Israeli charger (two round pins) fits. No adapter needed.",
+    "plugFitsSome": "A standard Israeli charger fits only some sockets. Bring a universal adapter.",
+    "plugAdapter": "You need an adapter: an Israeli charger does not fit this socket.",
+    "voltage": "<n>{voltage}, {frequency}</n>.",
+    "voltageSame": "Same as in Israel.",
+    "voltageLow": "Lower than in Israel: a phone or laptop charger marked 100–240V works, but an Israeli hair dryer or straightener does not."
   },
   "wizard": {
     "title": "Plan a trip",
@@ -894,7 +893,10 @@
       "coveredCities": "Cities in {country}",
       "coveredCitiesHint": "These cities come with attractions prepared in advance (OpenStreetMap, Wikipedia), so the plan builds fast. Another city? Search below.",
       "moreCities": "More cities in {country}",
-      "parkBadge": "Safari"
+      "parkBadge": "Safari",
+      "addAnother": "You can add another country from the list below (up to 3 per trip), or press \"Continue\".",
+      "addAnotherTitle": "Add another country?",
+      "doneFull": "You chose 3 countries, the most for one trip. Press \"Continue\"."
     },
     "dates": {
       "title": "When?",
@@ -905,8 +907,8 @@
       "end": "End date: {date}",
       "flights": "Flight times (optional)",
       "flightsHint": "Helps us plan a half day on arrival and departure days.",
-      "arrival": "Landing time",
-      "departure": "Take-off time",
+      "arrival": "Landing time at the destination",
+      "departure": "Take-off time from the destination (going home)",
       "season": "Season at destination: {season}",
       "seasons": {
         "winter": "winter",
@@ -928,7 +930,8 @@
         "days": "{count, plural, one {# day} other {# days}}",
         "rest": "{base}: the remaining days ({count})",
         "tooMany": "That is more days than the trip has ({days}). TripZazu will shorten it."
-      }
+      },
+      "timesLocal": "Both times in local time at the destination, as on your flight ticket."
     },
     "party": {
       "title": "Who is travelling?",

@@ -154,11 +154,15 @@ export function DestinationStep({ prefs, set, ctx, errors }: StepProps) {
               </div>
             );
           })}
-          {full && <p className="text-sm text-muted-foreground">{t("maxReached")}</p>}
+          {/* Countries chosen: say what the list below is for, so it does not read as a second question. */}
+          <p role="status" className="rounded-md border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium">
+            {full ? t("doneFull") : t("addAnother")}
+          </p>
         </section>
       )}
 
       <section aria-labelledby="search-title">
+        {prefs.destinations.length > 0 && !full && <h3 className="mb-2 font-medium">{t("addAnotherTitle")}</h3>}
         <label className="relative block">
           <span id="search-title" className="sr-only">
             {t("search")}

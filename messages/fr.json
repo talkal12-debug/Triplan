@@ -130,21 +130,6 @@
         "body": "Le plan, la carte et les adresses fonctionnent sans internet, sur votre téléphone, comme une application."
       }
     },
-    "howTitle": "Comment ça marche",
-    "steps": {
-      "1": {
-        "title": "Répondez à 10 questions",
-        "body": "Destination, dates, voyageurs, rythme, transports, budget et hôtel. Chaque question a une valeur par défaut intelligente."
-      },
-      "2": {
-        "title": "Recevez un plan",
-        "body": "Jour par jour, heure par heure, avec la distance à pied, un plan pluie et des alternatives."
-      },
-      "3": {
-        "title": "Modifiez et partez",
-        "body": "Glissez, remplacez, verrouillez. Exportez en PDF et vers l'agenda, partagez avec vos compagnons de voyage."
-      }
-    },
     "heroTitleAccent": "planifié en 3 minutes.",
     "trust": {
       "free": "Entièrement gratuit",
@@ -188,11 +173,12 @@
       "minutes": "minutes pour un plan complet",
       "minutesValue": "3"
     },
-    "howEyebrow": "Simple comme 1, 2, 3",
     "destinations": {
       "eyebrow": "Inspiration",
       "title": "On part où cette fois ?",
-      "subtitle": "Touchez une destination : le planificateur s'ouvre avec elle déjà choisie."
+      "subtitle": "Touchez une destination : le planificateur s'ouvre avec elle déjà choisie.",
+      "popular": "Les plus demandées",
+      "offbeat": "Moins connues, à découvrir"
     },
     "featuresEyebrow": "Ce qui nous distingue",
     "ctaBand": {
@@ -727,7 +713,9 @@
         "title": "Phuket, Phi Phi et Krabi",
         "body": "10 jours en couple : 4 à Phuket avec les plages, le cap Promthep et une sortie en bateau dans la baie de Phang Nga, 2 nuits à Phi Phi avec Maya Bay et le point de vue, puis 4 à Krabi avec Railay et l'excursion des quatre îles."
       }
-    }
+    },
+    "continentFilter": "Filtrer par continent",
+    "allContinents": "Tous"
   },
   "disclosure": {
     "title": "Transparence",
@@ -761,7 +749,7 @@
   },
   "knowBefore": {
     "title": "À savoir avant de partir",
-    "subtitle": "Les faits de base pour chaque pays du monde, et des informations pratiques détaillées pour les destinations démo.",
+    "subtitle": "Infos pratiques sur votre pays de destination, ou sur chaque pays du voyage : monnaie, langue, fuseau horaire, électricité et côté de conduite, plus des liens officiels pour les visas et la santé. Choisissez un pays dans la liste.",
     "searchLabel": "Rechercher un pays",
     "searchPlaceholder": "Recherchez un pays en français, en anglais ou par son nom local",
     "noResults": "Aucun pays trouvé",
@@ -782,7 +770,6 @@
     "unknown": "Inconnu",
     "practical": "Informations pratiques",
     "plug": "Électricité",
-    "plugValue": "Prise de type {types}, {voltage}, {frequency}",
     "emergency": "Numéros d'urgence",
     "emergencyGeneral": "Général",
     "police": "Police",
@@ -793,7 +780,7 @@
     "tapWaterNo": "Déconseillée",
     "tapWaterUnknown": "Inconnu",
     "tipping": "Pourboires",
-    "extrasOnlyDemo": "Les informations pratiques détaillées (électricité, urgences, pourboires) ne sont disponibles pour l'instant que pour les destinations démo : Portugal, Italie et Japon.",
+    "extrasOnlyDemo": "Numéros d’urgence, eau du robinet et pourboires ne sont disponibles pour l’instant que pour le Portugal, l’Italie et le Japon.",
     "official": "Consultez les sources officielles",
     "officialNote": "TripZazu ne rédige pas ses propres conseils sur les visas, les vaccins ou la sécurité, pour éviter les erreurs. Voici les liens officiels.",
     "linkMfa": "Ministère israélien des Affaires étrangères : infos voyageurs",
@@ -801,7 +788,7 @@
     "linkCdc": "CDC : vaccins par destination",
     "linkIata": "IATA : conditions de visa et de passeport",
     "sources": "Sources des données",
-    "sourcesText": "Données pays : mledoze/countries (ODbL) et Wikidata. Infos pratiques : IEC World Plugs et les autorités officielles de chaque pays.",
+    "sourcesText": "Données pays : mledoze/countries (ODbL) et Wikidata. Fuseaux horaires : la base tz de l’IANA. Électricité : Wikipédia, Mains electricity by country (CC BY-SA), d’après IEC World Plugs.",
     "backToList": "Tous les pays",
     "notFoundTitle": "Pays introuvable",
     "notFoundBody": "Le code pays de l'adresse n'est pas reconnu.",
@@ -837,7 +824,19 @@
       "micronesia": "Micronésie",
       "central_asia": "Asie centrale"
     },
-    "showAll": "Afficher les {count} pays"
+    "showAll": "Afficher les {count} pays",
+    "countryIntro": "Ce qu’il faut savoir avant un voyage : {country}.",
+    "tzSummer": "{std}, et {dst} à l’heure d’été",
+    "tzMany": "{count} fuseaux horaires, de {from} à {to}",
+    "tzManySummer": "{count} fuseaux horaires, de {from} à {to}. Certains passent à l’heure d’été.",
+    "plugLooks": "À quoi ressemble la prise murale :",
+    "plugType": "Type {type}",
+    "plugFitsAll": "Un chargeur israélien standard (deux broches rondes) entre. Pas besoin d’adaptateur.",
+    "plugFitsSome": "Un chargeur israélien standard n’entre que dans certaines prises. Prenez un adaptateur universel.",
+    "plugAdapter": "Il faut un adaptateur : un chargeur israélien n’entre pas dans cette prise.",
+    "voltage": "<n>{voltage}, {frequency}</n>.",
+    "voltageSame": "Comme en Israël.",
+    "voltageLow": "Plus basse qu’en Israël : un chargeur de téléphone ou d’ordinateur marqué 100–240V fonctionne, mais pas un sèche-cheveux ou un lisseur israélien."
   },
   "wizard": {
     "title": "Planifier un voyage",
@@ -894,7 +893,10 @@
       "coveredCities": "Villes en {country}",
       "coveredCitiesHint": "Ces villes arrivent avec des attractions préparées à l'avance (OpenStreetMap, Wikipédia), le plan se construit donc vite. Une autre ville ? Cherchez ci-dessous.",
       "moreCities": "D'autres villes en {country}",
-      "parkBadge": "Safari"
+      "parkBadge": "Safari",
+      "addAnother": "Vous pouvez ajouter un autre pays dans la liste ci-dessous (jusqu’à 3 par voyage), ou appuyer sur « Continuer ».",
+      "addAnotherTitle": "Ajouter un autre pays ?",
+      "doneFull": "Vous avez choisi 3 pays, le maximum pour un voyage. Appuyez sur « Continuer »."
     },
     "dates": {
       "title": "Quand ?",
@@ -905,8 +907,8 @@
       "end": "Date de fin : {date}",
       "flights": "Horaires de vol (facultatif)",
       "flightsHint": "Nous aide à prévoir une demi-journée à l'arrivée et au départ.",
-      "arrival": "Heure d'atterrissage",
-      "departure": "Heure de décollage",
+      "arrival": "Heure d’atterrissage à destination",
+      "departure": "Heure de décollage depuis la destination (retour)",
       "season": "Saison à destination : {season}",
       "seasons": {
         "winter": "hiver",
@@ -928,7 +930,8 @@
         "days": "{count, plural, one {# jour} other {# jours}}",
         "rest": "{base} : les jours restants ({count})",
         "tooMany": "C'est plus de jours que le voyage n'en compte ({days}). TripZazu raccourcira."
-      }
+      },
+      "timesLocal": "Les deux heures en heure locale à destination, comme sur le billet d’avion."
     },
     "party": {
       "title": "Qui voyage ?",

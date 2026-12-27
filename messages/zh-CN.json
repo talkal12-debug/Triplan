@@ -130,21 +130,6 @@
         "body": "计划、地图和地址无需网络即可在手机上使用，就像一个应用。"
       }
     },
-    "howTitle": "使用方法",
-    "steps": {
-      "1": {
-        "title": "回答 10 个问题",
-        "body": "目的地、日期、出行人、节奏、交通、预算和酒店。每个问题都有智能默认值。"
-      },
-      "2": {
-        "title": "获取计划",
-        "body": "按天按小时安排，包含步行距离、雨天方案和备选项。"
-      },
-      "3": {
-        "title": "编辑并出发",
-        "body": "拖动、替换、锁定。导出为 PDF 和日历，并与同行者分享。"
-      }
-    },
     "heroTitleAccent": "3 分钟规划好。",
     "trust": {
       "free": "完全免费",
@@ -188,11 +173,12 @@
       "minutes": "分钟生成完整行程",
       "minutesValue": "3"
     },
-    "howEyebrow": "简单三步",
     "destinations": {
       "eyebrow": "灵感",
       "title": "这次去哪儿？",
-      "subtitle": "点一个目的地，规划器会直接带着它打开。"
+      "subtitle": "点一个目的地，规划器会直接带着它打开。",
+      "popular": "最热门",
+      "offbeat": "小众但值得探索"
     },
     "featuresEyebrow": "我们的不同之处",
     "ctaBand": {
@@ -727,7 +713,9 @@
         "title": "普吉岛、皮皮岛和甲米",
         "body": "情侣10天：普吉岛4天（海滩、神仙半岛、攀牙湾乘船游），皮皮岛2晚（玛雅湾、观景台），甲米4天（莱利海滩、四岛游）。"
       }
-    }
+    },
+    "continentFilter": "按大洲筛选",
+    "allContinents": "全部"
   },
   "disclosure": {
     "title": "披露声明",
@@ -761,7 +749,7 @@
   },
   "knowBefore": {
     "title": "出发前须知",
-    "subtitle": "全球每个国家的基本信息，以及演示目的地的扩展实用信息。",
+    "subtitle": "关于目的地国家（或行程中每个国家）的实用信息：货币、语言、时区、电源和行车方向，以及签证和健康的官方链接。请从列表中选择国家。",
     "searchLabel": "搜索国家",
     "searchPlaceholder": "用英文、希伯来文或当地名称搜索国家",
     "noResults": "未找到国家",
@@ -782,7 +770,6 @@
     "unknown": "未知",
     "practical": "实用信息",
     "plug": "电力",
-    "plugValue": "插座类型 {types}，{voltage}，{frequency}",
     "emergency": "紧急电话",
     "emergencyGeneral": "综合",
     "police": "警察",
@@ -793,7 +780,7 @@
     "tapWaterNo": "不建议饮用",
     "tapWaterUnknown": "未知",
     "tipping": "小费",
-    "extrasOnlyDemo": "扩展实用信息（电力、紧急电话、小费）目前仅适用于演示目的地：葡萄牙、意大利和日本。",
+    "extrasOnlyDemo": "急救电话、自来水和小费信息目前仅提供葡萄牙、意大利和日本。",
     "official": "查看官方来源",
     "officialNote": "为避免错误，TripZazu 不自行编写签证、疫苗或安全建议。以下是官方链接。",
     "linkMfa": "以色列外交部：旅行信息",
@@ -801,7 +788,7 @@
     "linkCdc": "CDC：按目的地查看疫苗",
     "linkIata": "IATA：签证和护照要求",
     "sources": "数据来源",
-    "sourcesText": "国家数据：mledoze/countries（ODbL）和 Wikidata。实用信息：IEC World Plugs 和各国官方机构。",
+    "sourcesText": "国家数据：mledoze/countries (ODbL) 和 Wikidata。时区：IANA 的 tz 数据库。电源：维基百科 Mains electricity by country (CC BY-SA)，依据 IEC World Plugs。",
     "backToList": "所有国家",
     "notFoundTitle": "未找到国家",
     "notFoundBody": "地址中的国家代码无法识别。",
@@ -837,7 +824,19 @@
       "micronesia": "密克罗尼西亚",
       "central_asia": "中亚"
     },
-    "showAll": "显示全部 {count} 个国家"
+    "showAll": "显示全部 {count} 个国家",
+    "countryIntro": "前往{country}之前需要了解的信息。",
+    "tzSummer": "{std}，夏令时 {dst}",
+    "tzMany": "{count} 个时区，从 {from} 到 {to}",
+    "tzManySummer": "{count} 个时区，从 {from} 到 {to}。部分时区实行夏令时。",
+    "plugLooks": "墙上的插座是这样的：",
+    "plugType": "{type} 型",
+    "plugFitsAll": "普通以色列充电器（两个圆形插脚）可以直接插。不需要转换插头。",
+    "plugFitsSome": "普通以色列充电器只能插部分插座。建议带一个万能转换插头。",
+    "plugAdapter": "需要转换插头：以色列充电器插不进这种插座。",
+    "voltage": "<n>{voltage}，{frequency}</n>。",
+    "voltageSame": "与以色列相同。",
+    "voltageLow": "比以色列低：标有 100–240V 的手机或电脑充电器可以用，但以色列的吹风机或直发器不行。"
   },
   "wizard": {
     "title": "规划旅行",
@@ -894,7 +893,10 @@
       "coveredCities": "{country}的城市",
       "coveredCitiesHint": "这些城市的景点已预先准备好（OpenStreetMap、维基百科），因此行程生成很快。其他城市？请在下方搜索。",
       "moreCities": "{country}的更多城市",
-      "parkBadge": "游猎"
+      "parkBadge": "游猎",
+      "addAnother": "可以从下方列表再添加一个国家（每次行程最多 3 个），或点击“继续”。",
+      "addAnotherTitle": "再添加一个国家？",
+      "doneFull": "已选择 3 个国家，这是一次行程的上限。请点击“继续”。"
     },
     "dates": {
       "title": "什么时候？",
@@ -905,8 +907,8 @@
       "end": "结束日期：{date}",
       "flights": "航班时间（可选）",
       "flightsHint": "帮助我们在抵达日和离开日安排半天行程。",
-      "arrival": "降落时间",
-      "departure": "起飞时间",
+      "arrival": "抵达目的地的降落时间",
+      "departure": "从目的地起飞的时间（返程）",
       "season": "目的地季节：{season}",
       "seasons": {
         "winter": "冬季",
@@ -928,7 +930,8 @@
         "days": "{count, plural, other {# 天}}",
         "rest": "{base}：其余天数（{count}）",
         "tooMany": "超过了行程天数（{days}）。TripZazu 会缩短。"
-      }
+      },
+      "timesLocal": "两个时间都按目的地当地时间，与机票上一致。"
     },
     "party": {
       "title": "谁出行？",

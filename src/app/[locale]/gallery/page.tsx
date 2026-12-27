@@ -6,6 +6,8 @@ import { routing } from "@/i18n/routing";
 import { CountryFlag } from "@/components/country-flag";
 import { Badge } from "@/components/ui/badge";
 import { CloneTemplateButton } from "@/components/gallery/clone-template-button";
+import { ContinentFilter } from "@/components/gallery/continent-filter";
+import { getCountry } from "@/lib/data/countries";
 import { getCountriesLite } from "@/lib/data/countries-lite";
 import { listTemplateSummaries } from "@/lib/templates/server";
 import { getSeedCities } from "@/lib/data/pois";
@@ -32,6 +34,15 @@ export default async function GalleryPage({ params }: Props) {
   const countries = new Map(getCountriesLite(uiLocale).map((c) => [c.code, c.name]));
   const templates = listTemplateSummaries();
   const tc = await getTranslations("common");
+  const tk = await getTranslations("knowBefore");
+  /** Continent of each plan, from its countries (the dataset's region: Europe, Asia, Africa, Americas, Oceania). */
+  const continentsOf = (tpl: (typeof templates)[number]) => [...new Set(tpl.countries.map((c) => getCountry(c)?.region.toLowerCase()).filter((r): r is string => Boolean(r)))];
+  const CONTINENTS = ["europe", "asia", "africa", "americas", "oceania"];
+  const continentOptions = CONTINENTS.map((key) => ({
+    key,
+    label: tk(`regions.${key}` as never),
+    count: templates.filter((tpl) => continentsOf(tpl).includes(key)).length,
+  })).filter((o) => o.count > 0);
   // Cover photo: the template's first island that has one (an island trip is sold by its beaches, not by
   // Bangkok), else its first city (its own order, so "Porto and Lisbon" shows Porto).
   const cover = (tpl: (typeof templates)[number]) => {
@@ -50,9 +61,15 @@ export default async function GalleryPage({ params }: Props) {
         {templates.length === 0 ? (
           <p className="mt-10 text-center text-muted-foreground">{t("empty")}</p>
         ) : (
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {templates.map((tpl) => (
-              <li key={tpl.id} className="flex flex-col gap-3 overflow-hidden rounded-md border bg-card p-5">
+          <ContinentFilter
+            label={t("continentFilter")}
+            allLabel={t("allContinents")}
+            options={continentOptions}
+            items={templates.map((tpl) => ({
+              id: tpl.id,
+              continents: continentsOf(tpl),
+              node: (
+                <>
                 {(() => {
                   const c = cover(tpl);
                   return c ? <Photo image={c.image} alt={c.name} width={800} className="-mx-5 -mt-5 mb-1 aspect-[16/7]" credit={tc("photoCredit")} sizes="(max-width: 640px) 100vw, 480px" /> : null;
@@ -98,9 +115,10 @@ export default async function GalleryPage({ params }: Props) {
                 <div className="mt-auto pt-2">
                   <CloneTemplateButton id={tpl.id} />
                 </div>
-              </li>
-            ))}
-          </ul>
+                </>
+              ),
+            }))}
+          />
         )}
         <p className="mt-10 text-xs text-muted-foreground">{t("note")}</p>
       </div>

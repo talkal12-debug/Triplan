@@ -23,6 +23,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ExternalLink } from "@/components/external-link";
 import { CountryFlag } from "@/components/country-flag";
+import { SocketFace } from "@/components/know-before/socket-face";
+import { countryOffsets, formatOffset } from "@/lib/data/timezones";
+import { countryPlugs, israeliPlugFit, lowVoltage } from "@/lib/data/plugs";
 
 type Props = { params: Promise<{ locale: string; country: string }> };
 
@@ -60,7 +63,8 @@ export default async function CountryPage({ params }: Props) {
   const demo = isDemoCountry(country.code);
   const listFormat = new Intl.ListFormat(uiLocale, { style: "long", type: "conjunction" });
 
-  const facts: { key: string; icon: typeof Coins; value: string }[] = [
+  /** `inherit`: a sentence in the page's language, not a name from the dataset (dir="auto" would read "UTC" as LTR). */
+  const facts: { key: string; icon: typeof Coins; value: string; inherit?: boolean }[] = [
     {
       key: "currency",
       icon: Coins,
@@ -71,7 +75,7 @@ export default async function CountryPage({ params }: Props) {
     { key: "languages", icon: Languages, value: country.languages.length ? listFormat.format(country.languages) : t("unknown") },
     { key: "drivingSide", icon: Car, value: t(country.drivingSide) },
     { key: "callingCode", icon: Phone, value: country.callingCode || t("unknown") },
-    { key: "timezones", icon: Clock, value: country.timezones.length ? country.timezones.join(", ") : t("unknown") },
+    { key: "timezones", icon: Clock, value: timezoneText(), inherit: true },
     { key: "capital", icon: Landmark, value: country.capital ?? t("unknown") },
     {
       key: "region",
@@ -81,6 +85,23 @@ export default async function CountryPage({ params }: Props) {
         : regionName(country.region),
     },
   ];
+
+  /** From the IANA tz database, with this year's summer time: "UTC+1, ובשעון קיץ UTC+2". */
+  function timezoneText(): string {
+    const offs = countryOffsets(country!.code);
+    if (!offs.length) return t("unknown");
+    // Each offset in a left-to-right isolate, or "UTC−10" breaks apart inside a Hebrew sentence.
+    const iso = (min: number) => `\u2066${formatOffset(min)}\u2069`;
+    const one = (o: (typeof offs)[number]) => (o.dst === null ? iso(o.std) : t("tzSummer", { std: iso(o.std), dst: iso(o.dst) }));
+    const std = [...new Set(offs.map((o) => o.std))];
+    if (std.length <= 2 && offs.length <= 2) return offs.map(one).join(" · ");
+    const all = offs.flatMap((o) => (o.dst === null ? [o.std] : [o.std, o.dst]));
+    const args = { count: std.length, from: iso(Math.min(...all)), to: iso(Math.max(...all)) };
+    return offs.some((o) => o.dst !== null) ? t("tzManySummer", args) : t("tzMany", args);
+  }
+
+  const plugs = countryPlugs(country.code);
+  const fit = plugs ? israeliPlugFit(plugs.types) : null;
 
   /** Regions come from the dataset in English; translate the ones we know. */
   function regionName(name: string): string {
@@ -109,13 +130,14 @@ export default async function CountryPage({ params }: Props) {
           {demo && <Badge variant="secondary" className="mt-2">{t("demoBadge")}</Badge>}
         </div>
       </header>
+      <p className="mt-3 text-muted-foreground">{t("countryIntro", { country: name })}</p>
 
       <section className="mt-10" aria-labelledby="facts-title">
         <h2 id="facts-title" className="text-xl font-semibold">
           {t("facts")}
         </h2>
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {facts.map(({ key, icon: Icon, value }) => (
+          {facts.map(({ key, icon: Icon, value, inherit }) => (
             // dl > div may hold only dt/dd, so the icon sits inside the dt, positioned in the gutter.
             <div key={key} className="relative min-h-[4.5rem] rounded-md border bg-card p-4 ps-[4.25rem]">
               <dt className="text-sm text-muted-foreground">
@@ -124,12 +146,45 @@ export default async function CountryPage({ params }: Props) {
                 </span>
                 {t(key)}
               </dt>
-              <dd className="min-w-0 font-medium" dir="auto">
+              <dd className="min-w-0 font-medium" dir={inherit ? undefined : "auto"}>
                 {value}
               </dd>
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="mt-10" aria-labelledby="plug-title">
+        <h2 id="plug-title" className="flex items-center gap-2 text-xl font-semibold">
+          <Plug className="size-5 text-sunset" aria-hidden />
+          {t("plug")}
+        </h2>
+        {plugs ? (
+          <div className="mt-4 rounded-md border bg-card p-4">
+            <p className="text-sm text-muted-foreground">{t("plugLooks")}</p>
+            <ul className="mt-3 flex flex-wrap gap-4">
+              {plugs.types.map((type) => (
+                <li key={type} className="flex flex-col items-center gap-1">
+                  <SocketFace type={type} className="size-20" />
+                  <span className="text-sm font-medium">{t("plugType", { type })}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={fit === "adapter" ? "mt-4 font-semibold text-destructive" : "mt-4 font-semibold"}>
+              {t(fit === "all" ? "plugFitsAll" : fit === "some" ? "plugFitsSome" : "plugAdapter")}
+            </p>
+            <p className="mt-2 text-sm">
+              {t.rich("voltage", {
+                voltage: plugs.voltage.map((v) => `${v}V`).join(" / "),
+                frequency: plugs.frequency.map((f) => `${f}Hz`).join(" / "),
+                n: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
+              })}
+              {lowVoltage(plugs.voltage) ? ` ${t("voltageLow")}` : ` ${t("voltageSame")}`}
+            </p>
+          </div>
+        ) : (
+          <p className="mt-2 text-sm text-muted-foreground">{t("unknown")}</p>
+        )}
       </section>
 
       <section className="mt-10" aria-labelledby="practical-title">
@@ -138,9 +193,6 @@ export default async function CountryPage({ params }: Props) {
         </h2>
         {extras ? (
           <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Fact icon={Plug} label={t("plug")}>
-              {t("plugValue", { types: extras.plugTypes.join(" / "), voltage: extras.voltage, frequency: extras.frequency })}
-            </Fact>
             <Fact icon={Siren} label={t("emergency")}>
               <span className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                 <span>{t("emergencyGeneral")}</span><span className="font-semibold tabular-nums">{extras.emergency.general}</span>

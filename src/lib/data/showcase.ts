@@ -20,12 +20,21 @@ export const heroPicks = [
   ["MA", "chefchaouen"],
 ] as const;
 
-export const gridPicks = [
-  ["GR", "athens"],
-  ["HR", "dubrovnik"],
-  ["TH", "krabi"],
+/** The famous ones: what most people search for first. */
+export const popularPicks = [
+  ["FR", "paris"],
+  ["GB", "london"],
+  ["ES", "barcelona"],
+  ["US", "new-york"],
+  ["NL", "amsterdam"],
+] as const;
+
+/** Lesser-known, worth discovering: so it is clear the catalogue goes well beyond the classics. */
+export const offbeatPicks = [
+  ["ME", "kotor"],
+  ["GE", "tbilisi"],
+  ["VN", "hoi-an"],
   ["KE", "maasai-mara"],
-  ["NZ", "queenstown"],
 ] as const;
 
 export type Showcase = { code: string; slug: string; name: string; country: string; image: WikiImage; href: string };
