@@ -56,3 +56,4 @@ next-env.d.ts
 
 # maplibre worker (copied on install)
 /public/maplibre/
+/marketing/

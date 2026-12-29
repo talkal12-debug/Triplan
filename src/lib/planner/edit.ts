@@ -6,7 +6,7 @@ import { scorePlace, exclusionReason, type ScoredPlace } from "./scoring";
 import { scheduleDay, type ScheduleContext } from "./schedule";
 import { beachesNear } from "./beaches";
 import type { DayPlan } from "./assign";
-import type { TripPreferences } from "./types";
+import { hasBeachDays, type TripPreferences } from "./types";
 
 /**
  * Editing operations. All pure: they return a new Itinerary and never touch the input.
@@ -94,7 +94,7 @@ function rescheduleDay(
     indoorShare: candidates.length ? candidates.filter((c) => c.place.indoor).length / candidates.length : 0,
     plannedWalkKm: 0,
   };
-  const beaches = ctx.prefs.tripStyle === "relax" ? beachesNear([...ctx.places.values()], center) : undefined;
+  const beaches = hasBeachDays(ctx.prefs.tripStyle) ? beachesNear([...ctx.places.values()], center) : undefined;
   const result = scheduleDay(plan, { prefs: ctx.prefs, budget, base: center, pool: [], fixedOrder: true, locked: pinned, travel: ctx.travel, beaches, park: isPark(city) });
   // Keep lock flags.
   result.day.activities = result.day.activities.map((a) => ({ ...a, locked: a.placeId ? locked.has(a.placeId) : false }));

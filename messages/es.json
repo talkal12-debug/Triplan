@@ -998,11 +998,15 @@
       "accessibilityFromTravelers": "Las necesidades de accesibilidad vienen de los viajeros definidos en \"¿Quién viaja?\".",
       "style": {
         "title": "¿Qué tipo de vacaciones?",
-        "subtitle": "Turismo: días llenos de lugares. Playa: playa o piscina hasta media tarde, una o dos paradas antes de la noche y una excursión cada tres días.",
+        "subtitle": "Turismo: días llenos de lugares. Playa: playa o piscina hasta media tarde, una o dos paradas antes de la noche y una excursión cada tres días. Mixto: días de turismo y de playa se alternan.",
         "options": {
           "explore": {
             "title": "Turismo",
             "body": "Ruta completa de la mañana a la noche, al menos 4 lugares al día."
+          },
+          "mixed": {
+            "title": "Turismo con días de playa",
+            "body": "Un día de turismo y otro de playa u hotel."
           },
           "relax": {
             "title": "Vacaciones de playa",

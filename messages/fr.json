@@ -998,11 +998,15 @@
       "accessibilityFromTravelers": "Les besoins d'accessibilité viennent des voyageurs définis dans « Qui voyage ? ».",
       "style": {
         "title": "Quel genre de vacances ?",
-        "subtitle": "Visites : des journées pleines de lieux. Plage : plage ou piscine jusqu'au milieu de l'après-midi, une ou deux étapes avant le soir, et une sortie tous les trois jours.",
+        "subtitle": "Visites : des journées pleines de lieux. Plage : plage ou piscine jusqu'au milieu de l'après-midi, une ou deux étapes avant le soir, et une sortie tous les trois jours. Mixte : journées de visites et journées plage en alternance.",
         "options": {
           "explore": {
             "title": "Visites",
             "body": "Un parcours complet du matin au soir, au moins 4 lieux par jour."
+          },
+          "mixed": {
+            "title": "Visites et plage",
+            "body": "Une journée de visites, puis une journée plage ou hôtel."
           },
           "relax": {
             "title": "Vacances plage",

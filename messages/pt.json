@@ -998,11 +998,15 @@
       "accessibilityFromTravelers": "As necessidades de acessibilidade vêm dos viajantes definidos em \"Quem viaja?\".",
       "style": {
         "title": "Que tipo de férias?",
-        "subtitle": "Visitas: dias cheios de lugares. Praia: praia ou piscina até meio da tarde, uma ou duas paragens antes da noite e um passeio de três em três dias.",
+        "subtitle": "Visitas: dias cheios de lugares. Praia: praia ou piscina até meio da tarde, uma ou duas paragens antes da noite e um passeio de três em três dias. Misto: dias de visitas e dias de praia alternam.",
         "options": {
           "explore": {
             "title": "Visitas",
             "body": "Roteiro completo de manhã à noite, pelo menos 4 lugares por dia."
+          },
+          "mixed": {
+            "title": "Visitas com dias de praia",
+            "body": "Um dia de visitas, depois um de praia ou hotel."
           },
           "relax": {
             "title": "Férias de praia",

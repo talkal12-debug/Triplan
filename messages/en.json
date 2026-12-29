@@ -998,11 +998,15 @@
       "accessibilityFromTravelers": "Accessibility needs come from the travellers you set in \"Who is travelling?\".",
       "style": {
         "title": "What kind of holiday?",
-        "subtitle": "Sightseeing: full days of places. Beach holiday: beach or pool until mid-afternoon, a stop or two before the evening, and an outing every third day.",
+        "subtitle": "Sightseeing: full days of places. Beach holiday: beach or pool until mid-afternoon, a stop or two before the evening, and an outing every third day. Mixed: sightseeing days and beach days take turns.",
         "options": {
           "explore": {
             "title": "Sightseeing",
             "body": "A full route from morning to evening, at least 4 places a day."
+          },
+          "mixed": {
+            "title": "Sightseeing with beach days",
+            "body": "A sightseeing day, then a beach or hotel day."
           },
           "relax": {
             "title": "Beach holiday",

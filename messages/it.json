@@ -998,11 +998,15 @@
       "accessibilityFromTravelers": "Le esigenze di accessibilità vengono dai viaggiatori definiti in \"Chi viaggia?\".",
       "style": {
         "title": "Che tipo di vacanza?",
-        "subtitle": "Visite: giornate piene di luoghi. Mare: spiaggia o piscina fino a metà pomeriggio, una o due tappe prima di sera, e una gita ogni tre giorni.",
+        "subtitle": "Visite: giornate piene di luoghi. Mare: spiaggia o piscina fino a metà pomeriggio, una o due tappe prima di sera, e una gita ogni tre giorni. Misto: giorni di visite e giorni al mare si alternano.",
         "options": {
           "explore": {
             "title": "Visite",
             "body": "Un percorso completo da mattina a sera, almeno 4 luoghi al giorno."
+          },
+          "mixed": {
+            "title": "Visite e giorni al mare",
+            "body": "Un giorno di visite, poi uno di spiaggia o hotel."
           },
           "relax": {
             "title": "Vacanza al mare",

@@ -6,6 +6,7 @@ import type { Itinerary, ItineraryDay, PlannerInput, PlannerPlace, Warning } fro
 import { filterAndScore, type ScoredPlace } from "./scoring";
 import { scheduleDay } from "./schedule";
 import { planStays } from "./stays";
+import { hasBeachDays } from "./types";
 import { validateItinerary } from "./validate";
 import { reorderForVariety } from "./variety";
 
@@ -76,7 +77,7 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
 
   // 1-3. Filter, score, cluster per city. On a beach holiday the beaches are the leisure blocks, not stops.
   const places = dedupePlaces(input.places, prefs);
-  const sightseeing = prefs.tripStyle === "relax" ? places.filter((p) => !isBeach(p)) : places;
+  const sightseeing = hasBeachDays(prefs.tripStyle) ? places.filter((p) => !isBeach(p)) : places;
   const { scored, excluded } = filterAndScore(sightseeing, prefs);
   const byCity = new Map<string, ScoredPlace[]>();
   for (const s of scored) byCity.set(s.place.city, [...(byCity.get(s.place.city) ?? []), s]);
@@ -116,7 +117,7 @@ export function generateItinerary(input: PlannerInput): PlannerResult {
       for (const c of mustPending) cityPool.splice(cityPool.indexOf(c), 1);
       current = { ...current, candidates: [...mustPending, ...current.candidates] };
     }
-    const beaches = prefs.tripStyle === "relax" ? beachesNear(places, base) : undefined;
+    const beaches = hasBeachDays(prefs.tripStyle) ? beachesNear(places, base) : undefined;
     const dayBudget = budgetFor(plan.citySlug);
     let result = scheduleDay(current, { prefs, budget: dayBudget, base, pool: cityPool, beaches, park });
     let attempts = 0;

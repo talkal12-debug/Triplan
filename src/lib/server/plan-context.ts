@@ -10,7 +10,7 @@ import type { DailyWeather, PublicHoliday, Rates } from "@/lib/providers/types";
 import { agodaCityId } from "@/lib/data/agoda";
 import { affiliateIdsFromEnv, arrivalLinks, carLinks, flightLinks, hotelLinks, ticketLinks, type AffiliateLink } from "@/lib/providers/affiliate";
 import { airaloPath, kiwitaxiPath, localrentPath, welcomePickupsPath } from "@/lib/data/partner-pages";
-import { tripEndDate } from "@/lib/planner/types";
+import { hasBeachDays, tripEndDate } from "@/lib/planner/types";
 import type { Locale } from "@/lib/i18n/locales";
 import { nearestAirport } from "@/lib/data/airports";
 import { originAirport } from "@/lib/server/origin-airport";
@@ -60,7 +60,7 @@ export async function loadPlanContext(prefs: TripPreferences): Promise<PlanConte
       places.push(...(await placesForCity(city, notes)));
     }
     // Beach holiday: the coast is often filed under another city of the catalogue (Lisbon's beaches under Sintra).
-    if (prefs.tripStyle === "relax" && (isDemoCountry(code) || hasWorldCountry(code))) {
+    if (hasBeachDays(prefs.tripStyle) && (isDemoCountry(code) || hasWorldCountry(code))) {
       const have = new Set(places.map((p) => p.id));
       const pool = [...getSeedPlaces(code), ...getWorldPlaces(code)].filter((p) => !destCities.some((d) => d.slug === p.city));
       const borrowed = borrowBeaches(pool, destCities).filter((p) => !have.has(p.id));

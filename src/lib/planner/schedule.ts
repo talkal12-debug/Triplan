@@ -33,8 +33,11 @@ export type ScheduleContext = {
  * sightseeing schedule. Arrival and departure days are relax days.
  */
 export function isRelaxDay(prefs: Pick<TripPreferences, "tripStyle">, day: Pick<DayPlan, "kind" | "dayIndex" | "isDayTrip">): boolean {
-  if (prefs.tripStyle !== "relax") return false;
   if (day.isDayTrip) return false;
+  // Mixed trips: full days alternate, sightseeing first, then a beach day (days 2, 4, ...).
+  // Arrival and departure days stay sightseeing days.
+  if (prefs.tripStyle === "mixed") return day.kind === "full" && day.dayIndex > 0 && day.dayIndex % 2 === 0;
+  if (prefs.tripStyle !== "relax") return false;
   return !(day.kind === "full" && day.dayIndex % 3 === 2);
 }
 const LEISURE_END = 15 * 60;
@@ -353,7 +356,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
     const locked = ctx.locked?.has(place.id) ?? false;
 
     if (!locked) {
-      if (prefs.tripStyle === "relax" && activities.filter((a) => a.kind === "visit").length >= (relaxDay ? RELAX_MAX_VISITS : RELAX_OUTING_MAX_VISITS)) return false;
+      if ((relaxDay || prefs.tripStyle === "relax") && activities.filter((a) => a.kind === "visit").length >= (relaxDay ? RELAX_MAX_VISITS : RELAX_OUTING_MAX_VISITS)) return false;
       if (walkAfter > budget.walkKmMax * (relax ? relaxWalk : 1)) return false;
       if (activeMinutes + transit.minutes + place.visitMinutes > capacity * (relax ? RELAX_CAPACITY : 1)) return false;
       if (isMuseum(place) && museums >= budget.maxMuseums + (relax ? 1 : 0)) return false;

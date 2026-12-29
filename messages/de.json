@@ -998,11 +998,15 @@
       "accessibilityFromTravelers": "Barrierefreiheit ergibt sich aus den Reisenden aus \"Wer reist mit?\".",
       "style": {
         "title": "Welche Art Urlaub?",
-        "subtitle": "Besichtigung: volle Tage mit Orten. Strandurlaub: Strand oder Pool bis zum Nachmittag, ein bis zwei Stopps vor dem Abend, jeden dritten Tag ein Ausflug.",
+        "subtitle": "Besichtigung: volle Tage mit Orten. Strandurlaub: Strand oder Pool bis zum Nachmittag, ein bis zwei Stopps vor dem Abend, jeden dritten Tag ein Ausflug. Gemischt: Besichtigungs- und Strandtage wechseln sich ab.",
         "options": {
           "explore": {
             "title": "Besichtigung",
             "body": "Volle Route von morgens bis abends, mindestens 4 Orte pro Tag."
+          },
+          "mixed": {
+            "title": "Besichtigung mit Strandtagen",
+            "body": "Ein Besichtigungstag, dann ein Strand- oder Hoteltag."
           },
           "relax": {
             "title": "Strandurlaub",

@@ -119,9 +119,14 @@ export function travelersFromParty(party: z.infer<typeof partySchema>): Traveler
   return rows;
 }
 
-/** Trip style: sightseeing days ("explore") or a beach-and-hotel holiday with a few outings ("relax"). */
-export const tripStyles = ["explore", "relax"] as const;
+/**
+ * Trip style: sightseeing days ("explore"), sightseeing days alternating with beach days ("mixed"),
+ * or a beach-and-hotel holiday with a few outings ("relax").
+ */
+export const tripStyles = ["explore", "mixed", "relax"] as const;
 export type TripStyle = (typeof tripStyles)[number];
+/** Styles with beach (or hotel-and-pool) days, so beaches are leisure blocks rather than stops. */
+export const hasBeachDays = (style: TripStyle): boolean => style !== "explore";
 
 export const visitNumbers = [1, 2, 3] as const; // 3 = third time or more
 export const efforts = ["low", "medium", "high"] as const;
