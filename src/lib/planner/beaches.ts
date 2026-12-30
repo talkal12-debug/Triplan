@@ -12,12 +12,15 @@ export function isBeach(place: Pick<PlannerPlace, "category" | "tags">): boolean
   return place.category === "beach" || place.tags.includes("beaches");
 }
 
-/** Beaches within reach of a base, nearest first. */
+/**
+ * Beaches within reach of a base, nearest first. Places merely tagged with beaches
+ * (a seaside town centre such as Cascais) count only when no real beach is in reach,
+ * so a beach day is never spent in a town centre when a beach is nearby.
+ */
 export function beachesNear(places: PlannerPlace[], base: LatLng, maxKm = BEACH_REACH_KM): PlannerPlace[] {
-  // Real beaches before places merely tagged with them (a seaside town centre), nearest first.
-  return places
-    .filter((p) => isBeach(p) && haversineKm(p, base) <= maxKm)
-    .sort((a, b) => Number(b.category === "beach") - Number(a.category === "beach") || haversineKm(a, base) - haversineKm(b, base));
+  const near = places.filter((p) => isBeach(p) && haversineKm(p, base) <= maxKm);
+  const real = near.filter((p) => p.category === "beach");
+  return (real.length ? real : near).sort((a, b) => haversineKm(a, base) - haversineKm(b, base));
 }
 
 /**

@@ -272,7 +272,9 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
     const leisureEnd = Math.min(LEISURE_END, dayEnd - 45);
     if (t + 60 <= leisureEnd) {
       const beaches = ctx.beaches ?? [];
-      const beach = beaches.length ? beaches[day.dayIndex % beaches.length] : null;
+      // Mixed trips have a beach day every other day, so rotating by the day index would always land on the same beach.
+      const turn = prefs.tripStyle === "mixed" ? day.dayIndex / 2 - 1 : day.dayIndex;
+      const beach = beaches.length ? beaches[turn % beaches.length] : null;
       const transit = beach ? travelBetween(here, beach, prefs, ctx.travel) : null;
       const start = t + (transit?.minutes ?? 0);
       activities.push({

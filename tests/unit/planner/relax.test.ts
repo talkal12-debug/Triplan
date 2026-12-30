@@ -30,6 +30,12 @@ describe("scenario: beach holiday in Lisbon, 7 days", () => {
     expect(beachesNear(places, lisbon.center)[0].id).toBe("pt-sintra-praia-de-carcavelos");
   });
 
+  it("sends beach days to real beaches, not to the Cascais town centre", () => {
+    expect(beachIds).not.toContain("pt-sintra-cascais-centro");
+    expect(beachIds.length).toBeGreaterThan(0);
+    expect(places.filter((p) => beachIds.includes(p.id)).every((p) => p.category === "beach")).toBe(true);
+  });
+
   it("keeps the invariants and never uses a beach as a sightseeing stop", () => {
     assertInvariants(itinerary, prefs, places);
     const byId = new Map(places.map((p) => [p.id, p]));
@@ -120,5 +126,12 @@ describe("scenario: mixed holiday in Lisbon, 7 days", () => {
         if (day.kind === "full") expect(visits.length, `day ${day.index} stops`).toBeGreaterThanOrEqual(4);
       }
     }
+  });
+
+  it("goes to a different real beach on each beach day", () => {
+    const used = itinerary.days.filter((d) => relaxFlags[d.index]).map((d) => d.activities.find((a) => a.kind === "leisure")?.placeId);
+    expect(beachIds.length).toBeGreaterThan(1);
+    expect(new Set(used).size).toBe(used.length);
+    expect(used).not.toContain("pt-sintra-cascais-centro");
   });
 });
