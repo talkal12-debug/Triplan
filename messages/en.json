@@ -210,6 +210,7 @@
       "car": "Drive {minutes} min",
       "bike": "Bike {minutes} min"
     },
+    "transitFrom": "{transit} from {place}",
     "estimated": "estimated",
     "reasons": {
       "near_base": "{minutes} min from the hotel",
@@ -515,7 +516,10 @@
         "splurge": "Splurge"
       },
       "lodgeMeals": "In the park, meals are served at the lodge. Most lodges include them in the rate.",
-      "lodgeEvening": "Evening at the lodge: dinner on site. Driving in the park after dark needs a guide, so ask the lodge about a guided night drive."
+      "lodgeEvening": "Evening at the lodge: dinner on site. Driving in the park after dark needs a guide, so ask the lodge about a guided night drive.",
+      "hoursClosed": "closed",
+      "hoursHolidays": "holidays",
+      "diningNear": "Restaurants near {place}"
     },
     "evening": {
       "title": "Evening",
@@ -544,7 +548,8 @@
       "mapsNightlife": "bars and clubs",
       "buy": "Buy tickets",
       "price": "from {price}",
-      "preferred": "Matches your picks"
+      "preferred": "Matches your picks",
+      "distanceFrom": "Distances from the city centre"
     },
     "seasonal": {
       "title": "What is on during your dates",

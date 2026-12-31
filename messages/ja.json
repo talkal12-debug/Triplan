@@ -210,6 +210,7 @@
       "car": "車 {minutes}分",
       "bike": "自転車 {minutes}分"
     },
+    "transitFrom": "{place}から{transit}",
     "estimated": "推定",
     "reasons": {
       "near_base": "ホテルから{minutes}分",
@@ -515,7 +516,10 @@
         "splurge": "高級"
       },
       "lodgeMeals": "公園内では食事はロッジで出されます。多くのロッジでは宿泊料金に含まれています。",
-      "lodgeEvening": "夜はロッジで：夕食はロッジで。日没後の公園内の移動にはガイドが必要なので、ガイド付きナイトドライブがあるかロッジに聞いてみましょう。"
+      "lodgeEvening": "夜はロッジで：夕食はロッジで。日没後の公園内の移動にはガイドが必要なので、ガイド付きナイトドライブがあるかロッジに聞いてみましょう。",
+      "hoursClosed": "休業",
+      "hoursHolidays": "祝日",
+      "diningNear": "{place}周辺のレストラン"
     },
     "evening": {
       "title": "夜",
@@ -544,7 +548,8 @@
       "mapsNightlife": "バーとクラブ",
       "buy": "チケットを購入",
       "price": "{price}〜",
-      "preferred": "ご希望に合致"
+      "preferred": "ご希望に合致",
+      "distanceFrom": "距離は市の中心から"
     },
     "seasonal": {
       "title": "旅行期間中の見どころ",

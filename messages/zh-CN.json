@@ -210,6 +210,7 @@
       "car": "驾车 {minutes} 分钟",
       "bike": "骑行 {minutes} 分钟"
     },
+    "transitFrom": "从{place}出发，{transit}",
     "estimated": "估算",
     "reasons": {
       "near_base": "距酒店 {minutes} 分钟",
@@ -515,7 +516,10 @@
         "splurge": "高档"
       },
       "lodgeMeals": "在保护区内，餐食由营地酒店提供，大多数已包含在房费中。",
-      "lodgeEvening": "晚上在营地酒店：就地用晚餐。日落后在保护区内行车需要向导，可以向酒店询问是否有向导带领的夜间游猎。"
+      "lodgeEvening": "晚上在营地酒店：就地用晚餐。日落后在保护区内行车需要向导，可以向酒店询问是否有向导带领的夜间游猎。",
+      "hoursClosed": "休息",
+      "hoursHolidays": "节假日",
+      "diningNear": "{place}附近的餐厅"
     },
     "evening": {
       "title": "夜晚",
@@ -544,7 +548,8 @@
       "mapsNightlife": "酒吧和夜店",
       "buy": "购票",
       "price": "{price} 起",
-      "preferred": "符合您的选择"
+      "preferred": "符合您的选择",
+      "distanceFrom": "距离从市中心算起"
     },
     "seasonal": {
       "title": "您的日期期间有什么活动",

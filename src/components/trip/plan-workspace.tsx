@@ -22,6 +22,7 @@ import { AffiliateAbout, AffiliateLinks } from "./affiliate-links";
 import { SeasonalHighlights } from "./seasonal-highlights";
 import { EventsHighlights } from "./events-highlights";
 import { SleepZones } from "./sleep-zones";
+import { VenueHintsProvider } from "./venue-list";
 import { seniorText } from "@/lib/data/senior-discounts";
 import { useDistance } from "@/lib/units/use-distance";
 import { useSession } from "next-auth/react";
@@ -146,7 +147,9 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref, t
   const swapActivity = swap ? plan.itinerary.days[swap.dayIndex]?.activities.find((a) => a.id === swap.activityId) : undefined;
   const tripWarnings = plan.itinerary.warnings.filter((w) => w.dayIndex === undefined);
 
+  const prefs = trip.preferences;
   return (
+    <VenueHintsProvider wheelchair={prefs.accessibility.includes("wheelchair")} family={prefs.party.childrenAges.length > 0 || prefs.party.infants > 0}>
     <div className="space-y-4">
       {/* The plan comes first: a one-card summary, then the days. Booking and the fine print follow it. */}
       <div className="rounded-md border bg-card p-4 text-sm">
@@ -355,5 +358,6 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref, t
         }}
       />
     </div>
+    </VenueHintsProvider>
   );
 }

@@ -210,6 +210,7 @@
       "car": "En voiture {minutes} min",
       "bike": "À vélo {minutes} min"
     },
+    "transitFrom": "{transit} depuis {place}",
     "estimated": "estimé",
     "reasons": {
       "near_base": "À {minutes} min de l'hôtel",
@@ -515,7 +516,10 @@
         "splurge": "Haut de gamme"
       },
       "lodgeMeals": "Dans le parc, les repas sont servis au lodge. La plupart des lodges les incluent dans le prix.",
-      "lodgeEvening": "Soirée au lodge : dîner sur place. Rouler dans le parc après la tombée de la nuit exige un guide ; demandez au lodge s'il propose un safari de nuit guidé."
+      "lodgeEvening": "Soirée au lodge : dîner sur place. Rouler dans le parc après la tombée de la nuit exige un guide ; demandez au lodge s'il propose un safari de nuit guidé.",
+      "hoursClosed": "fermé",
+      "hoursHolidays": "jours fériés",
+      "diningNear": "Restaurants près de {place}"
     },
     "evening": {
       "title": "Le soir",
@@ -544,7 +548,8 @@
       "mapsNightlife": "bars et clubs",
       "buy": "Acheter des billets",
       "price": "dès {price}",
-      "preferred": "Selon vos choix"
+      "preferred": "Selon vos choix",
+      "distanceFrom": "Distances depuis le centre-ville"
     },
     "seasonal": {
       "title": "Ce qui se passe à vos dates",

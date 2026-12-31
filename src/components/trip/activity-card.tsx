@@ -19,7 +19,7 @@ import {
 import type { Activity, Reason } from "@/lib/planner/itinerary";
 import type { GuestPlan } from "@/lib/guest/trips";
 import type { Locale } from "@/lib/i18n/locales";
-import { hhmm, placeLabel, googleTranslateUrl, placeSummary } from "@/lib/guest/plan-helpers";
+import { hhmm, placeLabel, shortPlaceLabel, googleTranslateUrl, placeSummary } from "@/lib/guest/plan-helpers";
 import { cn } from "@/lib/utils";
 import { AffiliateLinks } from "./affiliate-links";
 import { VoteBar } from "./vote-bar";
@@ -69,6 +69,14 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
   const [why, setWhy] = useState(false);
   const name = isVisit ? placeLabel(place, locale, a.placeId ?? "") : isLeisure && place ? t("activity.leisureAt", { place: placeLabel(place, locale, a.placeId ?? "") }) : t(`activity.${a.kind}` as never);
   const Transit = a.transitFromPrev ? transitIcons[a.transitFromPrev.mode] : null;
+  // "Walk 12 min from <the stop before>": a time with no starting point left testers guessing.
+  const fromPlace = (() => {
+    if (!a.transitFromPrev) return undefined;
+    const acts = plan.itinerary.days[dayIndex]?.activities ?? [];
+    const i = acts.findIndex((x) => x.id === a.id);
+    const prev = acts.slice(0, Math.max(0, i)).reverse().find((x) => x.placeId && plan.places[x.placeId]);
+    return prev?.placeId ? shortPlaceLabel(plan.places[prev.placeId], locale) : undefined;
+  })();
   const Icon = a.kind === "meal" ? Utensils : a.kind === "rest" ? Coffee : isLeisure ? Umbrella : Hotel;
   const summary = placeSummary(place, locale);
   const photo = (isVisit || isLeisure) && !compact ? placeImage(place, locale) : null;
@@ -79,7 +87,9 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
       {a.transitFromPrev && Transit && (
         <p className="mb-1 flex items-center gap-1.5 ps-2 text-xs text-muted-foreground">
           <Transit className="size-3.5" aria-hidden />
-          {t(`transit.${a.transitFromPrev.mode}`, { minutes: a.transitFromPrev.minutes })}
+          {fromPlace
+            ? t("transitFrom", { transit: t(`transit.${a.transitFromPrev.mode}`, { minutes: a.transitFromPrev.minutes }), place: fromPlace })
+            : t(`transit.${a.transitFromPrev.mode}`, { minutes: a.transitFromPrev.minutes })}
           {a.transitFromPrev.estimated && <span>({t("estimated")})</span>}
         </p>
       )}
@@ -201,7 +211,7 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
             if (plan.cities.find((c) => c.slug === day.citySlug)?.kind === "park") return <p className="mt-2 text-xs text-muted-foreground">{t("nearby.lodgeMeals")}</p>;
             const i = day.activities.findIndex((x) => x.id === a.id);
             const around = [...day.activities.slice(0, i).reverse(), ...day.activities.slice(i + 1)].map((x) => (x.placeId ? plan.places[x.placeId] : undefined)).find(Boolean);
-            return <DiningSuggestions venues={plan.extras?.dining?.[a.id]} at={around ? { lat: around.lat, lng: around.lng } : null} label={around ? placeLabel(around, locale) : ""} />;
+            return <DiningSuggestions venues={plan.extras?.dining?.[a.id]} at={around ? { lat: around.lat, lng: around.lng } : null} label={around ? placeLabel(around, locale) : ""} placeName={around ? shortPlaceLabel(around, locale) : ""} />;
           })()}
         </div>
         {isVisit && actions && (

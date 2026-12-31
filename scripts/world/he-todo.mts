@@ -3,13 +3,14 @@
  * (one line per item, tab-separated) to <out>/names-NN.tsv and <out>/summaries-NN.tsv, plus
  * <out>/index.json mapping each file's line numbers back to place ids. Translations are
  * written by Claude at dev time (like the 75 demo places) and applied with he-apply.mts.
- * Usage: npx tsx scripts/world/he-todo.mts <out-dir> [names-per-file=800] [summaries-per-file=200]
+ * Usage: npx tsx scripts/world/he-todo.mts <out-dir> [names-per-file=800] [summaries-per-file=200] [max-rank=25]
+ * (max-rank: descriptions are translated for the first N places of each city by fame; longer trips reach further down.)
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PlaceSeed } from "../../src/lib/data/schemas.ts";
 
-const [out, namesPer = "800", sumPer = "200"] = process.argv.slice(2);
+const [out, namesPer = "800", sumPer = "200", maxRank = "25"] = process.argv.slice(2);
 if (!out) throw new Error("usage: he-todo.mts <out-dir>");
 mkdirSync(out, { recursive: true });
 const dir = join(process.cwd(), "data", "world");
@@ -21,7 +22,7 @@ const names: Item[] = [];
 const summaries: Item[] = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
   const data = JSON.parse(readFileSync(join(dir, f), "utf8"));
-  let done: { names?: Record<string, string>; summaries?: Record<string, string> } = {};
+  let done: { names?: Record<string, string>; summaries?: Record<string, string>; wrongSummaries?: string[] } = {};
   try {
     done = JSON.parse(readFileSync(join(heDir, f), "utf8"));
   } catch {}
@@ -37,7 +38,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
         names.push({ id: p.id, line: [clean(p.names.en || p.names.local), clean(local), p.category, where].join("\t") });
       }
       const en = p.summary?.en?.text;
-      if (rank < 25 && en && !p.summary?.he && !done.summaries?.[p.id]) {
+      if (rank < Number(maxRank) && en && !p.summary?.he && !done.summaries?.[p.id] && !done.wrongSummaries?.includes(p.id)) {
         summaries.push({ id: p.id, line: [clean(p.names.he || done.names?.[p.id] || p.names.en || p.names.local), clean(en)].join("\t") });
       }
     });

@@ -43,7 +43,8 @@ export function guideVenue(v: GuideVenue, from: { lat: number; lng: number }, in
     lng: v.lng,
     distanceM: distanceMeters(from, v),
     openingHours: v.hours,
-    website: v.website,
+    // Wikivoyage flags links it found broken ("http://x.pl {{dead link|December 2020}}"): no link then.
+    website: v.website && /^https?:\/\/[^\s{}<>"]+$/.test(v.website) ? v.website : null,
     wikidata: v.wikidata,
     hints: v.kind === "music" ? ["live_music"] : [],
     source: "wikivoyage",

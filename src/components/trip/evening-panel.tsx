@@ -29,6 +29,8 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
         <Moon className="size-4 text-primary" aria-hidden />
         <h3 className="font-semibold">{t("title")}</h3>
         <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{t(`styles.${style}`)}</span>
+        {/* Venues are searched around the city centre, not the hotel (the traveller may not have one yet). */}
+        <p className="basis-full text-xs text-muted-foreground">{t("distanceFrom")}</p>
       </div>
 
       <div>

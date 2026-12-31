@@ -210,6 +210,7 @@
       "car": "{minutes} Min. Fahrt",
       "bike": "{minutes} Min. Rad"
     },
+    "transitFrom": "{transit} ab {place}",
     "estimated": "geschätzt",
     "reasons": {
       "near_base": "{minutes} Min. vom Hotel",
@@ -515,7 +516,10 @@
         "splurge": "Gehoben"
       },
       "lodgeMeals": "Im Park gibt es die Mahlzeiten in der Lodge. Meist sind sie im Preis enthalten.",
-      "lodgeEvening": "Abend in der Lodge: Abendessen vor Ort. Nach Sonnenuntergang darf man im Park nur mit Guide fahren – fragt in der Lodge nach einer geführten Nachtpirsch."
+      "lodgeEvening": "Abend in der Lodge: Abendessen vor Ort. Nach Sonnenuntergang darf man im Park nur mit Guide fahren – fragt in der Lodge nach einer geführten Nachtpirsch.",
+      "hoursClosed": "geschlossen",
+      "hoursHolidays": "Feiertage",
+      "diningNear": "Restaurants nahe {place}"
     },
     "evening": {
       "title": "Am Abend",
@@ -544,7 +548,8 @@
       "mapsNightlife": "Bars und Clubs",
       "buy": "Tickets kaufen",
       "price": "ab {price}",
-      "preferred": "Passt zu Ihrer Auswahl"
+      "preferred": "Passt zu Ihrer Auswahl",
+      "distanceFrom": "Entfernungen ab Stadtzentrum"
     },
     "seasonal": {
       "title": "Was an Ihren Terminen los ist",
