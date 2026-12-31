@@ -19,10 +19,10 @@ test("wishlist places are planned first, meals get restaurants, evenings get ven
   await page.getByRole("button", { name: /Oceanário/ }).first().click();
   await expect(page.getByRole("list", { name: "רשימת החובה שלכם" })).toContainText(/Oceanário/);
   await input.fill("LX Factory");
-  await page.getByRole("button", { name: "הוסף", exact: true }).click();
+  await page.getByRole("button", { name: "הוסף", exact: true }).first().click();
   // A restaurant we do not know: kept as text, located on OpenStreetMap when the plan is built.
   await input.fill("Cervejaria Ramiro");
-  await page.getByRole("button", { name: "הוסף", exact: true }).click();
+  await page.getByRole("button", { name: "הוסף", exact: true }).first().click();
   await expect(page.getByRole("list", { name: "רשימת החובה שלכם" }).getByRole("listitem")).toHaveCount(3);
   // The draft survives a reload.
   await page.reload();
@@ -58,7 +58,8 @@ test("wishlist places are planned first, meals get restaurants, evenings get ven
   await expect(page).toHaveURL(/\/he\/trip\/g_/, { timeout: 90_000 });
   await expect(page.getByRole("tab", { name: "ציר זמן" })).toBeVisible({ timeout: 150_000 });
 
-  // Seasonal highlights and 65+ discounts are on the trip page.
+  // Seasonal highlights and 65+ discounts are on the trip page, in the trip info view.
+  await page.getByRole("tab", { name: "מידע לטיול" }).dispatchEvent("mousedown");
   await expect(page.getByTestId("seasonal")).toContainText("מה קורה בתקופה שלכם");
   await expect(page.getByTestId("seasonal")).toContainText("סנטו אנטוניו");
   await expect(page.getByTestId("seniors")).toContainText("הנחות לגיל 65+");

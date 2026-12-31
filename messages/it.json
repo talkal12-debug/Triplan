@@ -284,11 +284,13 @@
     "website": "Sito web",
     "dayWarnings": "Attenzione",
     "emptyDay": "Giornata libera. Abbiamo esaurito le attrazioni adatte a te in questa destinazione.",
+    "emptyArrival": "Giorno di arrivo: atterraggio, check-in e riposo. Le visite iniziano domani.",
     "views": {
       "timeline": "Cronologia",
       "map": "Mappa",
       "calendar": "Calendario",
-      "list": "Elenco"
+      "list": "Elenco",
+      "info": "Info viaggio"
     },
     "viewsLabel": "Vista",
     "daysLabel": "Giorni del viaggio",

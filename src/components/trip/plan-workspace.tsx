@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { AlertTriangle, BedDouble, CalendarDays, List, Map as MapIcon, Navigation, Undo2, Rows3 } from "lucide-react";
+import { AlertTriangle, BedDouble, CalendarDays, Info, List, Map as MapIcon, Navigation, Undo2, Rows3 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -31,12 +31,14 @@ import { placeLabel } from "@/lib/guest/plan-helpers";
 import { markVisited } from "@/lib/profile/client";
 import type { Locale } from "@/lib/i18n/locales";
 
-type View = "timeline" | "map" | "calendar" | "list";
+type View = "timeline" | "map" | "calendar" | "list" | "info";
 const views: { id: View; icon: typeof List }[] = [
   { id: "timeline", icon: Rows3 },
   { id: "map", icon: MapIcon },
   { id: "calendar", icon: CalendarDays },
   { id: "list", icon: List },
+  // Everything that belongs to the whole trip rather than to one day: events, booking, tools, fine print.
+  { id: "info", icon: Info },
 ];
 
 type Props = {
@@ -46,9 +48,11 @@ type Props = {
   readOnly?: boolean;
   /** Where the "my day" button points; omitted in shared views. */
   nowHref?: string;
+  /** Trip tools (checklist, budget...), shown in the trip info view. */
+  tools?: ReactNode;
 };
 
-export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }: Props) {
+export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref, tools }: Props) {
   const t = useTranslations("plan");
   const plan = trip.plan;
   const { name, city, warningText } = usePlanText(plan);
@@ -67,6 +71,14 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
   useEffect(() => {
     if (dayIndex >= plan.itinerary.days.length) setDayIndex(0);
   }, [plan.itinerary.days.length, dayIndex]);
+
+  // "Lodging and flights" in the summary opens the trip info view at the booking section.
+  const [scrollToBook, setScrollToBook] = useState(false);
+  useEffect(() => {
+    if (!scrollToBook || view !== "info") return;
+    document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setScrollToBook(false);
+  }, [scrollToBook, view]);
 
   const run = useCallback(
     async (op: EditOp) => {
@@ -141,10 +153,17 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-medium">{t("tripSummary", { distance: distance(plan.itinerary.stats.totalWalkKm), places: plan.itinerary.stats.places })}</p>
           {plan.extras && (
-            <a href="#book" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary outline-none hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50">
+            <button
+              type="button"
+              onClick={() => {
+                setView("info");
+                setScrollToBook(true);
+              }}
+              className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary outline-none hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
               <BedDouble className="size-3.5" aria-hidden />
               {t("bookJump")}
-            </a>
+            </button>
           )}
         </div>
         {plan.extras && plan.extras.holidays.length > 0 && (
@@ -167,11 +186,12 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Tabs value={view} onValueChange={(v) => setView(v as View)}>
-          <TabsList aria-label={t("viewsLabel")}>
+          <TabsList aria-label={t("viewsLabel")} className="max-w-full flex-wrap justify-start">
             {views.map(({ id, icon: Icon }) => (
               // Radix would point aria-controls at a TabsContent we don't render; point it at our own panel.
-              <TabsTrigger key={id} value={id} id={`plan-view-tab-${id}`} aria-controls="plan-view-panel" className="gap-1.5">
-                <Icon className="size-4" aria-hidden />
+              <TabsTrigger key={id} value={id} id={`plan-view-tab-${id}`} aria-controls="plan-view-panel" className="gap-1 px-1.5 sm:gap-1.5 sm:px-3">
+                {/* Icons only from sm up: five tabs fit one row on a phone without them. */}
+                <Icon className="hidden size-4 sm:block" aria-hidden />
                 {t(`views.${id}`)}
               </TabsTrigger>
             ))}
@@ -219,8 +239,8 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
       )}
       {view === "calendar" && <PlanCalendar plan={plan} dayIndex={dayIndex} onSelect={(i) => { setDayIndex(i); setView("timeline"); }} />}
       {view === "list" && <PlanList plan={plan} selectedId={selectedId} onSelect={setSelectedId} actions={actions} />}
-      </div>
-
+      {view === "info" && (
+      <div className="space-y-4">
       {plan.extras?.seasonal && plan.extras.seasonal.length > 0 && <SeasonalHighlights items={plan.extras.seasonal} />}
       <EventsHighlights plan={plan} />
 
@@ -228,6 +248,18 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
         <h2 id="book-title" className="text-lg font-bold">
           {t("bookTitle")}
         </h2>
+      {!readOnly && (
+        <SleepZones
+          plan={plan}
+          cityName={city}
+          onShowMap={(stayId) => {
+            const first = plan.itinerary.days.find((d) => d.stayId === stayId);
+            if (first) setDayIndex(first.index);
+            setZonesOnMap(true);
+            setView("map");
+          }}
+        />
+      )}
         <div className="space-y-2">
           {plan.itinerary.stays.map((s) => {
             const hotel = plan.extras?.links.hotels.find((h) => h.stayId === s.id);
@@ -255,18 +287,6 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
             />
           )}
         </div>
-      {!readOnly && (
-        <SleepZones
-          plan={plan}
-          cityName={city}
-          onShowMap={(stayId) => {
-            const first = plan.itinerary.days.find((d) => d.stayId === stayId);
-            if (first) setDayIndex(first.index);
-            setZonesOnMap(true);
-            setView("map");
-          }}
-        />
-      )}
           {plan.extras?.seniors && plan.extras.seniors.countries.length > 0 && (
             <div className="rounded-md bg-muted/60 p-3 text-xs" data-testid="seniors">
               <p className="font-medium text-foreground">{t("seniors.title")}</p>
@@ -309,6 +329,10 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref }:
           )}
         </div>
       </details>
+      {tools}
+      </div>
+      )}
+      </div>
 
       {nowHref && (
         <Button asChild className="fixed bottom-20 end-4 z-30 h-12 rounded-full px-5 shadow-lg md:hidden">

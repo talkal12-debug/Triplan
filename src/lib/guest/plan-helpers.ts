@@ -14,6 +14,12 @@ export function placeLabel(place: PlaceSeed | undefined, locale: Locale, fallbac
   return localized === place.nameLocal ? localized : `${localized} / ${place.nameLocal}`;
 }
 
+/** The name in the traveller's language only (English, then the local name, when there is none): for short labels in running text. */
+export function shortPlaceLabel(place: PlaceSeed | undefined, locale: Locale, fallback = ""): string {
+  if (!place) return fallback;
+  return place.names[locale] ?? place.names.en ?? place.nameLocal;
+}
+
 export function cityLabel(plan: GuestPlan, slug: string, locale: Locale): string {
   const c = plan.cities.find((x) => x.slug === slug);
   return c ? (c.names[locale] ?? c.names.en) : slug;

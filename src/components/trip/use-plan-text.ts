@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Reason, Warning } from "@/lib/planner/itinerary";
 import type { GuestPlan } from "@/lib/guest/trips";
 import type { Locale } from "@/lib/i18n/locales";
-import { cityLabel, placeLabel } from "@/lib/guest/plan-helpers";
+import { cityLabel, placeLabel, shortPlaceLabel } from "@/lib/guest/plan-helpers";
 
 /** Translators for the engine's structured reasons and warnings. */
 export function usePlanText(plan: GuestPlan) {
@@ -31,5 +31,8 @@ export function usePlanText(plan: GuestPlan) {
 
   const name = (placeId: string | null | undefined) => placeLabel(placeId ? plan.places[placeId] : undefined, locale, placeId ?? "");
 
-  return { t, locale, reasonText, warningText, name, city: (slug: string) => cityLabel(plan, slug, locale) };
+  /** The name in the traveller's language only (English, then the local name, when there is none). */
+  const shortName = (placeId: string) => shortPlaceLabel(plan.places[placeId], locale, placeId);
+
+  return { t, locale, reasonText, warningText, name, shortName, city: (slug: string) => cityLabel(plan, slug, locale) };
 }

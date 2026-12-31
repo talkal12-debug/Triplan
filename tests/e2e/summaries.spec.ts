@@ -30,7 +30,9 @@ test("attraction cards show a description line, also for older plans from the ga
   // Every description on the page is in the UI language, so no "translate with Google" fallback is offered.
   expect(await page.getByRole("link", { name: "תרגום ב-Google" }).count()).toBe(0);
   // The booking-links refresh that runs on the same open must not wipe the descriptions (both write the stored plan).
+  await page.getByRole("tab", { name: "מידע לטיול" }).dispatchEvent("mousedown");
   await expect(page.getByRole("link", { name: /^Skyscanner/ }).first()).toHaveAttribute("href", /\/flights\/tlv\/[a-z]{3}\//, { timeout: 60_000 });
   await page.waitForTimeout(1_000);
+  await page.getByRole("tab", { name: "ציר זמן" }).dispatchEvent("mousedown");
   expect(await page.locator("p.text-sm.leading-snug.text-muted-foreground").count()).toBeGreaterThanOrEqual(3);
 });

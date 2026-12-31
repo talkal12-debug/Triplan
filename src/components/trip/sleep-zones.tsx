@@ -5,7 +5,7 @@ import { BedDouble, MapPinned } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AffiliateLinks } from "./affiliate-links";
 import { useDistance } from "@/lib/units/use-distance";
-import { placeLabel } from "@/lib/guest/plan-helpers";
+import { shortPlaceLabel } from "@/lib/guest/plan-helpers";
 import type { GuestPlan } from "@/lib/guest/trips";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -47,7 +47,7 @@ export function SleepZones({ plan, onShowMap, cityName }: Props) {
                 return (
                   <li key={`${s.stayId}-${i}`} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span className="numeral text-sunset">{i + 1}</span>
-                    <span className="font-medium">{anchor ? t("near", { place: placeLabel(anchor, locale) }) : t("zone", { n: i + 1 })}</span>
+                    <span className="font-medium">{anchor ? t("near", { place: shortPlaceLabel(anchor, locale) }) : t("zone", { n: i + 1 })}</span>
                     <span className="text-xs text-muted-foreground">{t("stats", { distance: distance(z.avgKm), near: z.daysNear, days: z.days })}</span>
                     {z.links.length > 0 && <AffiliateLinks links={z.links} size="xs" />}
                   </li>

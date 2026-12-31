@@ -284,11 +284,13 @@
     "website": "Website",
     "dayWarnings": "Hinweis",
     "emptyDay": "Freier Tag. Uns sind die passenden Sehenswürdigkeiten an diesem Ziel ausgegangen.",
+    "emptyArrival": "Anreisetag: landen, einchecken und ausruhen. Morgen geht es los.",
     "views": {
       "timeline": "Zeitplan",
       "map": "Karte",
       "calendar": "Kalender",
-      "list": "Liste"
+      "list": "Liste",
+      "info": "Reiseinfos"
     },
     "viewsLabel": "Ansicht",
     "daysLabel": "Reisetage",

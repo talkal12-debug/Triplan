@@ -27,6 +27,8 @@ test("tools: checklist, packing, budget, export, share, print", async ({ page, c
   test.setTimeout(300_000);
   await buildLisbonTrip(page);
   const tripUrl = page.url();
+  // The tools live in the trip info view, apart from the days.
+  await page.getByRole("tab", { name: "מידע לטיול" }).dispatchEvent("mousedown");
   const shot = async (name: string) => {
     await page.getByRole("heading", { name: "כלים לטיול" }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
@@ -39,6 +41,7 @@ test("tools: checklist, packing, budget, export, share, print", async ({ page, c
   await firstTask.check();
   await expect(page.getByText(/^1 מתוך \d+ בוצעו/)).toBeVisible();
   await page.reload();
+  await page.getByRole("tab", { name: "מידע לטיול" }).dispatchEvent("mousedown");
   await page.getByRole("tab", { name: "צ'ק-ליסט" }).click();
   await expect(page.getByText(/^1 מתוך \d+ בוצעו/)).toBeVisible();
 
@@ -50,7 +53,7 @@ test("tools: checklist, packing, budget, export, share, print", async ({ page, c
   // Budget renders amounts in ILS.
   await page.getByRole("tab", { name: "תקציב" }).click();
   await expect(page.getByText("לאדם ליום")).toBeVisible();
-  await expect(page.getByText(/₪|ILS|€/).first()).toBeVisible();
+  await expect(page.getByText(/₪|ILS|€/).filter({ visible: true }).first()).toBeVisible();
   await shot("budget");
 
   // Export: ICS download has one event per activity line.

@@ -20,17 +20,19 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
   const format = useFormatter();
   const fmtDate = useCalendarFormat();
   const style = evening.style;
+  // The "for you" mark only says something when some events are not for you.
+  const markPreferred = evening.events.some((e) => e.preferred) && evening.events.some((e) => !e.preferred);
   const mapsQuery = style === "nightlife" ? t("mapsNightlife") : style === "culture" ? t("mapsCulture") : t("mapsQuiet");
   return (
     <section className="space-y-3 rounded-md border border-dashed bg-card/60 p-4" data-testid="evening" aria-label={t("title")}>
       <div className="flex flex-wrap items-center gap-2">
         <Moon className="size-4 text-primary" aria-hidden />
-        <h3 className="font-medium">{t("title")}</h3>
+        <h3 className="font-semibold">{t("title")}</h3>
         <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{t(`styles.${style}`)}</span>
       </div>
 
       <div>
-        <p className="flex items-center gap-1 text-xs font-medium">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
           <Utensils className="size-3.5" aria-hidden />
           {t("dinner")}
         </p>
@@ -48,7 +50,7 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
 
       {style !== "none" && (
         <div>
-          <p className="text-xs font-medium">{t(`venuesTitle.${style}`)}</p>
+          <p className="text-sm font-semibold text-foreground">{t(`venuesTitle.${style}`)}</p>
           {evening.venues.length > 0 ? <VenueList venues={evening.venues} className="mt-1" /> : <p className="mt-1 text-xs text-muted-foreground">{t("noVenues")}</p>}
           <a
             href={placeSearchUrl(`${mapsQuery} ${cityLabel}`, evening.center.lat, evening.center.lng)}
@@ -65,7 +67,7 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
 
       {style !== "none" && (
         <div>
-          <p className="flex items-center gap-1 text-xs font-medium">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
             <CalendarDays className="size-3.5" aria-hidden />
             {t("events", { date: fmtDate(date, { day: "numeric", month: "short" }) })}
           </p>
@@ -74,7 +76,7 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
               {evening.events.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                   <span className="font-medium">{e.name}</span>
-                  {e.preferred && <span className="rounded-sm border border-sunset/60 px-1.5 py-0.5 text-[11px] leading-none">{t("preferred")}</span>}
+                  {markPreferred && e.preferred && <span className="rounded-sm border border-sunset/60 px-1.5 py-0.5 text-[11px] leading-none">{t("preferred")}</span>}
                   <span className="text-xs text-muted-foreground">
                     {e.start.length > 10 && `${e.start.slice(11, 16)} · `}
                     {e.venue && `${e.venue} · `}

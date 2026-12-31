@@ -284,11 +284,13 @@
     "website": "Website",
     "dayWarnings": "Heads up",
     "emptyDay": "Free day. We ran out of attractions that suit you at this destination.",
+    "emptyArrival": "Arrival day: land, check in and rest. The sightseeing starts tomorrow.",
     "views": {
       "timeline": "Timeline",
       "map": "Map",
       "calendar": "Calendar",
-      "list": "List"
+      "list": "List",
+      "info": "Trip info"
     },
     "viewsLabel": "View",
     "daysLabel": "Trip days",

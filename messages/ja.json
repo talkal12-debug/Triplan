@@ -284,11 +284,13 @@
     "website": "ウェブサイト",
     "dayWarnings": "ご注意",
     "emptyDay": "自由日。この目的地であなたに合う観光スポットを使い切りました。",
+    "emptyArrival": "到着日：着いたらチェックインして休みましょう。観光は明日から。",
     "views": {
       "timeline": "タイムライン",
       "map": "地図",
       "calendar": "カレンダー",
-      "list": "リスト"
+      "list": "リスト",
+      "info": "旅行情報"
     },
     "viewsLabel": "表示",
     "daysLabel": "旅行日",

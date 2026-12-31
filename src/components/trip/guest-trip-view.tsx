@@ -240,7 +240,15 @@ export function GuestTripView({ id, ctx }: Props) {
 
       {trip.plan ? (
         <section className="mt-8" aria-label={t("planLabel")}>
-          <PlanWorkspace trip={trip as GuestTrip & { plan: NonNullable<GuestTrip["plan"]> }} onTripChange={setTrip} readOnly={readOnly} nowHref={`/trip/${trip.id}/now`} />
+          <PlanWorkspace trip={trip as GuestTrip & { plan: NonNullable<GuestTrip["plan"]> }} onTripChange={setTrip}
+            readOnly={readOnly}
+            nowHref={`/trip/${trip.id}/now`}
+            tools={
+              <section aria-label={tt("title")}>
+                <TripTools trip={trip} ctx={ctx} onTripChange={setTrip} readOnly={readOnly} />
+              </section>
+            }
+          />
         </section>
       ) : building || (!error && !readOnly) ? (
         <div className="mt-8 space-y-3" aria-busy="true" role="status">
@@ -262,9 +270,11 @@ export function GuestTripView({ id, ctx }: Props) {
         </div>
       )}
 
-      <section className="mt-10" aria-label={tt("title")}>
-        <TripTools trip={trip} ctx={ctx} onTripChange={setTrip} readOnly={readOnly} />
-      </section>
+      {!trip.plan && (
+        <section className="mt-10" aria-label={tt("title")}>
+          <TripTools trip={trip} ctx={ctx} onTripChange={setTrip} readOnly={readOnly} />
+        </section>
+      )}
 
       <section className="mt-10">
         <button

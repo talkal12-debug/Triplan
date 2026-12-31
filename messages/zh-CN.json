@@ -284,11 +284,13 @@
     "website": "网站",
     "dayWarnings": "注意",
     "emptyDay": "空闲日。此目的地适合您的景点已经用完。",
+    "emptyArrival": "抵达日：落地、入住、休息。明天开始游览。",
     "views": {
       "timeline": "时间线",
       "map": "地图",
       "calendar": "日历",
-      "list": "列表"
+      "list": "列表",
+      "info": "行程信息"
     },
     "viewsLabel": "视图",
     "daysLabel": "旅行天数",

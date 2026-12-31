@@ -20,15 +20,17 @@ export function EventsHighlights({ plan }: { plan: GuestPlan }) {
     .flatMap(([dayIndex, e]) => e.events.map((ev) => ({ ...ev, dayIndex: Number(dayIndex), date: plan.itinerary.days[Number(dayIndex)]?.date })))
     .sort((a, b) => a.start.localeCompare(b.start));
   if (events.length === 0) return null;
+  // The "for you" mark only says something when some events are not for you.
+  const markPreferred = events.some((e) => e.preferred) && events.some((e) => !e.preferred);
   return (
     <section className="rounded-md border bg-card p-4" data-testid="events" aria-label={t("title")}>
-      <h3 className="font-medium">{t("title")}</h3>
+      <h3 className="font-semibold">{t("title")}</h3>
       <ul className="mt-2 space-y-2">
         {events.slice(0, 12).map((e) => (
           <li key={`${e.dayIndex}-${e.id}`} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
             <span className="text-xs text-muted-foreground">{e.date && fmtDate(e.date, { day: "numeric", month: "short" })}</span>
             <span className="font-medium">{e.name}</span>
-            {e.preferred && <span className="rounded-sm border border-sunset/60 px-1.5 py-0.5 text-[11px] leading-none">{te("preferred")}</span>}
+            {markPreferred && e.preferred && <span className="rounded-sm border border-sunset/60 px-1.5 py-0.5 text-[11px] leading-none">{te("preferred")}</span>}
             <span className="text-xs text-muted-foreground">
               {e.venue && `${e.venue} · `}
               {e.category}

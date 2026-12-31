@@ -40,7 +40,7 @@ export function DayTimeline({ plan, dayIndex, selectedId, onSelect, actions, bus
   const t = useTranslations("plan");
   const fmtDate = useCalendarFormat();
   const distance = useDistance();
-  const { reasonText, warningText, name, city } = usePlanText(plan);
+  const { reasonText, warningText, name, shortName, city } = usePlanText(plan);
   const day = plan.itinerary.days[dayIndex];
   const directions = dayDirectionsUrl(plan, dayIndex);
   const trip = dayTripRoutes(plan, dayIndex);
@@ -196,7 +196,8 @@ export function DayTimeline({ plan, dayIndex, selectedId, onSelect, actions, bus
       )}
 
       {visits.length === 0 ? (
-        <p className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">{t("emptyDay")}</p>
+        // A late landing leaves no time for sightseeing: that is not "we ran out of attractions".
+        <p className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">{t(day.kind === "arrival" ? "emptyArrival" : "emptyDay")}</p>
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={visitIds} strategy={verticalListSortingStrategy}>
@@ -234,13 +235,18 @@ export function DayTimeline({ plan, dayIndex, selectedId, onSelect, actions, bus
       )}
 
       {day.rainPlan.length > 0 && (
-        <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
+        <div className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
           <CloudRain className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>
-            <span className="font-medium text-foreground">{t("rainPlan")}: </span>
-            {day.rainPlan.map(name).join(" · ")}
-          </span>
-        </p>
+          <div>
+            <p className="font-semibold text-foreground">{t("rainPlan")}</p>
+            {/* One place a line, in the traveller's language only: "local / translated" pairs read badly here. */}
+            <ul className="mt-1 list-disc space-y-0.5 ps-4">
+              {day.rainPlan.map((id) => (
+                <li key={id}>{shortName(id)}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       )}
     </section>
   );
