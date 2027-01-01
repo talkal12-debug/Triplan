@@ -178,6 +178,6 @@ export function cuisineText(raw: string, locale: string): string {
   return raw
     .split(/\s*;\s*/)
     .filter(Boolean)
-    .map((v) => dict?.[v.toLowerCase()] ?? v.replace(/_/g, " "))
+    .map((v) => dict?.[v.toLowerCase().trim().replace(/\s+/g, "_")] ?? v.replace(/_/g, " "))
     .join(", ");
 }

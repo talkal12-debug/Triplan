@@ -17,16 +17,17 @@ const HintsContext = createContext<ReadonlySet<Hint>>(new Set(ALWAYS));
 
 /**
  * Which venue hints a trip shows: "wheelchair accessible" when a traveller needs it, "family
- * friendly" when children come along. "Vegetarian option" stays hidden until the wizard asks
- * about diet: shown on every other venue, it was noise.
+ * friendly" when children come along, "vegetarian option" for vegetarians: shown on every
+ * other venue to everyone, they were noise.
  */
-export function VenueHintsProvider({ wheelchair, family, children }: { wheelchair: boolean; family: boolean; children: ReactNode }) {
+export function VenueHintsProvider({ wheelchair, family, vegetarian, children }: { wheelchair: boolean; family: boolean; vegetarian: boolean; children: ReactNode }) {
   const value = useMemo(() => {
     const set = new Set<Hint>(ALWAYS);
     if (wheelchair) set.add("wheelchair");
     if (family) set.add("family");
+    if (vegetarian) set.add("vegetarian");
     return set;
-  }, [wheelchair, family]);
+  }, [wheelchair, family, vegetarian]);
   return <HintsContext.Provider value={value}>{children}</HintsContext.Provider>;
 }
 
@@ -45,7 +46,11 @@ export function VenueList({ venues, className, compact = false }: { venues: Venu
   return (
     <ul className={cn("space-y-1.5", className)}>
       {venues.map((v) => {
-        const hints = v.hints.filter((h) => shown.has(h));
+        // Meal lists (compact) keep only the diet mark: that is what a vegetarian scans them for.
+        const hints = v.hints.filter((h) => shown.has(h) && (!compact || h === "vegetarian"));
+        // "Café · café" says nothing: the cuisine only when it adds to the kind.
+        const kindText = t(`kinds.${v.kind}`);
+        const cuisine = v.cuisine ? cuisineText(v.cuisine, locale) : "";
         return (
           <li key={v.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm">
             <a
@@ -60,8 +65,8 @@ export function VenueList({ venues, className, compact = false }: { venues: Venu
               {v.name}
             </a>
             <span className="text-xs text-muted-foreground">
-              {t(`kinds.${v.kind}`)}
-              {v.cuisine && ` · ${cuisineText(v.cuisine, locale)}`}
+              {kindText}
+              {cuisine && cuisine !== kindText && ` · ${cuisine}`}
               {v.band && ` · ${t(`bands.${v.band}`)}`}
               {` · ${distance(v.distanceM / 1000)}`}
             </span>
@@ -72,7 +77,7 @@ export function VenueList({ venues, className, compact = false }: { venues: Venu
               </span>
             )}
             {v.note && <VenueNote text={v.note} />}
-            {!compact && hints.length > 0 && <span className="text-xs text-muted-foreground">{hints.map((h) => t(`hints.${h}`)).join(" · ")}</span>}
+            {hints.length > 0 && <span className="text-xs text-muted-foreground">{hints.map((h) => t(`hints.${h}`)).join(" · ")}</span>}
             {v.website && (
               <a href={v.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={(e) => e.stopPropagation()}>
                 <ExternalLink className="size-3" aria-hidden />

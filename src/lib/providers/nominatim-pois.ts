@@ -93,7 +93,7 @@ export async function nominatimVenues(requests: NearbyRequest[], limit = 6, maxQ
     const dLat = r.radiusM / 111_000;
     const dLng = r.radiusM / (111_000 * Math.cos((r.lat * Math.PI) / 180));
     const box = { s: r.lat - dLat, n: r.lat + dLat, w: r.lng - dLng, e: r.lng + dLng };
-    const phrases = r.group === "food" ? ["restaurant"] : r.kinds?.includes("nightclub") ? ["bar", "nightclub"] : r.kinds?.includes("theatre") ? ["theatre", "cinema"] : ["viewpoint", "cafe"];
+    const phrases = r.group === "food" ? (r.kinds && !r.kinds.includes("restaurant") ? ["cafe"] : ["restaurant"]) : r.kinds?.includes("nightclub") ? ["bar", "nightclub"] : r.kinds?.includes("theatre") ? ["theatre", "cinema"] : ["viewpoint", "cafe"];
     const list: { venue: Venue; score: number }[] = [];
     for (const phrase of phrases) {
       if (queries >= maxQueries) break;

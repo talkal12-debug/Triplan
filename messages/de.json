@@ -202,7 +202,9 @@
       "hotel_checkout": "Check-out und Transfer zum nächsten Hotel",
       "free": "Freie Zeit",
       "leisure": "Strand und Ruhe",
-      "leisureAt": "Strand: {place}"
+      "leisureAt": "Strand: {place}",
+      "breakfast": "Frühstück",
+      "quickLunch": "Leichtes Mittagessen"
     },
     "transit": {
       "walk": "{minutes} Min. zu Fuß",
@@ -238,7 +240,10 @@
       "beach_time": "Strandurlaub: Strand bis zum Nachmittag",
       "relax_hotel": "Strandurlaub: Ruhe im Hotel und am Pool",
       "excursion_day": "Ausflugstag im Urlaub",
-      "game_drive": "{part, select, morning {Los beim ersten Licht, wenn die Tiere am aktivsten sind} other {Am späten Nachmittag, wenn die Hitze nachlässt und die Tiere wieder aktiv werden}}"
+      "game_drive": "{part, select, morning {Los beim ersten Licht, wenn die Tiere am aktivsten sind} other {Am späten Nachmittag, wenn die Hitze nachlässt und die Tiere wieder aktiv werden}}",
+      "breakfast_time": "Frühstück auswärts",
+      "quick_lunch": "Ein schnelles Essen unterwegs",
+      "market_lunch": "Mittagessen auf dem Markt"
     },
     "weekdays": {
       "sunday": "Sonntag",
@@ -519,7 +524,8 @@
       "lodgeEvening": "Abend in der Lodge: Abendessen vor Ort. Nach Sonnenuntergang darf man im Park nur mit Guide fahren – fragt in der Lodge nach einer geführten Nachtpirsch.",
       "hoursClosed": "geschlossen",
       "hoursHolidays": "Feiertage",
-      "diningNear": "Restaurants nahe {place}"
+      "diningNear": "Restaurants nahe {place}",
+      "cafesNear": "Cafés nahe {place}"
     },
     "evening": {
       "title": "Am Abend",
@@ -549,7 +555,8 @@
       "buy": "Tickets kaufen",
       "price": "ab {price}",
       "preferred": "Passt zu Ihrer Auswahl",
-      "distanceFrom": "Entfernungen ab Stadtzentrum"
+      "distanceFrom": "Entfernungen ab Stadtzentrum",
+      "lightDinner": "Leichtes Abendessen"
     },
     "seasonal": {
       "title": "Was an Ihren Terminen los ist",
@@ -1110,6 +1117,46 @@
           "dance": "Tanz und Ballett",
           "sports": "Sport",
           "family": "Familienshows"
+        }
+      },
+      "meals": {
+        "title": "Wie esst ihr auf der Reise?",
+        "breakfast": {
+          "title": "Frühstück",
+          "options": {
+            "hotel": {
+              "title": "Im Hotel",
+              "body": "Der Tag beginnt direkt mit dem ersten Ziel."
+            },
+            "out": {
+              "title": "Auswärts",
+              "body": "Jeder Tag beginnt in einem Café oder einer Bäckerei nahe dem ersten Ziel."
+            }
+          }
+        },
+        "main": {
+          "title": "Mahlzeiten am Tag",
+          "options": {
+            "both": "Mittag- und Abendessen",
+            "dinner": "Leichtes Mittagessen, großes Abendessen",
+            "lunch": "Großes Mittagessen, leichtes Abendessen"
+          }
+        },
+        "food": {
+          "title": "Märkte oder Restaurants",
+          "options": {
+            "restaurants": {
+              "title": "Vor allem Restaurants"
+            },
+            "markets": {
+              "title": "Auch Märkte und Streetfood",
+              "body": "Liegt eine Markthalle in der Nähe, gibt es dort Mittagessen."
+            }
+          }
+        },
+        "vegetarian": {
+          "title": "Vegetarisch/vegan",
+          "body": "Orte mit vegetarischen Gerichten zuerst und markiert."
         }
       }
     },

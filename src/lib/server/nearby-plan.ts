@@ -2,7 +2,7 @@ import "server-only";
 import type { PlaceSeed } from "@/lib/data/schemas";
 import type { Itinerary } from "@/lib/planner/itinerary";
 import type { PlannerCity } from "@/lib/planner/itinerary";
-import type { TripPreferences } from "@/lib/planner/types";
+import { defaultMeals, type TripPreferences } from "@/lib/planner/types";
 import type { Locale } from "@/lib/i18n/locales";
 import { getCountry, countryName } from "@/lib/data/countries";
 import { affiliateIdsFromEnv, eveningLinks } from "@/lib/providers/affiliate";
@@ -64,7 +64,10 @@ export async function buildNearby(prefs: TripPreferences, itinerary: Itinerary, 
     day.activities.forEach((a, i) => {
       if (a.kind !== "meal") return;
       const p = mealPoint(day, i, placeById, base);
-      requests.push({ key: a.id, lat: p.lat, lng: p.lng, radiusM: 500, group: "food", countryCode });
+      // Breakfast is a café; a quick lunch a café or a snack bar; other meals any restaurant.
+      const code = a.reasons[0]?.code;
+      const kinds: VenueKind[] | undefined = code === "breakfast_time" ? ["cafe"] : code === "quick_lunch" ? ["cafe", "fast_food"] : undefined;
+      requests.push({ key: a.id, lat: p.lat, lng: p.lng, radiusM: kinds ? 700 : 500, group: "food", countryCode, ...(kinds ? { kinds } : {}) });
       mealAt.set(a.id, { lat: p.lat, lng: p.lng, countryCode, citySlug: day.citySlug });
     });
   }
@@ -85,8 +88,11 @@ export async function buildNearby(prefs: TripPreferences, itinerary: Itinerary, 
     if (!fromOverpass) notes.push("nearby: Nominatim fallback (Overpass unreachable)");
   }
   if (local.length) notes.push("nearby: shipped OpenStreetMap venues (data/venues)");
+  const lightDinner = (prefs.meals ?? defaultMeals).main === "lunch";
   const allowFastFood = prefs.budget.level === "budget";
-  const food = (list: Venue[] | undefined) => (list ?? []).filter((v) => allowFastFood || v.kind !== "fast_food");
+  // Vegetarians see the places OpenStreetMap marks as vegetarian or vegan first (stable: the order is kept otherwise).
+  const vegFirst = (list: Venue[]) => ((prefs.meals ?? defaultMeals).vegetarian ? [...list].sort((a, b) => Number(b.hints.includes("vegetarian")) - Number(a.hints.includes("vegetarian"))) : list);
+  const food = (list: Venue[] | undefined, fastFoodOk = allowFastFood) => vegFirst((list ?? []).filter((v) => fastFoodOk || v.kind !== "fast_food"));
 
   // Wikivoyage picks first (what travellers recommend), then OpenStreetMap's nearby places.
   const merge = (picked: Venue[], rest: Venue[], limit: number) => [...picked, ...rest.filter((v) => !picked.some((p) => samePlace(p, v)))].slice(0, limit);
@@ -95,16 +101,18 @@ export async function buildNearby(prefs: TripPreferences, itinerary: Itinerary, 
     if (r.group !== "food" || r.key.startsWith("dinner:")) continue;
     const at = mealAt.get(r.key);
     const guide = at ? guideFor(at.countryCode, at.citySlug) : null;
+    const kinds = r.kinds;
     const close = (guide?.venues ?? [])
-      .filter((v) => v.section === "eat")
+      .filter((v) => v.section === "eat" && (!kinds || kinds.includes(v.kind) || (kinds.includes("fast_food") && v.band === "budget")))
       .map((v, i) => guideVenue(v, at!, i))
       .filter((v) => v.distanceM <= 1500)
       .sort((a, b) => a.distanceM - b.distanceM)
       .slice(0, 3);
-    dining[r.key] = merge(close, food(venues[r.key]), 6);
+    dining[r.key] = merge(close, food(venues[r.key], allowFastFood || !!kinds), 6);
   }
   const bandOrder: Record<string, GuideVenue["band"][]> = { budget: ["budget", "mid", null, "splurge"], mid: ["mid", null, "budget", "splurge"], luxury: ["splurge", "mid", null, "budget"] };
-  const order = bandOrder[prefs.budget.level] ?? bandOrder.mid;
+  // A light dinner starts from the cheaper places whatever the budget.
+  const order = lightDinner ? bandOrder.budget : (bandOrder[prefs.budget.level] ?? bandOrder.mid);
   /** A different window of the list each evening of a stay, so the suggestions change from day to day. */
   const rotate = <T,>(list: T[], offset: number, n: number) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[(offset * n + i) % list.length]));
   /** One of each kind in turn (bar, pub, club...), so a city with many cafés still shows its bars. */
@@ -160,7 +168,8 @@ export async function buildNearby(prefs: TripPreferences, itinerary: Itinerary, 
     evenings[String(day.index)] = {
       style,
       center: stay.center,
-      dinner: merge(eat, food(venues[`dinner:${stay.id}`]), 5),
+      dinner: merge(eat, food(venues[`dinner:${stay.id}`], allowFastFood || lightDinner), 5),
+      ...(lightDinner ? { lightDinner: true } : {}),
       venues: merge(rotate(drink, nth, 3), stayVenues, 6),
       events: rankEvents((eventsByStay.get(stay.id) ?? []).filter((e) => e.start.slice(0, 10) === day.date), kinds).slice(0, 8),
       eventsSource: eventsProvider.name === "none" ? null : eventsProvider.name,

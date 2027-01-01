@@ -19,8 +19,8 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
-import { eveningStyles, eventTypes, interests, type EventType, type Interest } from "@/lib/planner/types";
-import { Chip, OptionCard } from "../controls";
+import { breakfastModes, defaultMeals, eveningStyles, eventTypes, interests, mainMeals, type EventType, type Interest, type MealPrefs } from "@/lib/planner/types";
+import { Chip, OptionCard, SwitchRow } from "../controls";
 import type { StepProps } from "../step-props";
 import { cn } from "@/lib/utils";
 
@@ -144,7 +144,43 @@ export function InterestsStep({ prefs, set, errors }: StepProps) {
           </div>
         </fieldset>
       )}
+      <MealsSection meals={prefs.meals ?? defaultMeals} onChange={(meals) => set("meals", meals)} />
     </div>
+  );
+}
+
+/** Breakfast, which meal is the real one, markets, vegetarian: what the plan's meals and restaurant lists follow. */
+function MealsSection({ meals, onChange }: { meals: MealPrefs; onChange: (m: MealPrefs) => void }) {
+  const t = useTranslations("wizard.interests.meals");
+  const put = <K extends keyof MealPrefs>(key: K, value: MealPrefs[K]) => onChange({ ...meals, [key]: value });
+  return (
+    <fieldset className="space-y-4">
+      <legend className="text-sm font-medium">{t("title")}</legend>
+      <div className="space-y-2">
+        <p className="text-sm text-muted-foreground">{t("breakfast.title")}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {breakfastModes.map((m) => (
+            <OptionCard key={m} name="breakfast" selected={meals.breakfast === m} onSelect={() => put("breakfast", m)} title={t(`breakfast.options.${m}.title`)} body={t(`breakfast.options.${m}.body`)} />
+          ))}
+        </div>
+      </div>
+      <div className="space-y-2">
+        <p className="text-sm text-muted-foreground">{t("main.title")}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {mainMeals.map((m) => (
+            <OptionCard key={m} name="mainMeal" selected={meals.main === m} onSelect={() => put("main", m)} title={t(`main.options.${m}`)} />
+          ))}
+        </div>
+      </div>
+      <div className="space-y-2">
+        <p className="text-sm text-muted-foreground">{t("food.title")}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <OptionCard name="mealFood" selected={!meals.markets} onSelect={() => put("markets", false)} title={t("food.options.restaurants.title")} />
+          <OptionCard name="mealFood" selected={meals.markets} onSelect={() => put("markets", true)} title={t("food.options.markets.title")} body={t("food.options.markets.body")} />
+        </div>
+      </div>
+      <SwitchRow checked={meals.vegetarian} onChange={(v) => put("vegetarian", v)} label={t("vegetarian.title")} hint={t("vegetarian.body")} />
+    </fieldset>
   );
 }
 

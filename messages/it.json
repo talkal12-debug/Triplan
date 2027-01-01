@@ -202,7 +202,9 @@
       "hotel_checkout": "Check-out e trasferimento al prossimo hotel",
       "free": "Tempo libero",
       "leisure": "Spiaggia e riposo",
-      "leisureAt": "Spiaggia: {place}"
+      "leisureAt": "Spiaggia: {place}",
+      "breakfast": "Colazione",
+      "quickLunch": "Pranzo leggero"
     },
     "transit": {
       "walk": "A piedi {minutes} min",
@@ -238,7 +240,10 @@
       "beach_time": "Vacanza al mare: spiaggia fino a metà pomeriggio",
       "relax_hotel": "Vacanza al mare: riposo in hotel e in piscina",
       "excursion_day": "Giornata di gita durante la vacanza",
-      "game_drive": "{part, select, morning {Partenza alle prime luci, quando gli animali sono più attivi} other {Nel tardo pomeriggio, quando il caldo cala e gli animali tornano attivi}}"
+      "game_drive": "{part, select, morning {Partenza alle prime luci, quando gli animali sono più attivi} other {Nel tardo pomeriggio, quando il caldo cala e gli animali tornano attivi}}",
+      "breakfast_time": "Colazione fuori",
+      "quick_lunch": "Un pasto veloce lungo la strada",
+      "market_lunch": "Pranzo al mercato"
     },
     "weekdays": {
       "sunday": "domenica",
@@ -519,7 +524,8 @@
       "lodgeEvening": "Serata al lodge: cena sul posto. Dopo il tramonto nel parco si guida solo con una guida: chiedete al lodge di un safari notturno guidato.",
       "hoursClosed": "chiuso",
       "hoursHolidays": "festivi",
-      "diningNear": "Ristoranti vicino a {place}"
+      "diningNear": "Ristoranti vicino a {place}",
+      "cafesNear": "Bar vicino a {place}"
     },
     "evening": {
       "title": "La sera",
@@ -549,7 +555,8 @@
       "buy": "Acquista i biglietti",
       "price": "da {price}",
       "preferred": "In linea con le vostre scelte",
-      "distanceFrom": "Distanze dal centro città"
+      "distanceFrom": "Distanze dal centro città",
+      "lightDinner": "Cena leggera"
     },
     "seasonal": {
       "title": "Cosa c'è nelle vostre date",
@@ -1110,6 +1117,46 @@
           "dance": "Danza e balletto",
           "sports": "Sport",
           "family": "Spettacoli per famiglie"
+        }
+      },
+      "meals": {
+        "title": "Come mangiate in viaggio?",
+        "breakfast": {
+          "title": "Colazione",
+          "options": {
+            "hotel": {
+              "title": "In hotel",
+              "body": "La giornata inizia subito dalla prima tappa."
+            },
+            "out": {
+              "title": "Fuori",
+              "body": "Ogni giornata inizia in un bar o forno vicino alla prima tappa."
+            }
+          }
+        },
+        "main": {
+          "title": "Pasti della giornata",
+          "options": {
+            "both": "Pranzo e cena",
+            "dinner": "Pranzo leggero, cena abbondante",
+            "lunch": "Pranzo abbondante, cena leggera"
+          }
+        },
+        "food": {
+          "title": "Mercati o ristoranti",
+          "options": {
+            "restaurants": {
+              "title": "Soprattutto ristoranti"
+            },
+            "markets": {
+              "title": "Anche mercati e street food",
+              "body": "Se c'è un mercato alimentare vicino, si pranza lì."
+            }
+          }
+        },
+        "vegetarian": {
+          "title": "Vegetariano/vegano",
+          "body": "I locali con piatti vegetariani prima e segnalati."
         }
       }
     },

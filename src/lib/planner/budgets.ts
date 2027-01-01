@@ -1,5 +1,5 @@
 import { haversineKm, type LatLng } from "./geo";
-import { effortKmPerDay, type TripPreferences } from "./types";
+import { defaultMeals, effortKmPerDay, type TripPreferences } from "./types";
 
 /** Daily limits derived from who travels and how. Everything in minutes / km. */
 export type DayBudget = {
@@ -15,6 +15,8 @@ export type DayBudget = {
   lunchStart: number;
   lunchEnd: number;
   lunchMinutes: number;
+  /** Breakfast out (meals.breakfast "out"); 0 when breakfast is at the hotel. */
+  breakfastMinutes: number;
   /** Insert a rest after this many continuous active minutes (0 = never). */
   restEveryMinutes: number;
   restMinutes: number;
@@ -45,6 +47,8 @@ export function budgetForCity(budget: DayBudget, city: { kind?: string } | undef
     activeMinutes: Math.max(budget.activeMinutes, PARK_ACTIVE),
     // Drives start and end at the lodge: no rest stops inside a three-hour drive.
     restEveryMinutes: 0,
+    // Meals in a park are at the lodge.
+    breakfastMinutes: 0,
   };
 }
 
@@ -88,7 +92,9 @@ export function computeBudgets(prefs: TripPreferences): DayBudget {
     walkKmMax,
     lunchStart: 12 * 60 + 15,
     lunchEnd: 14 * 60 + 15,
-    lunchMinutes: kids ? 60 : 50,
+    // A quick lunch when dinner is the real meal; a long one when it is lunch.
+    lunchMinutes: (prefs.meals ?? defaultMeals).main === "dinner" ? (kids ? 35 : 25) : (prefs.meals ?? defaultMeals).main === "lunch" ? (kids ? 75 : 70) : kids ? 60 : 50,
+    breakfastMinutes: (prefs.meals ?? defaultMeals).breakfast === "out" ? 45 : 0,
     restEveryMinutes: young ? 120 : kids || seniors ? 150 : 0,
     restMinutes: young ? 30 : 20,
     maxMuseums: kids ? 2 : 3,

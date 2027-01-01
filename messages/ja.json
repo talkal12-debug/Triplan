@@ -202,7 +202,9 @@
       "hotel_checkout": "チェックアウトと次のホテルへの移動",
       "free": "自由時間",
       "leisure": "ビーチと休息",
-      "leisureAt": "ビーチ：{place}"
+      "leisureAt": "ビーチ：{place}",
+      "breakfast": "朝食",
+      "quickLunch": "軽い昼食"
     },
     "transit": {
       "walk": "徒歩 {minutes}分",
@@ -238,7 +240,10 @@
       "beach_time": "ビーチ休暇：午後3時までビーチ",
       "relax_hotel": "ビーチ休暇：ホテルとプールで休息",
       "excursion_day": "休暇中の遠出の日",
-      "game_drive": "{part, select, morning {夜明けとともに出発。動物が最も活発な時間です} other {夕方、暑さが和らぎ動物が再び活発になる時間です}}"
+      "game_drive": "{part, select, morning {夜明けとともに出発。動物が最も活発な時間です} other {夕方、暑さが和らぎ動物が再び活発になる時間です}}",
+      "breakfast_time": "外で朝食",
+      "quick_lunch": "途中で手早く食事",
+      "market_lunch": "市場で昼食"
     },
     "weekdays": {
       "sunday": "日曜日",
@@ -519,7 +524,8 @@
       "lodgeEvening": "夜はロッジで：夕食はロッジで。日没後の公園内の移動にはガイドが必要なので、ガイド付きナイトドライブがあるかロッジに聞いてみましょう。",
       "hoursClosed": "休業",
       "hoursHolidays": "祝日",
-      "diningNear": "{place}周辺のレストラン"
+      "diningNear": "{place}周辺のレストラン",
+      "cafesNear": "{place}周辺のカフェ"
     },
     "evening": {
       "title": "夜",
@@ -549,7 +555,8 @@
       "buy": "チケットを購入",
       "price": "{price}〜",
       "preferred": "ご希望に合致",
-      "distanceFrom": "距離は市の中心から"
+      "distanceFrom": "距離は市の中心から",
+      "lightDinner": "軽い夕食"
     },
     "seasonal": {
       "title": "旅行期間中の見どころ",
@@ -1110,6 +1117,46 @@
           "dance": "ダンス・バレエ",
           "sports": "スポーツ",
           "family": "ファミリー向け"
+        }
+      },
+      "meals": {
+        "title": "旅行中の食事はどうしますか？",
+        "breakfast": {
+          "title": "朝食",
+          "options": {
+            "hotel": {
+              "title": "ホテルで",
+              "body": "1日は最初の観光地から始まります。"
+            },
+            "out": {
+              "title": "外で",
+              "body": "毎日、最初の観光地近くのカフェやパン屋から始まります。"
+            }
+          }
+        },
+        "main": {
+          "title": "日中の食事",
+          "options": {
+            "both": "昼食と夕食",
+            "dinner": "軽い昼食、しっかり夕食",
+            "lunch": "しっかり昼食、軽い夕食"
+          }
+        },
+        "food": {
+          "title": "市場かレストランか",
+          "options": {
+            "restaurants": {
+              "title": "主にレストラン"
+            },
+            "markets": {
+              "title": "市場や屋台も",
+              "body": "近くに食品市場があれば、昼食はそこで。"
+            }
+          }
+        },
+        "vegetarian": {
+          "title": "ベジタリアン／ヴィーガン",
+          "body": "ベジタリアン料理のある店を先に表示し、印を付けます。"
         }
       }
     },

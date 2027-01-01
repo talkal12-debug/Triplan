@@ -6,7 +6,7 @@ import { closesAt, earliestOpenStart, opensAt, opensOnDate } from "./opening";
 import { addDays, type DayPlan } from "./assign";
 import { kindCounter } from "./kinds";
 import type { ScoredPlace } from "./scoring";
-import type { TripPreferences } from "./types";
+import { defaultMeals, type TripPreferences } from "./types";
 
 export type ScheduleContext = {
   prefs: TripPreferences;
@@ -177,6 +177,8 @@ function isMuseum(place: PlannerPlace): boolean {
 export const MIN_VISITS_FULL = 4;
 export const MIN_VISITS_HALF = 2;
 const TOP_UP_RADII_KM = [2.5, 4, 6, 10];
+/** How far from the day's stops a food market may be to become its lunch. */
+const MARKET_REACH_KM = 2.5;
 /** How far the walking / time budgets may stretch to fill a light day (validation allows the same). */
 export const RELAX_WALK = 1.5;
 export const RELAX_CAPACITY = 1.3;
@@ -266,6 +268,28 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
   const capacity = day.capacity;
   const deferred: ScoredPlace[] = [];
 
+  // Breakfast out: a café before the first stop, on days that start in the morning in town (not after a
+  // landing, not on a moving day, when breakfast comes before checking out of the hotel).
+  if (budget.breakfastMinutes > 0 && !day.isTransfer && t === budget.dayStart) {
+    const start = t - 30;
+    activities.push({ id: nextId(), kind: "meal", placeId: null, startMin: start, endMin: start + budget.breakfastMinutes, locked: false, reasons: [{ code: "breakfast_time", params: {} }], transitFromPrev: null, dataQuality: null });
+    t = start + budget.breakfastMinutes;
+  }
+  // Food-market lovers: a known food market on (or near) the day's route becomes lunch, like a wished restaurant.
+  // (Re-timing a finished day, fixedOrder, keeps its market as lunch but takes none from the pool.)
+  if ((prefs.meals ?? defaultMeals).markets && wishedMeals.length === 0 && !ctx.park) {
+    const isFoodMarket = (c: ScoredPlace) => c.place.category === "market" && c.place.tags.includes("food") && c.place.iconicity >= 0.45 && opensOnDate(c.place, day.date) !== "closed";
+    const stops = ordered.filter((c) => c.place.category !== "market");
+    const centre = stops.length ? { lat: stops.reduce((s, c) => s + c.place.lat, 0) / stops.length, lng: stops.reduce((s, c) => s + c.place.lng, 0) / stops.length } : ctx.base;
+    // Only a market close to the day's other stops: crossing town for lunch costs the afternoon.
+    const own = ordered.find((c) => isFoodMarket(c) && (ctx.fixedOrder || haversineKm(centre, c.place) <= MARKET_REACH_KM));
+    const near = own || ctx.fixedOrder ? null : ctx.pool.filter((c) => isFoodMarket(c) && haversineKm(centre, c.place) <= MARKET_REACH_KM).sort((a, b) => haversineKm(centre, a.place) - haversineKm(centre, b.place))[0];
+    if (own) ordered = ordered.filter((c) => c !== own);
+    if (near) ctx.pool.splice(ctx.pool.indexOf(near), 1);
+    const market = own ?? near;
+    if (market) wishedMeals.push(market);
+  }
+
   // Relax day: the morning and early afternoon belong to the beach (or the hotel pool), lunch included.
   const relaxDay = isRelaxDay(prefs, day);
   if (relaxDay) {
@@ -321,7 +345,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
       startMin: start,
       endMin: start + place.visitMinutes,
       locked: ctx.locked?.has(place.id) ?? false,
-      reasons: [{ code: "must_visit", params: {} }, { code: "lunch_time", params: {} }],
+      reasons: place.category === "market" && !wishedIds.has(place.id) ? [{ code: "market_lunch", params: {} }] : [{ code: "must_visit", params: {} }, { code: "lunch_time", params: {} }],
       transitFromPrev: transit,
       dataQuality: place.dataQuality,
     });
@@ -410,7 +434,7 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
     start = openStart;
 
     if (lunchAt !== null) {
-      activities.push({ id: nextId(), kind: "meal", placeId: null, startMin: lunchAt, endMin: lunchAt + budget.lunchMinutes, locked: false, reasons: [{ code: "lunch_time", params: {} }], transitFromPrev: null, dataQuality: null });
+      activities.push({ id: nextId(), kind: "meal", placeId: null, startMin: lunchAt, endMin: lunchAt + budget.lunchMinutes, locked: false, reasons: [{ code: (prefs.meals ?? defaultMeals).main === "dinner" ? "quick_lunch" : "lunch_time", params: {} }], transitFromPrev: null, dataQuality: null });
       hadLunch = true;
       sinceRest = 0;
     }
@@ -465,7 +489,10 @@ export function scheduleDay(day: DayPlan, ctx: ScheduleContext): { day: Itinerar
   // Wished restaurants not yet eaten at: a late lunch, then dinner; anything left is retried another day.
   while (wishedMeals.length) {
     const cand = wishedMeals.shift()!;
-    if (!placeMeal(cand, hadLunch ? "dinner" : "lunch")) leftovers.push(cand);
+    // A market missed at lunch is not a dinner (most close by then): it waits for another day.
+    const market = cand.place.category === "market" && !wishedIds.has(cand.place.id);
+    if (market && hadLunch) leftovers.push(cand);
+    else if (!placeMeal(cand, hadLunch ? "dinner" : "lunch")) leftovers.push(cand);
   }
 
   // A day is full when it has enough stops and runs into the late afternoon. Until then, top up

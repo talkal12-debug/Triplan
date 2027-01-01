@@ -202,7 +202,9 @@
       "hotel_checkout": "退房并前往下一家酒店",
       "free": "自由活动",
       "leisure": "海滩与休息时间",
-      "leisureAt": "海滩：{place}"
+      "leisureAt": "海滩：{place}",
+      "breakfast": "早餐",
+      "quickLunch": "简单午餐"
     },
     "transit": {
       "walk": "步行 {minutes} 分钟",
@@ -238,7 +240,10 @@
       "beach_time": "海滩度假：海滩到下午三点",
       "relax_hotel": "海滩度假：在酒店和泳池休息",
       "excursion_day": "假期中的出游日",
-      "game_drive": "{part, select, morning {天一亮就出发，这时动物最活跃} other {傍晚时分，暑气消退，动物重新活跃起来}}"
+      "game_drive": "{part, select, morning {天一亮就出发，这时动物最活跃} other {傍晚时分，暑气消退，动物重新活跃起来}}",
+      "breakfast_time": "在外面吃早餐",
+      "quick_lunch": "路上简单吃一顿",
+      "market_lunch": "在市场吃午餐"
     },
     "weekdays": {
       "sunday": "周日",
@@ -519,7 +524,8 @@
       "lodgeEvening": "晚上在营地酒店：就地用晚餐。日落后在保护区内行车需要向导，可以向酒店询问是否有向导带领的夜间游猎。",
       "hoursClosed": "休息",
       "hoursHolidays": "节假日",
-      "diningNear": "{place}附近的餐厅"
+      "diningNear": "{place}附近的餐厅",
+      "cafesNear": "{place}附近的咖啡馆"
     },
     "evening": {
       "title": "夜晚",
@@ -549,7 +555,8 @@
       "buy": "购票",
       "price": "{price} 起",
       "preferred": "符合您的选择",
-      "distanceFrom": "距离从市中心算起"
+      "distanceFrom": "距离从市中心算起",
+      "lightDinner": "简单晚餐"
     },
     "seasonal": {
       "title": "您的日期期间有什么活动",
@@ -1110,6 +1117,46 @@
           "dance": "舞蹈与芭蕾",
           "sports": "体育赛事",
           "family": "家庭演出"
+        }
+      },
+      "meals": {
+        "title": "旅途中怎么吃？",
+        "breakfast": {
+          "title": "早餐",
+          "options": {
+            "hotel": {
+              "title": "在酒店",
+              "body": "一天直接从第一个景点开始。"
+            },
+            "out": {
+              "title": "在外面",
+              "body": "每天从第一个景点附近的咖啡馆或面包店开始。"
+            }
+          }
+        },
+        "main": {
+          "title": "白天的餐食",
+          "options": {
+            "both": "午餐和晚餐",
+            "dinner": "简单午餐，丰盛晚餐",
+            "lunch": "丰盛午餐，简单晚餐"
+          }
+        },
+        "food": {
+          "title": "市场还是餐厅",
+          "options": {
+            "restaurants": {
+              "title": "主要是餐厅"
+            },
+            "markets": {
+              "title": "也去市场和街头小吃",
+              "body": "附近有美食市场时，午餐就在那里。"
+            }
+          }
+        },
+        "vegetarian": {
+          "title": "素食/纯素",
+          "body": "有素食菜品的地方排在前面并加标记。"
         }
       }
     },

@@ -168,6 +168,21 @@ export type Interest = (typeof interests)[number];
 export const eveningStyles = ["quiet", "culture", "nightlife", "none"] as const;
 export type EveningStyle = (typeof eveningStyles)[number];
 
+/** Breakfast at the hotel (nothing in the plan) or out (a café at the start of each day). */
+export const breakfastModes = ["hotel", "out"] as const;
+/** Which meal of the day is the real one: both, a quick lunch and a proper dinner, or a long lunch and a light dinner. */
+export const mainMeals = ["both", "dinner", "lunch"] as const;
+export const mealsSchema = z.object({
+  breakfast: z.enum(breakfastModes),
+  main: z.enum(mainMeals),
+  /** Lunch at a food market when one is near the day's route. */
+  markets: z.boolean(),
+  /** Vegetarian or vegan: such places first and marked. */
+  vegetarian: z.boolean(),
+});
+export type MealPrefs = z.infer<typeof mealsSchema>;
+export const defaultMeals: MealPrefs = { breakfast: "hotel", main: "both", markets: false, vegetarian: false };
+
 /** Kinds of ticketed events wanted in the evenings (interests step). Empty = anything goes. */
 export const eventTypes = ["concert", "musical", "theatre", "comedy", "classical", "dance", "sports", "family"] as const;
 export type EventType = (typeof eventTypes)[number];
@@ -251,6 +266,8 @@ export const tripPreferencesSchema = z.object({
   evening: z.enum(eveningStyles).default("quiet"),
   /** Preferred event kinds; preferred ones come first and are marked. Empty = all. Added with the Ticketmaster key. */
   eventTypes: z.array(z.enum(eventTypes)).max(8).default([]),
+  /** Meal preferences (interests step). Added after a tester's notes; older drafts keep the old behaviour. */
+  meals: mealsSchema.default(defaultMeals),
   budget: z.object({
     level: z.enum(budgetLevels),
     dailyCap: z.number().int().positive().max(100000).nullable(),
@@ -296,6 +313,7 @@ export function defaultTripPreferences(today = new Date()): TripPreferences {
     avoid: { kinds: [], places: [] },
     evening: "quiet",
     eventTypes: [],
+    meals: { ...defaultMeals },
     budget: { level: "mid", dailyCap: null, currency: "ILS" },
     hotel: { type: "4star", locationPref: "center", baseMode: "auto" },
   };

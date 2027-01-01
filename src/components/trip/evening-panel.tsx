@@ -36,7 +36,7 @@ export function EveningPanel({ evening, date, cityLabel }: { evening: Evening; d
       <div>
         <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
           <Utensils className="size-3.5" aria-hidden />
-          {t("dinner")}
+          {t(evening.lightDinner ? "lightDinner" : "dinner")}
         </p>
         {evening.dinner.length > 0 ? <VenueList venues={evening.dinner} className="mt-1" compact /> : <p className="mt-1 text-xs text-muted-foreground">{tn("noDining")}</p>}
         <a

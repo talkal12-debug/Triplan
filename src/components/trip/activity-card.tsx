@@ -67,7 +67,16 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
   const isVisit = a.kind === "visit";
   const isLeisure = a.kind === "leisure";
   const [why, setWhy] = useState(false);
-  const name = isVisit ? placeLabel(place, locale, a.placeId ?? "") : isLeisure && place ? t("activity.leisureAt", { place: placeLabel(place, locale, a.placeId ?? "") }) : t(`activity.${a.kind}` as never);
+  const mealCode = a.kind === "meal" ? a.reasons[0]?.code : undefined;
+  const name = isVisit
+    ? placeLabel(place, locale, a.placeId ?? "")
+    : isLeisure && place
+      ? t("activity.leisureAt", { place: placeLabel(place, locale, a.placeId ?? "") })
+      : mealCode === "breakfast_time"
+        ? t("activity.breakfast")
+        : mealCode === "quick_lunch"
+          ? t("activity.quickLunch")
+          : t(`activity.${a.kind}` as never);
   const Transit = a.transitFromPrev ? transitIcons[a.transitFromPrev.mode] : null;
   // "Walk 12 min from <the stop before>": a time with no starting point left testers guessing.
   const fromPlace = (() => {
@@ -211,7 +220,7 @@ export function ActivityCard({ plan, dayIndex, activity: a, index, selected, onS
             if (plan.cities.find((c) => c.slug === day.citySlug)?.kind === "park") return <p className="mt-2 text-xs text-muted-foreground">{t("nearby.lodgeMeals")}</p>;
             const i = day.activities.findIndex((x) => x.id === a.id);
             const around = [...day.activities.slice(0, i).reverse(), ...day.activities.slice(i + 1)].map((x) => (x.placeId ? plan.places[x.placeId] : undefined)).find(Boolean);
-            return <DiningSuggestions venues={plan.extras?.dining?.[a.id]} at={around ? { lat: around.lat, lng: around.lng } : null} label={around ? placeLabel(around, locale) : ""} placeName={around ? shortPlaceLabel(around, locale) : ""} />;
+            return <DiningSuggestions venues={plan.extras?.dining?.[a.id]} at={around ? { lat: around.lat, lng: around.lng } : null} label={around ? placeLabel(around, locale) : ""} placeName={around ? shortPlaceLabel(around, locale) : ""} cafes={mealCode === "breakfast_time"} />;
           })()}
         </div>
         {isVisit && actions && (

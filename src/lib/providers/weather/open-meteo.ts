@@ -65,14 +65,16 @@ export const openMeteo: WeatherProvider = {
     }
 
     // Same dates last year (archive lags a few days behind today).
-    const lastYearStart = addDays(startDate, -365);
-    const lastYearEnd = addDays(end, -365);
+    // One calendar year back (not 365 days: that is a day off across a leap year); 29 Feb becomes 28 Feb.
+    const [y, m, d] = startDate.split("-").map(Number);
+    const lastYearStart = new Date(Date.UTC(y - 1, m - 1, m === 2 && d === 29 ? 28 : d)).toISOString().slice(0, 10);
+    const lastYearEnd = addDays(lastYearStart, days - 1);
     const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lng}&start_date=${lastYearStart}&end_date=${lastYearEnd}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=auto`;
     const data = await fetchJson(url, { provider: "open-meteo-archive", schema: archiveSchema, cacheKey: url, ttlMs: 24 * 60 * 60 * 1000 });
     const out: DailyWeather[] = data.daily.time.map((date, i) => {
       const mm = data.daily.precipitation_sum[i];
       return {
-        date: addDays(date, 365),
+        date: addDays(startDate, Math.round((Date.parse(date) - Date.parse(lastYearStart)) / 86_400_000)),
         // A rainy day last year is a hint, not a forecast: cap the probability.
         precipProbability: mm === null ? 0 : mm >= 5 ? 60 : mm >= 1 ? 35 : 10,
         precipMm: mm,

@@ -149,7 +149,7 @@ export function PlanWorkspace({ trip, onTripChange, readOnly = false, nowHref, t
 
   const prefs = trip.preferences;
   return (
-    <VenueHintsProvider wheelchair={prefs.accessibility.includes("wheelchair")} family={prefs.party.childrenAges.length > 0 || prefs.party.infants > 0}>
+    <VenueHintsProvider wheelchair={prefs.accessibility.includes("wheelchair")} family={prefs.party.childrenAges.length > 0 || prefs.party.infants > 0} vegetarian={prefs.meals?.vegetarian ?? false}>
     <div className="space-y-4">
       {/* The plan comes first: a one-card summary, then the days. Booking and the fine print follow it. */}
       <div className="rounded-md border bg-card p-4 text-sm">

@@ -123,6 +123,17 @@ export function PreferencesSummary({ prefs, ctx, editable = false }: Props) {
           <span className="block text-sm text-muted-foreground">
             {t("interests.evening.title")}: {t(`interests.evening.options.${prefs.evening}.title`)}
           </span>
+          {prefs.meals && prefs.meals.breakfast && (
+            <span className="block text-sm text-muted-foreground">
+              {t("interests.meals.title")}:{" "}
+              {[
+                t(`interests.meals.breakfast.options.${prefs.meals.breakfast}.title`),
+                t(`interests.meals.main.options.${prefs.meals.main}`),
+                prefs.meals.markets ? t("interests.meals.food.options.markets.title") : t("interests.meals.food.options.restaurants.title"),
+                ...(prefs.meals.vegetarian ? [t("interests.meals.vegetarian.title")] : []),
+              ].join(" · ")}
+            </span>
+          )}
           {prefs.evening !== "none" && prefs.eventTypes.length > 0 && (
             <span className="block text-sm text-muted-foreground">
               {t("interests.eventTypes.title")}: {prefs.eventTypes.map((x) => t(`interests.eventTypes.options.${x}`)).join(", ")}

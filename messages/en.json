@@ -202,7 +202,9 @@
       "hotel_checkout": "Check-out and transfer to the next hotel",
       "free": "Free time",
       "leisure": "Beach and rest time",
-      "leisureAt": "Beach: {place}"
+      "leisureAt": "Beach: {place}",
+      "breakfast": "Breakfast",
+      "quickLunch": "Light lunch"
     },
     "transit": {
       "walk": "Walk {minutes} min",
@@ -238,7 +240,10 @@
       "beach_time": "Beach holiday: the beach until mid-afternoon",
       "relax_hotel": "Beach holiday: rest at the hotel and pool",
       "excursion_day": "An outing day within the holiday",
-      "game_drive": "{part, select, morning {Out at first light, when the animals are most active} other {Late afternoon, when the heat eases and the animals are active again}}"
+      "game_drive": "{part, select, morning {Out at first light, when the animals are most active} other {Late afternoon, when the heat eases and the animals are active again}}",
+      "breakfast_time": "Breakfast out",
+      "quick_lunch": "A quick meal on the way",
+      "market_lunch": "Lunch at the market"
     },
     "weekdays": {
       "sunday": "Sunday",
@@ -519,7 +524,8 @@
       "lodgeEvening": "Evening at the lodge: dinner on site. Driving in the park after dark needs a guide, so ask the lodge about a guided night drive.",
       "hoursClosed": "closed",
       "hoursHolidays": "holidays",
-      "diningNear": "Restaurants near {place}"
+      "diningNear": "Restaurants near {place}",
+      "cafesNear": "Cafés near {place}"
     },
     "evening": {
       "title": "Evening",
@@ -549,7 +555,8 @@
       "buy": "Buy tickets",
       "price": "from {price}",
       "preferred": "Matches your picks",
-      "distanceFrom": "Distances from the city centre"
+      "distanceFrom": "Distances from the city centre",
+      "lightDinner": "Light dinner"
     },
     "seasonal": {
       "title": "What is on during your dates",
@@ -1110,6 +1117,46 @@
           "dance": "Dance and ballet",
           "sports": "Sports",
           "family": "Family shows"
+        }
+      },
+      "meals": {
+        "title": "How do you eat on the trip?",
+        "breakfast": {
+          "title": "Breakfast",
+          "options": {
+            "hotel": {
+              "title": "At the hotel",
+              "body": "The day starts straight at the first sight."
+            },
+            "out": {
+              "title": "Out",
+              "body": "Each day starts at a café or bakery near the first sight."
+            }
+          }
+        },
+        "main": {
+          "title": "Meals during the day",
+          "options": {
+            "both": "Lunch and dinner",
+            "dinner": "Light lunch, big dinner",
+            "lunch": "Big lunch, light dinner"
+          }
+        },
+        "food": {
+          "title": "Markets or restaurants",
+          "options": {
+            "restaurants": {
+              "title": "Mostly restaurants"
+            },
+            "markets": {
+              "title": "Markets and street food too",
+              "body": "When a food market is close, lunch is there."
+            }
+          }
+        },
+        "vegetarian": {
+          "title": "Vegetarian/vegan",
+          "body": "Places with vegetarian dishes come first and are marked."
         }
       }
     },

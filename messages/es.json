@@ -202,7 +202,9 @@
       "hotel_checkout": "Check-out y traslado al siguiente hotel",
       "free": "Tiempo libre",
       "leisure": "Playa y descanso",
-      "leisureAt": "Playa: {place}"
+      "leisureAt": "Playa: {place}",
+      "breakfast": "Desayuno",
+      "quickLunch": "Comida ligera"
     },
     "transit": {
       "walk": "A pie {minutes} min",
@@ -238,7 +240,10 @@
       "beach_time": "Vacaciones de playa: playa hasta media tarde",
       "relax_hotel": "Vacaciones de playa: descanso en el hotel y la piscina",
       "excursion_day": "Día de excursión dentro de las vacaciones",
-      "game_drive": "{part, select, morning {Salida con la primera luz, cuando los animales están más activos} other {Última hora de la tarde, cuando baja el calor y los animales vuelven a moverse}}"
+      "game_drive": "{part, select, morning {Salida con la primera luz, cuando los animales están más activos} other {Última hora de la tarde, cuando baja el calor y los animales vuelven a moverse}}",
+      "breakfast_time": "Desayuno fuera",
+      "quick_lunch": "Algo rápido por el camino",
+      "market_lunch": "Comida en el mercado"
     },
     "weekdays": {
       "sunday": "domingo",
@@ -519,7 +524,8 @@
       "lodgeEvening": "Noche en el lodge: cena allí mismo. Conducir por el parque de noche requiere guía; pregunten en el lodge por un safari nocturno guiado.",
       "hoursClosed": "cerrado",
       "hoursHolidays": "festivos",
-      "diningNear": "Restaurantes cerca de {place}"
+      "diningNear": "Restaurantes cerca de {place}",
+      "cafesNear": "Cafeterías cerca de {place}"
     },
     "evening": {
       "title": "Por la noche",
@@ -549,7 +555,8 @@
       "buy": "Comprar entradas",
       "price": "desde {price}",
       "preferred": "Según vuestra elección",
-      "distanceFrom": "Distancias desde el centro de la ciudad"
+      "distanceFrom": "Distancias desde el centro de la ciudad",
+      "lightDinner": "Cena ligera"
     },
     "seasonal": {
       "title": "Qué hay en vuestras fechas",
@@ -1110,6 +1117,46 @@
           "dance": "Danza y ballet",
           "sports": "Deportes",
           "family": "Espectáculos familiares"
+        }
+      },
+      "meals": {
+        "title": "¿Cómo coméis en el viaje?",
+        "breakfast": {
+          "title": "Desayuno",
+          "options": {
+            "hotel": {
+              "title": "En el hotel",
+              "body": "El día empieza directamente en la primera visita."
+            },
+            "out": {
+              "title": "Fuera",
+              "body": "Cada día empieza en una cafetería o panadería cerca de la primera visita."
+            }
+          }
+        },
+        "main": {
+          "title": "Comidas del día",
+          "options": {
+            "both": "Comida y cena",
+            "dinner": "Comida ligera, cena grande",
+            "lunch": "Comida grande, cena ligera"
+          }
+        },
+        "food": {
+          "title": "Mercados o restaurantes",
+          "options": {
+            "restaurants": {
+              "title": "Sobre todo restaurantes"
+            },
+            "markets": {
+              "title": "También mercados y comida callejera",
+              "body": "Si hay un mercado de comida cerca, se come allí."
+            }
+          }
+        },
+        "vegetarian": {
+          "title": "Vegetariano/vegano",
+          "body": "Los sitios con platos vegetarianos salen primero y marcados."
         }
       }
     },

@@ -69,6 +69,8 @@ export const eveningSchema = z.object({
   /** Which events provider answered; null = none configured. */
   eventsSource: z.string().nullable(),
   links: z.array(affiliateLinkSchema),
+  /** The traveller's real meal is lunch: dinner is a light one (cheaper places first). Older plans have none. */
+  lightDinner: z.boolean().optional(),
 });
 export type Evening = z.infer<typeof eveningSchema>;
 
